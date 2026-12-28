@@ -8,33 +8,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/rk.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ===================== SHOP ===================== */
 
-/* 1. Collection header */
-.shop-head{padding-block:clamp(36px,4.5vw,68px) clamp(28px,3.2vw,44px);border-bottom:1px solid var(--line)}
-.shop-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);margin-bottom:clamp(20px,2.6vw,34px)}
+/* 1. Collection header (D4 compact density above the fold) */
+.shop-head{padding-block:clamp(22px,2.6vw,40px) clamp(18px,2.2vw,28px);border-bottom:1px solid var(--line)}
+.shop-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);margin-bottom:clamp(14px,1.8vw,22px)}
 .shop-crumb a:hover{color:var(--ink)}
 .shop-crumb span[aria-current="page"]{color:var(--ink)}
-.shop-head__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,48px)}
-.shop-head__copy{display:grid;gap:14px}
+.shop-head__row{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap;margin-bottom:clamp(18px,2.2vw,28px)}
+.shop-head__copy{display:grid;gap:10px}
 .shop-head__meta{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .shop-head__count{font-size:14px;color:var(--mute);white-space:nowrap}
-.shop-head__desc{margin:0;color:var(--steel);font-size:clamp(15px,1.2vw,17px);max-width:54ch}
+.shop-head__desc{margin:0;color:var(--steel);font-size:clamp(14.5px,1.1vw,16px);max-width:54ch}
 
-.shop-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
-.shop-cat{display:grid;gap:12px;text-align:left;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative;transition:border-color .25s ease}
+.shop-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.shop-cat{display:grid;gap:8px;text-align:left;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative;transition:border-color .25s ease}
 .shop-cat::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
 .shop-cat:hover::after,.shop-cat.is-on::after{transform:scaleX(1)}
-.shop-cat .ph{transition:transform .9s var(--e-out)}
+.shop-cat .ph{aspect-ratio:21/9;transition:transform .9s var(--e-out)}
 .shop-cat:hover .ph{transform:scale(.988)}
+.shop-cat .ph__tag{left:10px;bottom:8px;font-size:10px}
 .shop-cat__info{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.shop-cat__name{display:inline-flex;align-items:center;gap:8px;font:500 14.5px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--graphite)}
+.shop-cat__name{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--graphite)}
 .shop-cat.is-on .shop-cat__name{color:var(--ink)}
 .shop-cat.is-on .shop-cat__name::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
 .shop-cat__count{font-size:12.5px;color:var(--mute)}
 
-.shop-utility{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:clamp(20px,2.4vw,30px);font-size:12.5px;color:var(--mute)}
+.shop-utility{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:clamp(14px,1.6vw,20px);font-size:12.5px;color:var(--mute)}
 .shop-utility a{color:var(--steel);text-decoration:underline;text-underline-offset:3px}
 .shop-utility a:hover{color:var(--ink)}
 
@@ -158,6 +160,13 @@
   .shop-services__grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+  .shop-cats{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:8px;scrollbar-width:none;padding-bottom:2px}
+  .shop-cats::-webkit-scrollbar{display:none}
+  .shop-cat{flex:none;padding:0 14px;height:36px;border:1px solid var(--line-2);border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+  .shop-cat::after,.shop-cat .ph{display:none}
+  .shop-cat.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .shop-cat.is-on .shop-cat__name,.shop-cat.is-on .shop-cat__count{color:var(--paper)}
+  .shop-cat__info{gap:8px}
   .shop-bar{align-items:stretch}
   .shop-bar__left,.shop-bar__right{width:100%;justify-content:space-between}
   .shop-series{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
@@ -189,24 +198,27 @@
           </div>
           <p class="shop-head__desc" id="shopDesc" data-r style="--d:.08s">Folding knives, multi-functional tools and fixed blades engineered for reliable everyday and outdoor work.</p>
         </div>
-        <a class="link-arrow" href="search.html" data-r style="--d:.12s">Search by model or steel <span class="arr">→</span></a>
+        <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;--d:.12s" data-r>
+          <a class="link-arrow" href="index.html#finder">Knife finder <span class="arr">→</span></a>
+          <a class="link-arrow" href="search.html">Search by model or steel <span class="arr">→</span></a>
+        </div>
       </div>
 
       <div class="shop-cats" id="shopCats" role="tablist" aria-label="Knife families">
         <button class="shop-cat is-on" type="button" role="tab" aria-selected="true" data-cat="all" data-cursor="Browse">
-          <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>S-1</b>全部刀具 · 4:3 · 全系代表款静物俯拍阵列</span></div>
+          <div class="ph ph--studio rk-sweep r-21x9" data-r="img"><span class="ph__tag"><b>S-1</b>全部刀具 · 21:9 · 全系代表款静物俯拍阵列</span></div>
           <div class="shop-cat__info"><span class="shop-cat__name">All</span><span class="shop-cat__count num" id="catCountAll">73</span></div>
         </button>
         <button class="shop-cat" type="button" role="tab" aria-selected="false" data-cat="folding" data-cursor="Browse">
-          <div class="ph r-4x3" data-r="img" style="--d:.06s"><span class="ph__tag"><b>S-2</b>折刀分类 · 4:3 · P/M/D 系列折刀浅灰石面</span></div>
+          <div class="ph ph--macro rk-sweep r-21x9" data-r="img" style="--d:.06s"><span class="ph__tag"><b>S-2</b>折刀分类 · 21:9 · P/M/D 系列折刀浅灰石面</span></div>
           <div class="shop-cat__info"><span class="shop-cat__name">Folding</span><span class="shop-cat__count num" id="catCountFolding">41</span></div>
         </button>
         <button class="shop-cat" type="button" role="tab" aria-selected="false" data-cat="multi" data-cursor="Browse">
-          <div class="ph r-4x3" data-r="img" style="--d:.12s"><span class="ph__tag"><b>S-3</b>多功能刀分类 · 4:3 · LD/L 系列工具展开构图</span></div>
+          <div class="ph ph--field rk-sweep r-21x9" data-r="img" style="--d:.12s"><span class="ph__tag"><b>S-3</b>多功能刀分类 · 21:9 · LD/L 系列工具展开构图</span></div>
           <div class="shop-cat__info"><span class="shop-cat__name">Multi-functional</span><span class="shop-cat__count num" id="catCountMulti">27</span></div>
         </button>
         <button class="shop-cat" type="button" role="tab" aria-selected="false" data-cat="fixed" data-cursor="Browse">
-          <div class="ph r-4x3" data-r="img" style="--d:.18s"><span class="ph__tag"><b>S-4</b>直刀分类 · 4:3 · F118/F186 搭配刀鞘静物</span></div>
+          <div class="ph ph--night rk-sweep r-21x9" data-r="img" style="--d:.18s"><span class="ph__tag"><b>S-4</b>直刀分类 · 21:9 · F118/F186 搭配刀鞘静物</span></div>
           <div class="shop-cat__info"><span class="shop-cat__name">Fixed blade</span><span class="shop-cat__count num" id="catCountFixed">5</span></div>
         </button>
       </div>
@@ -336,9 +348,9 @@
     </button>
     <div class="qv-media">
       <div class="qv-main" id="qvMainPh">
-        <div class="ph qv-main__layer is-on" data-qv-layer="0"><span class="ph__tag" id="qvTag0"></span></div>
-        <div class="ph qv-main__layer" data-qv-layer="1" style="background:#DDD9D2"><span class="ph__tag" id="qvTag1"></span></div>
-        <div class="ph qv-main__layer" data-qv-layer="2" style="background:#E2DFD8"><span class="ph__tag" id="qvTag2"></span></div>
+        <div class="ph ph--studio qv-main__layer is-on" data-qv-layer="0"><span class="ph__tag" id="qvTag0"></span></div>
+        <div class="ph ph--macro qv-main__layer" data-qv-layer="1"><span class="ph__tag" id="qvTag1"></span></div>
+        <div class="ph ph--field qv-main__layer" data-qv-layer="2"><span class="ph__tag" id="qvTag2"></span></div>
       </div>
       <div class="qv-thumbs" id="qvThumbs"></div>
     </div>
@@ -401,14 +413,16 @@ document.addEventListener("rk:ready", () => {
 
   function readURL() {
     const q = new URLSearchParams(location.search);
-    const c = (q.get("c") || "").toLowerCase();
+    const finder = (q.get("finder") || "").split(",").map((s) => s.trim().toLowerCase());
+    const fUse = finder[0] || "", fCarry = finder[1] || "", fBudget = finder[2] || "";
+    const c = (q.get("c") || (fCarry === "belt" ? "fixed" : (fCarry === "pocket" ? "folding" : ""))).toLowerCase();
     state.c = ["folding", "multi", "fixed"].includes(c) ? c : "";
     state.series = (q.get("series") || "").toUpperCase();
     state.steel = q.get("steel") || "";
     state.lock = q.get("lock") || "";
-    const u = (q.get("use") || "").toLowerCase();
+    const u = (q.get("use") || fUse).toLowerCase();
     state.use = ["edc", "outdoor", "hunting", "collecting"].includes(u) ? u : "";
-    const pr = q.get("price") || "";
+    const pr = q.get("price") || fBudget;
     state.price = ["under-40", "40-75", "over-75"].includes(pr) ? pr : "";
     const so = q.get("sort") || "featured";
     state.sort = ["featured", "price-asc", "price-desc", "alpha"].includes(so) ? so : "featured";
@@ -540,7 +554,7 @@ document.addEventListener("rk:ready", () => {
     if (titleEl.dataset.curTitle !== title) {
       titleEl.dataset.curTitle = title;
       titleEl.classList.remove("in");
-      titleEl.innerHTML = `<span class="ln"><span>${title}</span></span>`;
+      titleEl.innerHTML = `<span class="ln"><span>${RK.esc(title)}</span></span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => titleEl.classList.add("in")));
     }
     $("#shopDesc").textContent = desc;
@@ -552,9 +566,9 @@ document.addEventListener("rk:ready", () => {
       crumb.push(`<a href="shop.html" data-reset-all>Shop</a>`);
       if (state.c && activeFilterCount() > 1) {
         crumb.push(`<a href="shop.html?c=${state.c}" data-set-cat="${state.c}">${FAM_META[state.c].title}</a>`);
-        crumb.push(`<span aria-current="page">${title === FAM_META[state.c].title ? "Filtered" : title}</span>`);
+        crumb.push(`<span aria-current="page">${title === FAM_META[state.c].title ? "Filtered" : RK.esc(title)}</span>`);
       } else {
-        crumb.push(`<span aria-current="page">${title}</span>`);
+        crumb.push(`<span aria-current="page">${RK.esc(title)}</span>`);
       }
     } else {
       crumb.push(`<span aria-current="page">Shop</span>`);
@@ -597,7 +611,7 @@ document.addEventListener("rk:ready", () => {
     if (!pills.length) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
     box.innerHTML = pills.map(([k, lbl]) =>
-      `<button class="chip is-on" type="button" data-rm-filter="${k}">${lbl}<span class="shop-active__x" aria-hidden="true">×</span></button>`
+      `<button class="chip is-on" type="button" data-rm-filter="${k}">${RK.esc(lbl)}<span class="shop-active__x" aria-hidden="true">×</span></button>`
     ).join("") + `<button class="shop-clear" type="button" data-reset-all>Clear all</button>`;
   }
 
@@ -747,7 +761,7 @@ document.addEventListener("rk:ready", () => {
       parts.push(card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${Math.min(i % 4, 3) * 0.05}s"`));
       if (showPromo && i === 5) {
         parts.push(`<article class="shop-promo" data-r data-cursor="View campaign">
-          <div class="ph" data-r="img"><span class="ph__tag"><b>S-5</b>商城插页推广位 · 16:9 · 冬季户外组合静物</span></div>
+          <div class="ph ph--field rk-sweep" data-r="img"><span class="ph__tag"><b>S-5</b>商城插页推广位 · 16:9 · 冬季户外组合静物</span></div>
           <div class="shop-promo__body">
             <div class="shop-promo__copy">
               <p class="t-label">Campaign</p>
@@ -808,11 +822,12 @@ document.addEventListener("rk:ready", () => {
     initReveal($("#recentGrid"));
   }
 
-  /* ---- Quick View modal ---- */
+  /* ---- Quick View modal (with D6 focus trap) ---- */
   let qvProduct = null;
   let qvFinish = "Satin";
   let qvQty = 1;
   let qvPrevFocus = null;
+  let releaseQvTrap = null;
 
   function setQvMain(viewIdx) {
     if (!qvProduct) return;
@@ -854,6 +869,7 @@ document.addEventListener("rk:ready", () => {
     $("#qvWrap").classList.add("is-open");
     $("#qvWrap").setAttribute("aria-hidden", "false");
     document.documentElement.style.overflow = "hidden";
+    if (!releaseQvTrap && RK.trap) releaseQvTrap = RK.trap($("#qvWrap"));
     pushRecent(p.id);
     if (pushUrl) { state.view = p.id; writeURL(); }
     setTimeout(() => $("#qvCloseBtn").focus(), 60);
@@ -865,6 +881,7 @@ document.addEventListener("rk:ready", () => {
     $("#qvWrap").classList.remove("is-open");
     $("#qvWrap").setAttribute("aria-hidden", "true");
     document.documentElement.style.overflow = "";
+    if (releaseQvTrap) { releaseQvTrap(); releaseQvTrap = null; }
     state.view = "";
     writeURL();
     qvProduct = null;

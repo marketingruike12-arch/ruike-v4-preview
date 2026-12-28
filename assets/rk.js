@@ -9,10 +9,50 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const CAT = window.RK_CATALOG || [];
   const COL = window.RK_COLLECTIONS || { totals: {} };
+  const DET = window.RK_DETAILS || {};
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const money = (n) => "$" + Number(n).toFixed(2);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const byId = (id) => CAT.find((p) => p.id === id);
   const page = document.body.dataset.page || "";
+
+  /* D3 — Review mode gating (?review=1 or localStorage/sessionStorage rk4_review=1) */
+  function detectReview() {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("review") === "1" || (q.has("review") && q.get("review") !== "0")) {
+        sessionStorage.setItem("rk4_review", "1");
+        return true;
+      }
+      if (q.get("review") === "0") {
+        sessionStorage.removeItem("rk4_review");
+        localStorage.removeItem("rk4_review");
+        return false;
+      }
+      return sessionStorage.getItem("rk4_review") === "1" || localStorage.getItem("rk4_review") === "1";
+    } catch { return false; }
+  }
+  const isReview = detectReview();
+  if (isReview) document.documentElement.dataset.review = "1";
+
+  /* D6 — Focus trap utility */
+  function trap(container) {
+    const prev = document.activeElement;
+    const sel = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    const onKey = (e) => {
+      if (e.key !== "Tab") return;
+      const items = Array.from(container.querySelectorAll(sel)).filter((n) => n.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    container.addEventListener("keydown", onKey);
+    return () => {
+      container.removeEventListener("keydown", onKey);
+      if (prev && typeof prev.focus === "function") prev.focus();
+    };
+  }
 
   const I = {
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>',
@@ -28,8 +68,9 @@
   function headerHTML() {
     const s = COL.series || { folding: [], multi: [], fixed: [] };
     const li = (href, label, n, all) => `<li><a href="${href}"${all ? ' class="is-all"' : ""}>${label}${n != null ? `<span>${n}</span>` : ""}</a></li>`;
+    const isDarkHero = document.body.dataset.hero === "dark";
     return `
-<header class="hdr" id="hdr" data-prestige="Header + Mega menu (menu: ruike-main-navigation)">
+<header class="hdr${isDarkHero ? " is-over" : ""}" id="hdr" data-prestige="Header + Mega menu (menu: ruike-main-navigation)">
   <div class="wrap hdr__in">
     <nav class="hdr__nav" aria-label="Primary">
       <button class="hdr__link" data-mega="knives" aria-expanded="false">Knives</button>
@@ -72,7 +113,7 @@
         ${li("search.html?q=Titanium", "Titanium", 7)}${li("search.html?q=G10", "G10", 52)}
       </ul></div>
       <a class="mega__feature" href="shop.html?c=folding&series=M">
-        <div class="ph"><span class="ph__tag"><b>NAV-1</b>菜单推荐位 · 16:10 · M 系列钛柄折刀静物</span></div>
+        <div class="ph ph--macro rk-sweep"><span class="ph__tag"><b>NAV-1</b>菜单推荐位 · 16:10 · M 系列钛柄折刀静物</span></div>
         <p><span>M Series — titanium, premium steel</span><span class="arr">→</span></p>
       </a>
     </div>
@@ -80,12 +121,12 @@
 
   <div class="mega" id="mega-activity" role="region" aria-label="By activity">
     <div class="wrap mega__in mega__in--4">
-      ${[["edc", "Everyday Carry", T.edc + " knives", "NAV-2", "城市随身 · 口袋/桌面场景"],
-         ["outdoor", "Outdoor", T.outdoor + " knives", "NAV-3", "营地 · 林地 · 自然光"],
-         ["hunting", "Hunting", "Coming soon", "NAV-4", "荒野 · 直刀使用场景"],
-         ["collecting", "Collecting", "M Series", "NAV-5", "钛柄 · 高端钢材 · 细节特写"]]
-        .map(([k, n, m, id, note]) => `<a class="mega__tile" href="shop.html?use=${k}">
-          <div class="ph"><span class="ph__tag"><b>${id}</b>${note} · 4:3</span></div>
+      ${[["edc", "Everyday Carry", T.edc + " knives", "NAV-2", "城市随身 · 口袋/桌面场景", "ph--studio"],
+         ["outdoor", "Outdoor", T.outdoor + " knives", "NAV-3", "营地 · 林地 · 自然光", "ph--field"],
+         ["hunting", "Hunting", "Coming soon", "NAV-4", "荒野 · 直刀使用场景", "ph--night"],
+         ["collecting", "Collecting", "M Series", "NAV-5", "钛柄 · 高端钢材 · 细节特写", "ph--macro"]]
+        .map(([k, n, m, id, note, tone]) => `<a class="mega__tile" href="shop.html?use=${k}">
+          <div class="ph ${tone} rk-sweep"><span class="ph__tag"><b>${id}</b>${note} · 4:3</span></div>
           <p>${n}<span>${m}</span></p></a>`).join("")}
     </div>
   </div>
@@ -102,7 +143,7 @@
       <div class="ftr__news">
         <h3>Field notes, occasionally.</h3>
         <p>New releases, limited runs and care guides. No noise — a few emails a year.</p>
-        <form class="ftr__form" onsubmit="event.preventDefault();this.reset();RK.toast('Subscribed — thank you');">
+        <form class="ftr__form" data-action="newsletter">
           <input type="email" required placeholder="Email address" aria-label="Email address">
           <button type="submit">Subscribe →</button>
         </form>
@@ -181,22 +222,61 @@
 
 <div class="cursor" id="cursor"></div>
 <div class="toast" id="toast"><i></i><span></span></div>
-<button class="tagtoggle" id="tagToggle" title="显示/隐藏图位标注"><i></i><span>图位标注</span></button>`;
+<button class="tagtoggle" id="tagToggle" title="显示/隐藏图位标注"><i></i><span>图位标注</span></button>
+
+<div class="rk-cmp-tray" id="rkCmpTray" role="region" aria-label="Compare knives" aria-hidden="true">
+  <div class="rk-cmp-tray__items" id="rkCmpItems"></div>
+  <div class="rk-cmp-tray__acts">
+    <button type="button" class="rk-cmp-clear" id="rkCmpClear">Clear</button>
+    <button type="button" class="btn btn--solid btn--sm" id="rkCmpOpen">Compare (0)</button>
+  </div>
+</div>
+
+<div class="rk-cmp-scrim" id="rkCmpScrim" aria-hidden="true"></div>
+<div class="rk-cmp-wrap" id="rkCmpWrap" role="dialog" aria-modal="true" aria-labelledby="rkCmpTitle" aria-hidden="true">
+  <div class="rk-cmp-dialog">
+    <div class="rk-cmp-head">
+      <h2 class="t-h3" id="rkCmpTitle">Compare knives</h2>
+      <button type="button" class="x-btn" id="rkCmpClose" aria-label="Close comparison">${I.x}</button>
+    </div>
+    <div class="rk-cmp-tbl-wrap" id="rkCmpTable"></div>
+  </div>
+</div>
+
+<div class="rk-age" id="rkAgeBar" role="region" aria-label="Age notice" data-prestige="Custom section: rk-age-notice" aria-hidden="true">
+  <p><strong>Knives are sold to adults 18+.</strong> Check local carry and ownership laws before ordering.<span class="rk-age__draft">(Draft legal notice)</span></p>
+  <div class="rk-age__acts">
+    <button type="button" class="rk-age__ok" id="rkAgeOk">I'm 18+</button>
+    <a class="rk-age__law" href="policies.html#legal">Read knife law</a>
+  </div>
+</div>`;
   }
 
   /* ---------------- Product card (shared by home / shop / search) ---------------- */
   function card(p, o = {}) {
-    const spec = [p.steel, p.lock].filter(Boolean).join(" · ") || p.famName;
+    const d = DET[p.id];
+    const blade = d && d.bladeLength != null ? `${Number(d.bladeLength).toFixed(d.bladeLength % 1 ? 1 : 0)} mm` : "";
+    const spec = [blade, p.steel, p.lock].filter(Boolean).join(" · ") || p.famName;
+    const vars = d && Array.isArray(d.variants) && d.variants.length > 1 ? d.variants : [];
+    const firstVar = vars[0];
+    const shownVars = vars.slice(0, 4);
+    const extraN = vars.length - shownVars.length;
+    const swHTML = shownVars.length ? `<div class="pcard__swatches" role="group" aria-label="${esc(p.model)} finishes">
+      ${shownVars.map((v, i) => `<button type="button" class="pcard__sw${i === 0 ? " is-on" : ""}" data-sw-id="${p.id}" data-sw-idx="${i}" style="background:${v.swatch}" aria-label="${esc(v.color)} — ${money(v.price)}" aria-pressed="${i === 0}" title="${esc(v.color)} · ${esc(v.sku)}"></button>`).join("")}
+      ${extraN > 0 ? `<span class="pcard__sw-more">+${extraN}</span>` : ""}
+    </div>` : "";
+    const cmpOn = loadCompare().includes(p.id);
     return `<article class="pcard" data-id="${p.id}">
-  <a class="pcard__media" href="product.html?id=${p.id}" data-qv="${p.id}" data-cursor="View">
-    <div class="ph r-4x5 pcard__ph"><span class="ph__tag"><b>${p.model}</b>产品主图 · 4:5 · 浅底正面/45°</span></div>
-    <div class="ph r-4x5 pcard__ph2"><span class="ph__tag"><b>${p.model}·2</b>悬停图 · 4:5 · 细节/手持</span></div>
+  <a class="pcard__media rk-sweep" href="product.html?id=${p.id}" data-qv="${p.id}" data-cursor="View">
+    <div class="ph ph--studio r-4x5 pcard__ph"><span class="ph__tag"><b>${p.model}</b>${firstVar ? `${esc(firstVar.color)} · ` : ""}产品主图 · 4:5 · 浅底正面/45°</span></div>
+    <div class="ph ph--macro r-4x5 pcard__ph2"><span class="ph__tag"><b>${p.model}·2</b>悬停图 · 4:5 · 细节/手持</span></div>
     ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ""}
-    <button class="pcard__add" data-add="${p.id}" type="button">Add to bag — ${money(p.price)}</button>
+    <button class="pcard__cmp${cmpOn ? " is-on" : ""}" data-cmp="${p.id}" type="button" aria-pressed="${cmpOn}" aria-label="Compare ${esc(p.model)}"><i></i><span>Compare</span></button>
+    <button class="pcard__add" data-add="${p.id}"${firstVar ? ` data-variant="${esc(firstVar.sku + " · " + firstVar.color)}" data-price="${firstVar.price}"` : ""} type="button">Add to bag — ${money(firstVar ? firstVar.price : p.price)}</button>
   </a>
   <div class="pcard__info">
-    <div><h3 class="pcard__name"><a href="product.html?id=${p.id}">${p.model}</a></h3><p class="pcard__spec">${o.spec === false ? p.famName : spec}</p></div>
-    <span class="pcard__price">${money(p.price)}</span>
+    <div><h3 class="pcard__name"><a href="product.html?id=${p.id}">${p.model}</a></h3><p class="pcard__spec">${o.spec === false ? p.famName : spec}</p>${swHTML}</div>
+    <span class="pcard__price num">${money(firstVar ? firstVar.price : p.price)}</span>
   </div>
 </article>`;
   }
@@ -206,17 +286,18 @@
   const FREE = 79;
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
   const save = (c) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} };
-  function addToCart(id, qty = 1, variant = "") {
+  function addToCart(id, qty = 1, variant = "", price) {
     const p = byId(id); if (!p) return;
     const c = load(); const key = id + "|" + variant;
     const line = c.find((l) => l.key === key);
-    line ? (line.qty += qty) : c.push({ key, id, variant, qty });
+    const unitPrice = price != null ? +price : p.price;
+    line ? (line.qty += qty, line.price = unitPrice) : c.push({ key, id, variant, qty, price: unitPrice });
     save(c); renderCart(); open("cart");
   }
   function renderCart() {
     const c = load().filter((l) => byId(l.id));
     const n = c.reduce((s, l) => s + l.qty, 0);
-    const sub = c.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
+    const sub = c.reduce((s, l) => s + (l.price ?? byId(l.id).price) * l.qty, 0);
     const cnt = $("#cartCount"); if (cnt) { cnt.textContent = n; cnt.classList.toggle("has", n > 0); }
     const nEl = $("#cartN"); if (nEl) nEl.textContent = n ? `(${n})` : "";
     const body = $("#cartBody"), foot = $("#cartFoot"); if (!body) return;
@@ -224,32 +305,138 @@
       body.innerHTML = `<div class="cart-empty"><p class="t-h4" style="margin-bottom:8px">Your bag is empty.</p><p class="t-small">Start with a classic.</p><p style="margin-top:24px"><a class="btn btn--line btn--sm" href="shop.html">Shop knives</a></p></div>`;
       foot.innerHTML = ""; return;
     }
-    body.innerHTML = c.map((l) => { const p = byId(l.id); return `<div class="cart-line">
+    body.innerHTML = c.map((l) => { const p = byId(l.id); const lp = l.price ?? p.price; return `<div class="cart-line">
       <div class="ph"><span class="ph__tag" style="left:6px;bottom:4px;font-size:9px"><b>${p.model}</b></span></div>
-      <div><h5>${p.name}</h5><p>${[p.steel, l.variant].filter(Boolean).join(" · ")}</p>
-        <div class="qty"><button data-q="-1" data-k="${l.key}" aria-label="Decrease">−</button><span>${l.qty}</span><button data-q="1" data-k="${l.key}" aria-label="Increase">+</button></div></div>
-      <div style="text-align:right"><div class="num">${money(p.price * l.qty)}</div><button class="t-small" data-rm="${l.key}" style="margin-top:10px;text-decoration:underline">Remove</button></div></div>`; }).join("");
+      <div><h5>${p.name}</h5><p>${[p.steel, esc(l.variant || "")].filter(Boolean).join(" · ")}</p>
+        <div class="qty"><button data-q="-1" data-k="${esc(l.key)}" aria-label="Decrease">−</button><span>${l.qty}</span><button data-q="1" data-k="${esc(l.key)}" aria-label="Increase">+</button></div></div>
+      <div style="text-align:right"><div class="num">${money(lp * l.qty)}</div><button class="t-small" data-rm="${esc(l.key)}" style="margin-top:10px;text-decoration:underline">Remove</button></div></div>`; }).join("");
     const left = Math.max(0, FREE - sub);
     foot.innerHTML = `<p class="t-small" style="margin:0">${left > 0 ? `${money(left)} away from free tracked shipping` : "Free tracked shipping unlocked"}</p>
       <div class="ship-meter"><i style="transform:scaleX(${Math.min(1, sub / FREE)})"></i></div>
       <div class="cart-sum"><span>Subtotal</span><strong class="num">${money(sub)}</strong></div>
       <p class="t-small" style="margin:0">Taxes and shipping calculated at checkout. Buyer must be 18+.</p>
-      <button class="btn btn--solid btn--block" onclick="RK.toast('Demo only — checkout is handled by Shopify')">Checkout</button>`;
+      <button class="btn btn--solid btn--block" type="button" data-action="toast" data-msg="Demo only — checkout is handled by Shopify">Checkout</button>`;
+  }
+
+  /* ---------------- C6 Compare tray & modal ---------------- */
+  const CMP_KEY = "rk4_compare";
+  const loadCompare = () => { try { return JSON.parse(localStorage.getItem(CMP_KEY) || "[]").filter((id) => !!byId(id)).slice(0, 3); } catch { return []; } };
+  const saveCompare = (ids) => { try { localStorage.setItem(CMP_KEY, JSON.stringify(ids)); } catch {} };
+  let releaseCmpTrap = null;
+
+  function syncCompareButtons(ids) {
+    $$("[data-cmp]").forEach((b) => {
+      const on = ids.includes(b.dataset.cmp);
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+      if (b.dataset.cmpLabel) b.textContent = on ? "In compare" : b.dataset.cmpLabel;
+    });
+  }
+  function renderCompareTray() {
+    const ids = loadCompare();
+    syncCompareButtons(ids);
+    const tray = $("#rkCmpTray"), itemsEl = $("#rkCmpItems"), openBtn = $("#rkCmpOpen");
+    if (!tray) return;
+    const on = ids.length > 0;
+    tray.classList.toggle("is-on", on);
+    tray.setAttribute("aria-hidden", String(!on));
+    document.body.classList.toggle("rk-cmp-open", on);
+    if (!on) { itemsEl.innerHTML = ""; return; }
+    itemsEl.innerHTML = ids.map((id) => {
+      const p = byId(id);
+      return `<span class="rk-cmp-pill"><span>${esc(p.model)}</span><button type="button" data-cmp-rm="${id}" aria-label="Remove ${esc(p.model)}">×</button></span>`;
+    }).join("") + `<span class="t-small">${ids.length}/3 selected</span>`;
+    openBtn.textContent = `Compare (${ids.length})`;
+  }
+  function toggleCompare(id) {
+    if (!byId(id)) return;
+    const ids = loadCompare();
+    const idx = ids.indexOf(id);
+    if (idx >= 0) { ids.splice(idx, 1); saveCompare(ids); renderCompareTray(); return; }
+    if (ids.length >= 3) { toast("Compare holds up to 3 knives — remove one first"); return; }
+    ids.push(id); saveCompare(ids); renderCompareTray();
+    toast(`Added ${byId(id).model} to compare`);
+  }
+  function openCompareModal() {
+    const ids = loadCompare();
+    if (!ids.length) return;
+    const prods = ids.map((id) => ({ p: byId(id), d: DET[id] || {} }));
+    const fmtLen = (v) => v != null ? `${Number(v).toFixed(v % 1 ? 1 : 0)} mm` : "—";
+    const fmtW = (v) => v != null ? `${Number(v).toFixed(v % 1 ? 1 : 0)} g` : "—";
+    const fmtArr = (a, fallback) => (a && a.length) ? a.join(", ") : (fallback || "—");
+    const rows = [
+      ["Price", prods.map(({ p }) => money(p.price))],
+      ["Blade steel", prods.map(({ p, d }) => d.bladeSteel || p.steel || "—")],
+      ["Hardness", prods.map(({ d }) => d.bladeHardness || "—")],
+      ["Blade length", prods.map(({ d }) => fmtLen(d.bladeLength))],
+      ["Overall length", prods.map(({ d }) => fmtLen(d.overallLength))],
+      ["Weight", prods.map(({ d }) => fmtW(d.netWeight))],
+      ["Lock", prods.map(({ p, d }) => fmtArr(d.lockingMechanism, p.fam === "fixed" ? "Fixed blade" : p.lock))],
+      ["Opening", prods.map(({ d }) => fmtArr(d.openingMechanism))],
+      ["Handle", prods.map(({ d }) => fmtArr(d.handleMaterial))]
+    ];
+    $("#rkCmpTable").innerHTML = `<table class="rk-cmp-tbl">
+      <thead><tr><th>Model</th>${prods.map(({ p }) => `<th><div class="rk-cmp-colhead">
+        <div class="ph ph--studio"><span class="ph__tag"><b>${p.model}</b></span></div>
+        <a href="product.html?id=${p.id}">${esc(p.name)}</a>
+        <span class="t-small">${esc(p.famName)}</span>
+      </div></th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([lbl, vals]) => {
+        const diff = vals.length > 1 && new Set(vals).size > 1;
+        return `<tr${diff ? ' class="is-diff"' : ""}><td>${lbl}</td>${vals.map((v) => `<td class="num">${esc(v)}</td>`).join("")}</tr>`;
+      }).join("")}</tbody>
+    </table>`;
+    $("#rkCmpScrim").classList.add("is-open");
+    $("#rkCmpWrap").classList.add("is-open");
+    $("#rkCmpWrap").setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
+    if (releaseCmpTrap) releaseCmpTrap();
+    releaseCmpTrap = trap($("#rkCmpWrap"));
+    setTimeout(() => $("#rkCmpClose")?.focus(), 40);
+  }
+  function closeCompareModal() {
+    const wrap = $("#rkCmpWrap");
+    if (!wrap || !wrap.classList.contains("is-open")) return;
+    $("#rkCmpScrim").classList.remove("is-open");
+    wrap.classList.remove("is-open");
+    wrap.setAttribute("aria-hidden", "true");
+    document.documentElement.style.overflow = "";
+    if (releaseCmpTrap) { releaseCmpTrap(); releaseCmpTrap = null; }
+  }
+
+  /* ---------------- C8 Soft 18+ Notice ---------------- */
+  function initAgeNotice() {
+    const bar = $("#rkAgeBar"); if (!bar) return;
+    let ack = false;
+    try { ack = localStorage.getItem("rk4_age") === "1"; } catch {}
+    if (ack) return;
+    setTimeout(() => {
+      bar.classList.add("is-on");
+      bar.setAttribute("aria-hidden", "false");
+    }, reduce ? 0 : 900);
+    $("#rkAgeOk")?.addEventListener("click", () => {
+      try { localStorage.setItem("rk4_age", "1"); } catch {}
+      bar.classList.remove("is-on");
+      bar.setAttribute("aria-hidden", "true");
+    });
   }
 
   /* ---------------- Overlays ---------------- */
-  let openId = null;
+  let openId = null, releaseOverlayTrap = null;
   function open(id) {
     closeAll(); const el = $("#" + id); if (!el) return;
     el.classList.add("is-open"); openId = id;
-    if (id !== "search") $("#scrim").classList.add("is-open"); else $("#scrim").classList.add("is-open");
+    $("#scrim").classList.add("is-open");
     document.documentElement.style.overflow = "hidden";
+    releaseOverlayTrap = trap(el);
     if (id === "search") setTimeout(() => $("#searchInput")?.focus(), 250);
+    else setTimeout(() => el.querySelector("[data-close]")?.focus(), 60);
   }
   function closeAll() {
     $$(".drawer.is-open,.search.is-open").forEach((e) => e.classList.remove("is-open"));
     $("#scrim")?.classList.remove("is-open"); openId = null;
     document.documentElement.style.overflow = "";
+    if (releaseOverlayTrap) { releaseOverlayTrap(); releaseOverlayTrap = null; }
   }
 
   /* ---------------- Search overlay ---------------- */
@@ -264,7 +451,7 @@
     all.firstChild.textContent = q ? `See all ${list.length} results ` : "Open full search ";
     res.innerHTML = list.length ? list.slice(0, 4).map((p) => `<a class="sres" href="product.html?id=${p.id}">
       <div class="ph"><span class="ph__tag"><b>${p.model}</b>4:5</span></div><h5>${p.name}</h5><p>${p.famName} · ${money(p.price)}</p></a>`).join("")
-      : `<p class="t-body" style="grid-column:1/-1">No knives match “${q}”. Try a model (P801), a steel (14C28N) or a type (fixed blade).</p>`;
+      : `<p class="t-body" style="grid-column:1/-1">No knives match “${esc(q)}”. Try a model (P801), a steel (14C28N) or a type (fixed blade).</p>`;
   }
 
   /* ---------------- Header behaviour ---------------- */
@@ -303,7 +490,7 @@
     hdr.addEventListener("mouseenter", () => clearTimeout(t));
     $$(".hdr__nav > a, .hdr__tools > *").forEach((a) => a.addEventListener("mouseenter", () => { clearTimeout(t); t = setTimeout(closeMega, 120); }));
     scrim.addEventListener("click", closeMega);
-    addEventListener("keydown", (e) => { if (e.key === "Escape") { closeMega(); closeAll(); } });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") { closeMega(); closeAll(); closeCompareModal(); } });
   }
 
   /* ---------------- Reveal ---------------- */
@@ -345,9 +532,38 @@
 
   /* ---------------- Global events ---------------- */
   function initEvents() {
+    function applyCardSwatch(btn) {
+      const id = btn.dataset.swId, idx = +btn.dataset.swIdx;
+      const d = DET[id]; const v = d && d.variants && d.variants[idx]; if (!v) return;
+      const el = btn.closest(".pcard"); if (!el) return;
+      $$(".pcard__sw", el).forEach((b) => { const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+      const pr = $(".pcard__price", el); if (pr) pr.textContent = money(v.price);
+      const ab = $(".pcard__add", el);
+      if (ab) {
+        ab.dataset.variant = `${v.sku} · ${v.color}`;
+        ab.dataset.price = String(v.price);
+        ab.textContent = `Add to bag — ${money(v.price)}`;
+      }
+      const tag = $(".pcard__ph .ph__tag", el);
+      const p = byId(id);
+      if (tag && p) tag.innerHTML = `<b>${p.model}</b>${esc(v.color)} · 产品主图 · 4:5 · 浅底正面/45°`;
+    }
+    document.addEventListener("mouseover", (e) => { const sw = e.target.closest(".pcard__sw"); if (sw) applyCardSwatch(sw); });
+    document.addEventListener("focusin", (e) => { const sw = e.target.closest(".pcard__sw"); if (sw) applyCardSwatch(sw); });
     document.addEventListener("click", (e) => {
+      const cmp = e.target.closest("[data-cmp]");
+      if (cmp) { e.preventDefault(); e.stopPropagation(); toggleCompare(cmp.dataset.cmp); return; }
+      const crm = e.target.closest("[data-cmp-rm]");
+      if (crm) { e.preventDefault(); toggleCompare(crm.dataset.cmpRm); return; }
+      if (e.target.closest("#rkCmpClear")) { saveCompare([]); renderCompareTray(); closeCompareModal(); return; }
+      if (e.target.closest("#rkCmpOpen")) { openCompareModal(); return; }
+      if (e.target.closest("#rkCmpClose") || e.target.id === "rkCmpScrim" || e.target.id === "rkCmpWrap") { closeCompareModal(); return; }
+      const act = e.target.closest('[data-action="toast"]');
+      if (act) { e.preventDefault(); toast(act.dataset.msg || "Done"); return; }
+      const sw = e.target.closest(".pcard__sw");
+      if (sw) { e.preventDefault(); e.stopPropagation(); applyCardSwatch(sw); return; }
       const add = e.target.closest("[data-add]");
-      if (add) { e.preventDefault(); e.stopPropagation(); addToCart(add.dataset.add, 1, add.dataset.variant || ""); return; }
+      if (add) { e.preventDefault(); e.stopPropagation(); addToCart(add.dataset.add, 1, add.dataset.variant || "", add.dataset.price ? +add.dataset.price : undefined); return; }
       const op = e.target.closest("[data-open]"); if (op) { e.preventDefault(); open(op.dataset.open); return; }
       if (e.target.closest("[data-close]") || e.target.id === "scrim") { closeAll(); return; }
       const q = e.target.closest(".qty [data-q]");
@@ -356,6 +572,10 @@
       const acc = e.target.closest(".acc__btn"); if (acc) { const it = acc.closest(".acc__item"); it.classList.toggle("is-open"); acc.setAttribute("aria-expanded", it.classList.contains("is-open")); return; }
       const mn = e.target.closest(".mnav__top"); if (mn) { mn.parentElement.classList.toggle("is-open"); return; }
       const sq = e.target.closest("#search [data-q]"); if (sq) { e.preventDefault(); $("#searchInput").value = sq.dataset.q; renderSearch(sq.dataset.q); return; }
+    });
+    document.addEventListener("submit", (e) => {
+      const nf = e.target.closest('form[data-action="newsletter"]');
+      if (nf) { e.preventDefault(); nf.reset(); toast("Subscribed — thank you"); }
     });
     const si = $("#searchInput");
     si?.addEventListener("input", () => renderSearch(si.value));
@@ -372,10 +592,10 @@
   function boot() {
     const h = $("#rk-header"); if (h) h.outerHTML = headerHTML();
     const f = $("#rk-footer"); if (f) f.outerHTML = footerHTML();
-    initHeader(); initEvents(); renderCart(); renderSearch(""); initReveal(); initCursor();
+    initHeader(); initEvents(); renderCart(); renderCompareTray(); renderSearch(""); initReveal(); initCursor(); initAgeNotice();
     document.dispatchEvent(new CustomEvent("rk:ready"));
   }
 
-  window.RK = { $, $$, money, byId, card, addToCart, open, closeAll, toast, initReveal, searchCatalog, catalog: CAT, collections: COL, details: window.RK_DETAILS || {}, reduce };
+  window.RK = { $, $$, money, esc, trap, byId, card, addToCart, toggleCompare, renderCompareTray, open, closeAll, toast, initReveal, searchCatalog, catalog: CAT, collections: COL, details: DET, review: isReview, reduce };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 })();

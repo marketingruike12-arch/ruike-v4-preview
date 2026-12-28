@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/rk.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ===================== CAMPAIGNS ===================== */
 
@@ -128,7 +129,17 @@
 <main>
   <!-- ============ 1. CAMPAIGN HERO ============ -->
   <section class="cmp-hero hero" id="hero" data-hero-el data-dark data-prestige="Image with text overlay — full screen campaign hero">
-    <div class="ph ph--dark cmp-hero__media"><span class="ph__tag"><b>C-1</b>当季活动全屏主图 · 16:9 · 冬季低温山林/营地暗调环境，Jager F118 置于霜石或手持特写，侧逆光</span></div>
+    <div class="ph ph--night cmp-hero__media">
+      <svg class="ph__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" transform="translate(510 170) rotate(-13 420 240)">
+          <path d="M68 232 Q256 196 472 212 L472 278 Q242 286 68 232 Z"/>
+          <line x1="472" y1="200" x2="472" y2="292"/>
+          <rect x="472" y="218" width="332" height="58" rx="14"/>
+          <circle cx="550" cy="247" r="7"/><circle cx="734" cy="247" r="7"/>
+        </g>
+      </svg>
+      <span class="ph__tag"><b>C-1</b>当季活动全屏主图 · 16:9 · 冬季低温山林/营地暗调环境，Jager F118 置于霜石或手持特写，侧逆光</span>
+    </div>
     <div class="cmp-hero__shade"></div>
 
     <div class="wrap cmp-hero__in">
@@ -146,8 +157,7 @@
         </div>
         <div class="cmp-count" aria-label="Time remaining in campaign">
           <span class="cmp-count__lbl">Ends in</span>
-          <span class="cmp-count__val num" id="cmpCountdown">18:06:42</span>
-          <span class="cmp-count__unit">days : hours : min</span>
+          <span class="cmp-count__val num" id="cmpCountdown">18d 06h 42m</span>
         </div>
       </div>
     </div>
@@ -171,7 +181,7 @@
   <section class="sec bg-stone cmp-story" data-prestige="Custom section: rk-asymmetric-editorial — fallback: Image with text (multi-row)">
     <div class="wrap cmp-story__grid">
       <div>
-        <div class="ph r-4x5" data-r="img"><span class="ph__tag"><b>C-2</b>户外实测主图 · 4:5 · 冬季营地削木/备材，佩戴手套握持直刀，阴天柔光低饱和</span></div>
+        <div class="ph ph--field rk-sweep r-4x5" data-r="img"><span class="ph__tag"><b>C-2</b>户外实测主图 · 4:5 · 冬季营地削木/备材，佩戴手套握持直刀，阴天柔光低饱和</span></div>
         <p class="cmp-story__cap" data-r>Field notes — cold-weather grip and straightforward blade care.</p>
       </div>
       <div class="cmp-story__side">
@@ -181,7 +191,7 @@
           <p class="t-lead">Cold weather removes patience for fussy hardware. Every piece in this edit favours confident grip, simple geometry and steels that sharpen cleanly back at camp.</p>
           <p style="margin:6px 0 0"><a class="link-arrow" href="support.html#care">Read knife care guide <span class="arr">→</span></a></p>
         </div>
-        <div class="ph r-16x10" data-r="img" style="--d:.12s"><span class="ph__tag"><b>C-3</b>环境静物辅图 · 16:10 · F186/P875/LD43 置于微霜岩石与松针间，自然散射光</span></div>
+        <div class="ph ph--macro rk-sweep r-16x10" data-r="img" style="--d:.12s"><span class="ph__tag"><b>C-3</b>环境静物辅图 · 16:10 · F186/P875/LD43 置于微霜岩石与松针间，自然散射光</span></div>
       </div>
     </div>
   </section>
@@ -258,7 +268,7 @@ document.addEventListener("rk:ready", () => {
       const d = Math.floor(minsTotal / 1440);
       const h = Math.floor((minsTotal % 1440) / 60);
       const m = minsTotal % 60;
-      cdEl.textContent = `${pad(d)}:${pad(h)}:${pad(m)}`;
+      cdEl.textContent = `${pad(d)}d ${pad(h)}h ${pad(m)}m`;
       cdEl.closest(".cmp-count")?.setAttribute("aria-label", `Ends in ${d} days, ${h} hours, ${m} minutes`);
     };
     renderCD();

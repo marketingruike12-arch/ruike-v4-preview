@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/rk.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ===================== HOME ===================== */
 
 /* 1. Hero — full-bleed cinematic slideshow */
-.hero{position:relative;height:100vh;min-height:680px;color:var(--on-dark);background:var(--dark);overflow:hidden}
+.hero{position:relative;height:100svh;min-height:640px;max-height:1080px;color:var(--on-dark);background:var(--dark);overflow:hidden}
 .hero__slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--e-io)}
 .hero__slide.is-active{opacity:1}
 .hero__media{position:absolute;inset:0;height:100%;transform:scale(1.08);transition:transform 7s linear}
@@ -24,6 +25,7 @@
 .hero__content{position:absolute;left:0;right:0;bottom:clamp(108px,13vh,150px);z-index:2}
 .hero__kicker{color:var(--on-dark-2);margin-bottom:26px}
 .hero__title{max-width:12ch}
+@media (min-width:1440px){.hero__title{font-size:clamp(96px,9.2vw,176px)}}
 .hero__row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:36px}
 .hero__sub{margin:0;max-width:38ch;color:var(--on-dark-2);font-size:clamp(15px,1.15vw,17px);line-height:1.55}
 .hero__ctas{display:flex;gap:12px;flex:none}
@@ -47,6 +49,37 @@
 .story__text{font:500 clamp(30px,3.6vw,60px)/1.12 var(--f-display);letter-spacing:-.035em;margin:0;max-width:22ch}
 .story__text .w{color:rgba(20,19,16,.16);transition:color .5s ease}
 .story__text .w.on{color:var(--ink)}
+@media print{.story__text .w{color:var(--ink)!important}}
+
+/* 2b. C1 — Pivot Scrubber (signature folding deployment mechanics) */
+.rk-pivot{position:relative;background:var(--stone)}
+.rk-pivot__pin{position:sticky;top:0;height:100svh;min-height:660px;max-height:1040px;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--hdr) + 20px) 32px;overflow:hidden}
+.rk-pivot__pin>.wrap,.hs__pin>.wrap{width:100%}
+.rk-pivot__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(16px,2.4vh,32px)}
+.rk-pivot__head .t-label{margin-bottom:12px}
+.rk-pivot__stage{position:relative;padding:clamp(16px,2.4vw,32px) clamp(12px,2vw,28px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);cursor:grab;user-select:none;touch-action:pan-y}
+.rk-pivot__stage:active{cursor:grabbing}
+.rk-pivot__svg{width:100%;max-height:clamp(200px,34vh,320px);height:auto;color:var(--ink);overflow:visible}
+.rk-pivot__svg.is-settle{animation:rkLockSettle 140ms var(--e-out)}
+@keyframes rkLockSettle{0%{transform:scale(1)}45%{transform:scale(.995)}100%{transform:scale(1)}}
+.rk-pivot__blade{transform-box:view-box;transform-origin:412px 142px;will-change:transform}
+.rk-pivot__lockbar{stroke:rgba(20,19,16,.38);stroke-width:1.3;transition:stroke .22s ease,stroke-width .22s ease}
+.rk-pivot.is-locked .rk-pivot__lockbar{stroke:var(--ink);stroke-width:2.1}
+.rk-pivot__lockdot{fill:var(--accent);opacity:0;transition:opacity .25s ease}
+.rk-pivot.is-locked .rk-pivot__lockdot{opacity:1}
+.rk-pivot__ctrl{display:flex;align-items:center;gap:18px;margin-top:14px}
+.rk-pivot__slider{position:relative;flex:1;height:28px;display:flex;align-items:center;cursor:pointer;outline:none}
+.rk-pivot__slider:focus-visible .rk-pivot__thumb{outline:2px solid var(--accent);outline-offset:3px}
+.rk-pivot__track{width:100%;height:1px;background:var(--line-2);position:relative}
+.rk-pivot__fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.rk-pivot__thumb{position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.rk-pivot__deg{font-size:12.5px;color:var(--steel);min-width:98px;text-align:right;white-space:nowrap}
+.rk-pivot__callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);margin-top:clamp(18px,2.4vh,28px)}
+.rk-pivot__call{padding-top:14px;border-top:1px solid var(--line-2);opacity:.26;transform:translate3d(0,8px,0);transition:opacity .45s ease,transform .55s var(--e-out)}
+.rk-pivot__call.is-on{opacity:1;transform:none}
+.rk-pivot__call span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.rk-pivot__call strong{display:block;font:500 17px/1.25 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.rk-pivot__call p{margin:4px 0 0;font-size:13px;color:var(--steel)}
 .story__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:clamp(56px,7vw,104px);padding-top:28px;border-top:1px solid var(--line)}
 .stats{display:flex;gap:clamp(32px,5vw,88px);margin:0}
 .stats div{display:grid;gap:6px}
@@ -55,7 +88,10 @@
 
 /* 3. Families — pinned horizontal track */
 .hs{position:relative;background:var(--paper)}
-.hs__pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:calc(var(--hdr) + 16px) 0 24px}
+.hs__pin{position:sticky;top:0;height:100svh;min-height:620px;max-height:1040px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:calc(var(--hdr) + 16px) 0 24px}
+.hs.is-static .hs__pin{position:relative;height:auto;min-height:0;max-height:none;padding-block:clamp(72px,8vw,112px)}
+.hs.is-static .hs__track{overflow-x:auto;padding-bottom:12px;transform:none!important}
+.hs.is-static .hs__progress{display:none}
 .hs__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(18px,2.2vh,36px)}
 .hs__track{display:flex;gap:clamp(16px,1.6vw,28px);padding-inline:var(--gut);will-change:transform}
 .hs__card{flex:none;width:max(400px,min(62vw,980px,calc((100vh - 340px) * 16 / 9)));display:grid;gap:16px}
@@ -83,13 +119,26 @@
 .craft__cap b{color:var(--ink);font-weight:500}
 .craft__head{margin-bottom:clamp(64px,8vw,140px)}
 .craft__head .t-label{margin-bottom:22px}
-.craft__item{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .6s ease}
+.craft__item{min-height:min(62vh,520px);display:flex;flex-direction:column;justify-content:center;padding:32px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .6s ease}
 .craft__item.is-on{opacity:1}
-.craft__item:last-child{min-height:48vh}
+.craft__item:last-child{min-height:min(48vh,420px)}
 .craft__no{font-size:13px;color:var(--mute);margin-bottom:28px}
 .craft__item h3{margin-bottom:18px}
 .craft__specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
 .craft__specs li{font-size:12.5px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--steel)}
+
+/* 5b. C3 — Knife Finder (3-step selector) */
+.rk-finder__grid{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(28px,5vw,76px);align-items:start}
+.rk-finder__steps{display:grid;gap:24px}
+.rk-finder__step{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line-2)}
+.rk-finder__lbl{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rk-finder__opts{display:flex;gap:8px;flex-wrap:wrap}
+.rk-finder__res{display:grid;gap:18px}
+.rk-finder__note{margin:0;font-size:13.5px;color:var(--steel)}
+.rk-finder__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rk-finder__why{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rk-finder__why span{font-size:11px;color:var(--steel);padding:3px 8px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper)}
+.rk-finder__foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
 
 /* 6. Activity tiles */
 .use{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(14px,1.4vw,24px);align-items:end}
@@ -115,17 +164,19 @@
 
 /* 8. Gateway */
 .gate{position:relative;display:block;overflow:hidden;color:var(--on-dark);background:var(--dark)}
-.gate .ph{position:absolute;inset:0;height:100%;opacity:.9;transition:transform 1.6s var(--e-out)}
+.gate .ph{position:absolute;inset:0;height:100%;opacity:.92;transition:transform 1.6s var(--e-out)}
 .gate .ph .ph__tag{top:18px;bottom:auto}
+.gate__shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,19,16,.28) 0%,rgba(20,19,16,.48) 60%,rgba(20,19,16,.84) 100%);pointer-events:none}
 .gate:hover .ph{transform:scale(1.03)}
 .gate__in{position:relative;z-index:2;min-height:clamp(420px,52vw,760px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:56px}
-.gate__word{display:flex;align-items:center;flex-wrap:wrap;gap:.22em;font:500 clamp(48px,8.6vw,152px)/.92 var(--f-display);letter-spacing:-.05em;margin-top:22px}
+.gate__word{display:flex;align-items:center;flex-wrap:wrap;gap:.22em;font:500 clamp(48px,8.6vw,152px)/.92 var(--f-display);letter-spacing:-.05em;margin-top:22px;color:var(--on-dark)}
 .gate__word .arr{font-size:.6em;transition:transform .8s var(--e-out)}
 .gate:hover .gate__word .arr{transform:translateX(.12em)}
 .gate__meta{display:flex;justify-content:space-between;gap:24px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line-dark);font-size:13px;color:var(--on-dark-2)}
 
 @media (max-width:1100px){
-  .story__grid,.craft__grid{grid-template-columns:1fr}
+  .story__grid,.craft__grid,.rk-finder__grid{grid-template-columns:1fr}
+  .rk-finder__cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .craft__sticky{position:relative;top:0}
   .craft__media{display:none}
   .craft__item{min-height:auto;opacity:1;padding:40px 0}
@@ -136,11 +187,22 @@
   .hero__scroll{display:none}
 }
 @media (max-width:900px){
+  .rk-pivot{height:auto!important}
+  .rk-pivot__pin{position:relative;height:auto;min-height:0;max-height:none;padding-block:clamp(64px,8vw,96px)}
+  .rk-pivot__callouts{grid-template-columns:1fr;gap:16px}
   .hs__pin{position:relative;height:auto;padding-block:96px}
   .hs__track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;transform:none!important}
   .hs__card{width:84vw;scroll-snap-align:start}
   .hs__end{width:70vw}
   .hs__progress{display:none}
+}
+@media (prefers-reduced-motion:reduce),print{
+  .rk-pivot{height:auto!important}
+  .rk-pivot__pin{position:relative;height:auto;min-height:0;max-height:none;padding-block:clamp(72px,8vw,112px)}
+  .rk-pivot__call{opacity:1!important;transform:none!important}
+  .hs__pin{position:relative;height:auto;min-height:0;max-height:none;padding-block:clamp(72px,8vw,112px)}
+  .hs__progress{display:none}
+  .craft__item,.craft__item:last-child{min-height:auto;opacity:1!important;padding:36px 0}
 }
 @media (max-width:640px){
   .hero__row{flex-direction:column;align-items:flex-start}
@@ -148,6 +210,7 @@
   .story__foot{flex-direction:column;align-items:flex-start}
   .stats{gap:28px}
   .use{grid-template-columns:1fr}
+  .rk-finder__cards{grid-template-columns:1fr}
   .gate__meta{flex-direction:column}
 }
 </style>
@@ -159,13 +222,45 @@
   <!-- ============ 1. HERO ============ -->
   <section class="hero" id="hero" data-hero-el data-dark data-prestige="Slideshow — full screen, video/image, 3 slides">
     <div class="hero__slide is-active">
-      <div class="ph ph--dark hero__media"><span class="ph__tag"><b>H1-A</b>首屏主视觉 1 · 全屏 16:9 视频(8–12s 循环)或静帧 · 折刀置于深色石面，侧逆光勾勒刃线</span></div>
+      <div class="ph ph--night hero__media">
+        <svg class="ph__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.2" transform="translate(510 155) rotate(-14 420 260)">
+            <path d="M90 250 Q260 220 430 228 L430 282 Q240 286 90 250 Z"/>
+            <path d="M430 222 L770 226 Q792 228 794 252 Q792 278 768 282 L430 284 Z"/>
+            <line x1="160" y1="252" x2="424" y2="252" stroke-opacity=".55"/>
+            <circle cx="456" cy="253" r="14"/><circle cx="456" cy="253" r="6"/>
+            <line x1="504" y1="255" x2="736" y2="255" stroke-opacity=".5"/>
+            <circle cx="754" cy="254" r="6"/>
+          </g>
+        </svg>
+        <span class="ph__tag"><b>H1-A</b>首屏主视觉 1 · 全屏 16:9 视频(8–12s 循环)或静帧 · 折刀置于深色石面，侧逆光勾勒刃线</span>
+      </div>
     </div>
     <div class="hero__slide">
-      <div class="ph ph--dark hero__media"><span class="ph__tag"><b>H1-B</b>首屏主视觉 2 · 全屏 16:9 · 户外林地/营地，手持直刀或多功能刀，自然光</span></div>
+      <div class="ph ph--dark hero__media">
+        <svg class="ph__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.2" transform="translate(490 175) rotate(-10 420 240)">
+            <path d="M70 236 Q250 198 468 214 L468 278 Q240 284 70 236 Z"/>
+            <line x1="468" y1="202" x2="468" y2="294"/>
+            <rect x="468" y="218" width="330" height="58" rx="14"/>
+            <circle cx="545" cy="247" r="7"/><circle cx="730" cy="247" r="7"/>
+          </g>
+        </svg>
+        <span class="ph__tag"><b>H1-B</b>首屏主视觉 2 · 全屏 16:9 · 户外林地/营地，手持直刀或多功能刀，自然光</span>
+      </div>
     </div>
     <div class="hero__slide">
-      <div class="ph ph--dark hero__media"><span class="ph__tag"><b>H1-C</b>首屏主视觉 3 · 全屏 16:9 · M 系列钛柄微距，冷调棚拍</span></div>
+      <div class="ph ph--night hero__media">
+        <svg class="ph__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.2" transform="translate(520 140) rotate(-18 400 260)">
+            <rect x="380" y="216" width="380" height="64" rx="18"/>
+            <path d="M120 248 Q260 218 380 222 L380 278 Q245 280 120 248 Z"/>
+            <circle cx="412" cy="248" r="18"/><circle cx="412" cy="248" r="7"/>
+            <path d="M460 262 L690 262" stroke-opacity=".5"/>
+          </g>
+        </svg>
+        <span class="ph__tag"><b>H1-C</b>首屏主视觉 3 · 全屏 16:9 · M 系列钛柄微距，冷调棚拍</span>
+      </div>
     </div>
     <div class="hero__shade"></div>
 
@@ -209,6 +304,78 @@
     </div>
   </section>
 
+  <!-- ============ 2b. C1 PIVOT SCRUBBER (SIGNATURE KNIFE MECHANICS) ============ -->
+  <section class="rk-pivot" id="pivot" data-model="ruike-p108" data-prestige="Custom section: rk-pivot-scrubber">
+    <div class="rk-pivot__pin">
+      <div class="wrap">
+        <div class="rk-pivot__head">
+          <div>
+            <p class="t-label">Mechanics · RUIKE P108</p>
+            <h2 class="t-h2" data-r="mask"><span class="ln"><span>One flick. Zero play.</span></span></h2>
+          </div>
+          <a class="link-arrow" href="product.html?id=ruike-p108">Inspect RUIKE P108 <span class="arr">→</span></a>
+        </div>
+
+        <div class="rk-pivot__stage" id="pivStage">
+          <svg class="rk-pivot__svg" id="pivSvg" viewBox="0 0 800 280" role="img" aria-label="RUIKE P108 folding blade deployment schematic">
+            <!-- Precision reference axis -->
+            <line x1="90" y1="142" x2="720" y2="142" stroke="currentColor" stroke-opacity=".1" stroke-width="1"/>
+            <!-- Pivoting blade group (origin at pivot 412,142) -->
+            <g class="rk-pivot__blade" id="pivBlade">
+              <!-- Drop-point blade profile extending left -->
+              <path d="M124 134 Q212 117 412 118 L412 167 Q256 171 124 134 Z" fill="rgba(20,19,16,.045)" stroke="currentColor" stroke-width="1.45"/>
+              <!-- Flat grind bevel line -->
+              <path d="M138 135 Q250 132 396 132" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-width="1"/>
+              <!-- Flipper tang tab -->
+              <path d="M398 167 L384 182 Q396 184 412 174 Z" fill="rgba(20,19,16,.07)" stroke="currentColor" stroke-width="1.2"/>
+            </g>
+            <!-- Stainless frame handle (right side) -->
+            <g>
+              <path d="M392 116 L668 119 Q690 120 692 142 Q690 165 668 167 L392 169 Q384 168 384 142 Q384 117 392 116 Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+              <!-- Frame lock relief cut + lock bar -->
+              <path class="rk-pivot__lockbar" id="pivLockBar" d="M438 148 L592 148 L592 166" fill="none"/>
+              <!-- Pocket clip contour -->
+              <path d="M530 128 L664 132 Q672 135 664 140 L548 138" fill="none" stroke="currentColor" stroke-opacity=".34" stroke-width="1"/>
+              <!-- Ball bearing pivot assembly -->
+              <circle cx="412" cy="142" r="14" fill="var(--paper)" stroke="currentColor" stroke-width="1.35"/>
+              <circle cx="412" cy="142" r="6" fill="none" stroke="currentColor" stroke-width="1.15"/>
+              <!-- Lock-engaged indicator dot (accent <1%) -->
+              <circle class="rk-pivot__lockdot" id="pivLockDot" cx="432" cy="157" r="3"/>
+              <!-- Handle screws & lanyard hole -->
+              <circle cx="628" cy="143" r="4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/>
+              <circle cx="668" cy="143" r="5.5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/>
+            </g>
+          </svg>
+
+          <div class="rk-pivot__ctrl">
+            <div class="rk-pivot__slider" id="pivSlider" role="slider" tabindex="0" aria-label="Blade deployment angle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% folded">
+              <div class="rk-pivot__track"><div class="rk-pivot__fill" id="pivFill"></div><span class="rk-pivot__thumb" id="pivThumb"></span></div>
+            </div>
+            <span class="rk-pivot__deg num" id="pivDeg">0% · Folded</span>
+          </div>
+        </div>
+
+        <div class="rk-pivot__callouts" id="pivCalls">
+          <div class="rk-pivot__call" data-at="30">
+            <span>01 · Steel</span>
+            <strong id="pivSteel">14C28N</strong>
+            <p id="pivHardness">58–60 HRC · 88 mm Drop Point</p>
+          </div>
+          <div class="rk-pivot__call" data-at="60">
+            <span>02 · Pivot</span>
+            <strong id="pivPivot">Ball Bearing Washer</strong>
+            <p id="pivOpen">Flipper deployment · centred travel</p>
+          </div>
+          <div class="rk-pivot__call" data-at="100">
+            <span>03 · Lockup</span>
+            <strong id="pivLock">Frame Lock</strong>
+            <p id="pivSafety">Beta Plus secondary safety</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 3. FAMILIES (pinned horizontal) ============ -->
   <section class="hs" id="families" data-prestige="Custom section: rk-horizontal-collections — fallback: Collection list (carousel)">
     <div class="hs__pin">
@@ -222,17 +389,17 @@
 
       <div class="hs__track" id="hsTrack">
         <a class="hs__card" href="shop.html?c=folding" data-cursor="Shop folding">
-          <div class="ph"><span class="ph__tag"><b>F-01</b>折刀系列 · 16:9 · 3–5 把 P/M/D 系列折刀俯拍阵列，浅灰石面</span></div>
+          <div class="ph ph--studio rk-sweep"><span class="ph__tag"><b>F-01</b>折刀系列 · 16:9 · 3–5 把 P/M/D 系列折刀俯拍阵列，浅灰石面</span></div>
           <div class="hs__meta"><span class="hs__no">01</span><h3 class="t-h3">Folding knives</h3><span class="hs__count">41 knives</span></div>
           <div class="hs__series"><span>P Series</span><span>M Series</span><span>D Series</span></div>
         </a>
         <a class="hs__card" href="shop.html?c=multi" data-cursor="Shop multi-tools">
-          <div class="ph"><span class="ph__tag"><b>F-02</b>多功能刀 · 16:9 · LD/L 系列工具展开扇形，秩序构图</span></div>
+          <div class="ph ph--macro rk-sweep"><span class="ph__tag"><b>F-02</b>多功能刀 · 16:9 · LD/L 系列工具展开扇形，秩序构图</span></div>
           <div class="hs__meta"><span class="hs__no">02</span><h3 class="t-h3">Multi-functional</h3><span class="hs__count">27 knives</span></div>
           <div class="hs__series"><span>S Series</span><span>M Series</span><span>L Series</span><span>LD Series</span></div>
         </a>
         <a class="hs__card" href="shop.html?c=fixed" data-cursor="Shop fixed blades">
-          <div class="ph"><span class="ph__tag"><b>F-03</b>直刀 · 16:9 · F118/F186 搭配刀鞘，原木或岩石背景</span></div>
+          <div class="ph ph--field rk-sweep"><span class="ph__tag"><b>F-03</b>直刀 · 16:9 · F118/F186 搭配刀鞘，原木或岩石背景</span></div>
           <div class="hs__meta"><span class="hs__no">03</span><h3 class="t-h3">Fixed blades</h3><span class="hs__count">5 knives</span></div>
           <div class="hs__series"><span>F Series</span></div>
         </a>
@@ -255,10 +422,10 @@
       <div class="craft__media">
         <div class="craft__sticky">
           <div class="craft__frame">
-            <div class="ph craft__ph is-on"><span class="ph__tag"><b>CR-1</b>钢材 · 4:5 · 刃面拉丝/开刃线微距，柔光</span></div>
-            <div class="ph craft__ph"><span class="ph__tag"><b>CR-2</b>轴承 · 4:5 · 刀轴与轴承结构特写，可用爆炸图</span></div>
-            <div class="ph craft__ph"><span class="ph__tag"><b>CR-3</b>锁定 · 4:5 · 框架锁/线锁咬合瞬间</span></div>
-            <div class="ph craft__ph"><span class="ph__tag"><b>CR-4</b>柄材 · 4:5 · G10 纹理与钛合金表面对比</span></div>
+            <div class="ph ph--macro craft__ph is-on"><span class="ph__tag"><b>CR-1</b>钢材 · 4:5 · 刃面拉丝/开刃线微距，柔光</span></div>
+            <div class="ph ph--studio craft__ph"><span class="ph__tag"><b>CR-2</b>轴承 · 4:5 · 刀轴与轴承结构特写，可用爆炸图</span></div>
+            <div class="ph ph--night craft__ph"><span class="ph__tag"><b>CR-3</b>锁定 · 4:5 · 框架锁/线锁咬合瞬间</span></div>
+            <div class="ph ph--field craft__ph"><span class="ph__tag"><b>CR-4</b>柄材 · 4:5 · G10 纹理与钛合金表面对比</span></div>
           </div>
           <p class="craft__cap"><span><b id="craftNo">01</b> / 04</span><span id="craftName">Steel</span></p>
         </div>
@@ -311,8 +478,58 @@
     </div>
   </section>
 
+  <!-- ============ 5b. C3 KNIFE FINDER ============ -->
+  <section class="sec sec--tight bg-stone rk-finder" id="finder" data-prestige="Custom section: rk-knife-finder">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Knife finder</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Three questions.</span></span><span class="ln" style="--d:.08s"><span>Three fits.</span></span></h2>
+        </div>
+        <button type="button" class="t-small" id="finderReset" style="text-decoration:underline">Reset choices</button>
+      </div>
+
+      <div class="rk-finder__grid">
+        <div class="rk-finder__steps">
+          <div class="rk-finder__step">
+            <span class="rk-finder__lbl">01 · Primary use</span>
+            <div class="rk-finder__opts" role="radiogroup" aria-label="Primary use" data-fgrp="use">
+              <button type="button" class="chip is-on" role="radio" aria-checked="true" data-fval="edc">Everyday Carry</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-fval="outdoor">Outdoor</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-fval="collecting">Collecting</button>
+            </div>
+          </div>
+          <div class="rk-finder__step">
+            <span class="rk-finder__lbl">02 · How you carry</span>
+            <div class="rk-finder__opts" role="radiogroup" aria-label="Carry style" data-fgrp="carry">
+              <button type="button" class="chip is-on" role="radio" aria-checked="true" data-fval="pocket">Pocket (folding / multi)</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-fval="belt">Belt / pack (fixed)</button>
+            </div>
+          </div>
+          <div class="rk-finder__step">
+            <span class="rk-finder__lbl">03 · Budget</span>
+            <div class="rk-finder__opts" role="radiogroup" aria-label="Budget" data-fgrp="budget">
+              <button type="button" class="chip" role="radio" aria-checked="false" data-fval="under-40">Under $40</button>
+              <button type="button" class="chip is-on" role="radio" aria-checked="true" data-fval="40-75">$40 – $75</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-fval="over-75">Over $75</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rk-finder__res" aria-live="polite">
+          <p class="rk-finder__note" id="finderNote"></p>
+          <div class="rk-finder__cards" id="finderGrid"></div>
+          <div class="rk-finder__foot">
+            <span class="t-small" id="finderCount"></span>
+            <a class="link-arrow" id="finderShopLink" href="shop.html?finder=edc,pocket,40-75">Open matching range in shop <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 6. BY ACTIVITY ============ -->
-  <section class="sec sec--tight" id="use" style="padding-top:0" data-prestige="Collection list (3 items, editorial / staggered)">
+  <section class="sec sec--tight" id="use" data-prestige="Collection list (3 items, editorial / staggered)">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -322,15 +539,15 @@
       </div>
       <div class="use">
         <a class="use__tile" href="shop.html?use=edc" data-cursor="Explore" data-r>
-          <div class="ph"><span class="ph__tag"><b>U-1</b>日常随身 · 4:5 · 城市通勤/桌面，口袋取刀瞬间</span></div>
+          <div class="ph ph--studio rk-sweep"><span class="ph__tag"><b>U-1</b>日常随身 · 4:5 · 城市通勤/桌面，口袋取刀瞬间</span></div>
           <div class="use__cap"><h3 class="t-h3">Everyday Carry</h3><span>21 knives →</span></div>
         </a>
         <a class="use__tile" href="shop.html?use=outdoor" data-cursor="Explore" data-r style="--d:.08s">
-          <div class="ph"><span class="ph__tag"><b>U-2</b>户外 · 3:4 · 营地削木/徒步，自然光</span></div>
+          <div class="ph ph--field rk-sweep"><span class="ph__tag"><b>U-2</b>户外 · 3:4 · 营地削木/徒步，自然光</span></div>
           <div class="use__cap"><h3 class="t-h3">Outdoor</h3><span>30 knives →</span></div>
         </a>
         <a class="use__tile" href="shop.html?use=collecting" data-cursor="Explore" data-r style="--d:.16s">
-          <div class="ph"><span class="ph__tag"><b>U-3</b>收藏 · 4:5 · M 系列钛柄细节，暗部留白</span></div>
+          <div class="ph ph--night rk-sweep"><span class="ph__tag"><b>U-3</b>收藏 · 4:5 · M 系列钛柄细节，暗部留白</span></div>
           <div class="use__cap"><h3 class="t-h3">Collecting</h3><span>M Series →</span></div>
         </a>
       </div>
@@ -341,7 +558,7 @@
   <section class="sec sec--tight" style="padding-top:0" data-prestige="Custom section: rk-duo-promo — fallback: Image with text overlay ×2">
     <div class="wrap duo">
       <a class="duo__tile bg-dark" href="campaigns.html" data-cursor="View campaign">
-        <div class="ph ph--dark"><span class="ph__tag"><b>D-1</b>当季活动主图 · 横版 · 活动产品组合场景</span></div>
+        <div class="ph ph--night rk-sweep"><span class="ph__tag"><b>D-1</b>当季活动主图 · 横版 · 活动产品组合场景</span></div>
         <div class="duo__txt">
           <p class="t-label">Campaign</p>
           <h3 class="t-h2" style="font-size:clamp(30px,3.2vw,52px)">The Winter Field Edit</h3>
@@ -349,7 +566,7 @@
         </div>
       </a>
       <a class="duo__tile" href="partnerships.html" data-cursor="Join">
-        <div class="ph"><span class="ph__tag"><b>D-2</b>品牌合作 · 竖/横皆可 · 创作者户外拍摄花絮</span></div>
+        <div class="ph ph--field rk-sweep"><span class="ph__tag"><b>D-2</b>品牌合作 · 竖/横皆可 · 创作者户外拍摄花絮</span></div>
         <div class="duo__txt">
           <p class="t-label">Partners</p>
           <h3 class="t-h2" style="font-size:clamp(30px,3.2vw,52px)">Field Partner Program</h3>
@@ -362,7 +579,17 @@
 
   <!-- ============ 8. SHOP GATEWAY ============ -->
   <a class="gate" href="shop.html" data-cursor="Enter" data-prestige="Image with text overlay (full width) → /collections/all">
-    <div class="ph ph--dark"><span class="ph__tag"><b>G-1</b>商城入口背景 · 21:9 全宽 · 全系产品整齐俯拍阵列，低调暗场</span></div>
+    <div class="ph ph--night">
+      <svg class="ph__art" viewBox="0 0 1600 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M180 260 L540 260 L540 296 L180 296 Z" opacity=".6"/>
+          <path d="M620 246 L1040 246 L1040 292 L620 292 Z" opacity=".75"/>
+          <path d="M1110 262 L1440 262 L1440 296 L1110 296 Z" opacity=".6"/>
+        </g>
+      </svg>
+      <span class="ph__tag"><b>G-1</b>商城入口背景 · 21:9 全宽 · 全系产品整齐俯拍阵列，低调暗场</span>
+    </div>
+    <div class="gate__shade"></div>
     <div class="wrap gate__in">
       <p class="t-label">The shop</p>
       <span class="gate__word">Shop all knives <span class="arr">→</span></span>
@@ -421,14 +648,82 @@ document.addEventListener("rk:ready", () => {
   }), { threshold: 0.6 });
   counters.forEach((c) => cio.observe(c));
 
+  /* ---- 2b. C1 Pivot Scrubber (scroll + drag + keyboard) ---- */
+  const pivSec = $("#pivot"), pivBlade = $("#pivBlade"), pivSvg = $("#pivSvg");
+  const pivSlider = $("#pivSlider"), pivFill = $("#pivFill"), pivThumb = $("#pivThumb"), pivDeg = $("#pivDeg");
+  const pivCalls = $$(".rk-pivot__call", pivSec);
+  const pivModel = (RK.details && RK.details[pivSec.dataset.model]) || null;
+  if (pivModel) {
+    $("#pivSteel").textContent = pivModel.bladeSteel || "14C28N";
+    $("#pivHardness").textContent = [pivModel.bladeHardness, pivModel.bladeLength ? `${pivModel.bladeLength} mm` : "", pivModel.bladeShape].filter(Boolean).join(" · ");
+    $("#pivPivot").textContent = pivModel.pivotAssembly || "Ball Bearing Washer";
+    $("#pivOpen").textContent = `${(pivModel.openingMechanism || ["Flipper"]).join(" / ")} deployment · centred travel`;
+    $("#pivLock").textContent = (pivModel.lockingMechanism || ["Frame Lock"]).join(", ");
+    $("#pivSafety").textContent = pivModel.secondarySafety && pivModel.secondarySafety.length ? `${pivModel.secondarySafety.join(", ")} secondary safety` : "Solid lockup";
+  }
+  let pivManual = false, pivVal = 0, pivWasLocked = false;
+  const pivDesktop = () => innerWidth > 900 && !reduce && innerHeight <= 1800;
+  function sizePivot() {
+    pivSec.style.height = pivDesktop() ? Math.round(innerHeight * 2.2) + "px" : "";
+    if (!pivDesktop()) setPivot(1);
+  }
+  function setPivot(p) {
+    p = Math.min(1, Math.max(0, p));
+    pivVal = p;
+    const pct = Math.round(p * 100);
+    const deg = -160 * (1 - p);
+    pivBlade.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+    pivFill.style.transform = `scaleX(${p})`;
+    pivThumb.style.left = pct + "%";
+    pivSlider.setAttribute("aria-valuenow", String(pct));
+    const stateLabel = pct >= 99 ? "Locked open" : (pct <= 2 ? "Folded" : `${Math.round(160 * p)}° open`);
+    pivSlider.setAttribute("aria-valuetext", `${pct}% ${stateLabel}`);
+    pivDeg.textContent = `${pct}% · ${stateLabel}`;
+    pivCalls.forEach((c) => c.classList.toggle("is-on", reduce || !pivDesktop() || pct >= +c.dataset.at));
+    const locked = pct >= 99;
+    pivSec.classList.toggle("is-locked", locked);
+    if (locked && !pivWasLocked && !reduce) {
+      pivSvg.classList.remove("is-settle");
+      void pivSvg.offsetWidth;
+      pivSvg.classList.add("is-settle");
+    }
+    pivWasLocked = locked;
+  }
+  const updateFromPointer = (el, clientX) => {
+    const r = el.getBoundingClientRect();
+    pivManual = true;
+    setPivot((clientX - r.left) / (r.width || 1));
+  };
+  let dragging = null;
+  [$("#pivStage"), pivSlider].forEach((el) => {
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a")) return;
+      dragging = el; el.setPointerCapture?.(e.pointerId);
+      updateFromPointer(el, e.clientX);
+    });
+    el.addEventListener("pointermove", (e) => { if (dragging === el) updateFromPointer(el, e.clientX); });
+    el.addEventListener("pointerup", () => { dragging = null; });
+    el.addEventListener("pointercancel", () => { dragging = null; });
+  });
+  pivSlider.addEventListener("keydown", (e) => {
+    let step = 0;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") step = 0.08;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = -0.08;
+    else if (e.key === "Home") { e.preventDefault(); pivManual = true; setPivot(0); return; }
+    else if (e.key === "End") { e.preventDefault(); pivManual = true; setPivot(1); return; }
+    if (step) { e.preventDefault(); pivManual = true; setPivot(pivVal + step); }
+  });
+
   /* ---- 3. Pinned horizontal track ---- */
   const hs = $("#families"), track = $("#hsTrack"), bar = $("#hsBar"), num = $("#hsNum");
   const cards = track.children.length; let dist = 0;
-  const desktop = () => innerWidth > 900 && !reduce;
+  const desktop = () => innerWidth > 900 && !reduce && innerHeight <= 1800;
   function sizeHS() {
-    if (!desktop()) { hs.style.height = ""; track.style.transform = ""; return; }
+    const isDesk = desktop();
+    hs.classList.toggle("is-static", !isDesk);
+    if (!isDesk) { hs.style.height = ""; track.style.transform = ""; return; }
     dist = Math.max(0, track.scrollWidth - innerWidth);
-    hs.style.height = (innerHeight + dist) + "px";
+    hs.style.height = (Math.min(innerHeight, 1040) + dist) + "px";
   }
 
   /* ---- scroll loop ---- */
@@ -436,11 +731,19 @@ document.addEventListener("rk:ready", () => {
   function onScroll() {
     ticking = false;
     const vh = innerHeight;
-    // statement
+    // statement (D2 end-state fallback when scrolled past upward, reduced-motion, or tall viewport)
     const r = st.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    const forceLit = reduce || vh > 1800 || r.bottom < vh * 0.45;
+    const p = forceLit ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
     const lit = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle("on", reduce || i < lit));
+    words.forEach((w, i) => w.classList.toggle("on", forceLit || i < lit));
+    if (forceLit) counters.forEach((c) => { if (c.textContent === "0") c.textContent = c.dataset.count; });
+    // pivot scrubber scroll sync
+    if (pivDesktop() && !pivManual) {
+      const pr = pivSec.getBoundingClientRect();
+      const span = Math.max(1, pr.height - vh);
+      setPivot(-pr.top / span);
+    }
     // horizontal
     if (desktop()) {
       const top = hs.getBoundingClientRect().top;
@@ -452,10 +755,15 @@ document.addEventListener("rk:ready", () => {
     // hero pause when out of view
     hero.classList.toggle("is-paused", scrollY > hero.offsetHeight);
   }
+  addEventListener("beforeprint", () => {
+    words.forEach((w) => w.classList.add("on"));
+    counters.forEach((c) => { c.textContent = c.dataset.count; });
+    setPivot(1);
+  });
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener("resize", () => { sizeHS(); onScroll(); });
-  sizeHS(); onScroll();
-  document.fonts && document.fonts.ready.then(() => { sizeHS(); onScroll(); });
+  addEventListener("resize", () => { sizePivot(); sizeHS(); onScroll(); });
+  sizePivot(); sizeHS(); onScroll();
+  document.fonts && document.fonts.ready.then(() => { sizePivot(); sizeHS(); onScroll(); });
 
   /* ---- 4. Craft chapters ---- */
   const items = $$(".craft__item"), phs = $$(".craft__ph");
@@ -473,6 +781,56 @@ document.addEventListener("rk:ready", () => {
   const feat = ["ruike-m121", "ruike-p801", "ruike-jager-f118", "ruike-ld43"].map(RK.byId).filter(Boolean);
   $("#featured").innerHTML = feat.map((p, i) => RK.card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${i * 0.07}s"`)).join("");
   RK.initReveal($("#featured"));
+
+  /* ---- 5b. C3 Knife Finder ---- */
+  const fState = { use: "edc", carry: "pocket", budget: "40-75" };
+  function matchBudget(price, b) {
+    if (b === "under-40") return price < 40;
+    if (b === "40-75") return price >= 40 && price <= 75;
+    if (b === "over-75") return price > 75;
+    return true;
+  }
+  function renderFinder() {
+    $$("[data-fgrp]", $("#finder")).forEach((grp) => {
+      const k = grp.dataset.fgrp;
+      $$("[data-fval]", grp).forEach((btn) => {
+        const on = btn.dataset.fval === fState[k];
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-checked", String(on));
+      });
+    });
+    const matchCarry = (p) => fState.carry === "belt" ? p.fam === "fixed" : p.fam !== "fixed";
+    const matchUse = (p) => fState.use === "collecting" ? (p.series === "M" || p.badge === "Titanium") : (p.use || []).includes(fState.use);
+    let exact = RK.catalog.filter((p) => matchCarry(p) && matchUse(p) && matchBudget(p.price, fState.budget));
+    let note = "Matched directly from the RUIKE catalog by carry style, use and budget.";
+    if (!exact.length) {
+      exact = RK.catalog.filter((p) => matchCarry(p) && matchUse(p));
+      if (!exact.length) exact = RK.catalog.filter(matchCarry);
+      note = "No exact match in that combination — showing the closest models for your carry preference.";
+    }
+    const picks = exact.slice(0, 3);
+    $("#finderNote").textContent = note;
+    $("#finderCount").textContent = `${exact.length} ${exact.length === 1 ? "model" : "models"} available in demo catalog`;
+    $("#finderShopLink").href = `shop.html?finder=${encodeURIComponent([fState.use, fState.carry, fState.budget].join(","))}`;
+    $("#finderGrid").innerHTML = picks.map((p) => {
+      const d = RK.details[p.id];
+      const chips = [p.steel, d && d.bladeLength ? `${d.bladeLength} mm` : "", p.lock || p.famName].filter(Boolean).slice(0, 3);
+      return RK.card(p).replace("</article>", `<div class="rk-finder__why">${chips.map((c) => `<span>${RK.esc(c)}</span>`).join("")}</div></article>`);
+    }).join("");
+  }
+  $("#finder").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-fval]");
+    if (btn) {
+      const grp = btn.closest("[data-fgrp]");
+      if (grp) { fState[grp.dataset.fgrp] = btn.dataset.fval; renderFinder(); }
+      return;
+    }
+    if (e.target.closest("#finderReset")) {
+      fState.use = "edc"; fState.carry = "pocket"; fState.budget = "40-75";
+      renderFinder();
+    }
+  });
+  renderFinder();
 });
 </script>
 </body>

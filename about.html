@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/rk.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ===================== ABOUT ===================== */
 
@@ -45,11 +46,16 @@
 .abt-craft__ph.is-on{opacity:1;transform:none}
 .abt-craft__cap{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--mute)}
 .abt-craft__cap b{color:var(--ink);font-weight:500}
-.abt-craft__head{margin-bottom:clamp(56px,7vw,120px)}
+.abt-craft__head{margin-bottom:clamp(44px,5.5vw,84px)}
 .abt-craft__head .t-label{margin-bottom:20px}
-.abt-craft__item{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .55s ease}
+.abt-craft__steps{position:relative;padding-left:28px}
+.abt-craft__rail{position:absolute;left:0;top:6px;bottom:12px;width:1px;background:var(--line-2)}
+.abt-craft__rail i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(.2);transition:transform .55s var(--e-out)}
+.abt-craft__item{position:relative;min-height:min(65vh,560px);display:flex;flex-direction:column;justify-content:center;padding:32px 0;border-top:1px solid var(--line);opacity:.38;transition:opacity .55s ease}
+.abt-craft__item::before{content:"";position:absolute;left:-31px;top:38px;width:7px;height:7px;border-radius:50%;background:var(--stone);border:1px solid var(--line-2);transition:background-color .3s ease,border-color .3s ease}
 .abt-craft__item.is-on{opacity:1}
-.abt-craft__item:last-child{min-height:46vh}
+.abt-craft__item.is-on::before{background:var(--accent);border-color:var(--accent)}
+.abt-craft__item:last-child{min-height:min(52vh,440px)}
 .abt-craft__no{font-size:13px;color:var(--mute);margin-bottom:24px}
 .abt-craft__item h3{margin-bottom:16px}
 .abt-craft__mob{display:none;margin-top:24px}
@@ -81,6 +87,8 @@
 @media (max-width:1100px){
   .abt-man__head,.abt-craft__grid{grid-template-columns:1fr}
   .abt-craft__media{display:none}
+  .abt-craft__steps{padding-left:0}
+  .abt-craft__rail,.abt-craft__item::before{display:none}
   .abt-craft__item{min-height:auto;opacity:1;padding:40px 0}
   .abt-craft__item:last-child{min-height:auto}
   .abt-craft__mob{display:block}
@@ -106,9 +114,10 @@
   .abt-val__grid{grid-template-columns:1fr;gap:40px}
   .abt-cta__in{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce),print{
   .abt-hero__media{transform:none!important}
   .abt-scroll i::after{animation:none!important}
+  .abt-craft__item{min-height:auto;opacity:1!important;padding:36px 0}
 }
 </style>
 </head>
@@ -118,7 +127,17 @@
 <main>
   <!-- ============ 1. HERO ============ -->
   <section class="abt-hero hero" id="hero" data-hero-el data-dark data-prestige="Image with text overlay — full screen editorial hero">
-    <div class="ph ph--dark abt-hero__media"><span class="ph__tag"><b>A-1</b>关于品牌全屏主图 · 16:9 · 刀刃轮廓与金属表面暗调微距，柔和轮廓光</span></div>
+    <div class="ph ph--night abt-hero__media">
+      <svg class="ph__art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2" transform="translate(520 180) rotate(-12 420 240)">
+          <path d="M80 232 Q265 198 446 212 L446 274 Q238 282 80 232 Z"/>
+          <path d="M446 210 L786 216 Q806 218 808 242 Q806 268 784 272 L446 274 Z"/>
+          <circle cx="476" cy="242" r="14"/><circle cx="476" cy="242" r="5.5"/>
+          <line x1="150" y1="242" x2="438" y2="242" stroke-opacity=".5"/>
+        </g>
+      </svg>
+      <span class="ph__tag"><b>A-1</b>关于品牌全屏主图 · 16:9 · 刀刃轮廓与金属表面暗调微距，柔和轮廓光</span>
+    </div>
     <div class="abt-hero__shade"></div>
 
     <div class="wrap abt-hero__in">
@@ -145,9 +164,9 @@
       </div>
 
       <div class="abt-man__imgs">
-        <div class="ph r-4x5" data-r="img"><span class="ph__tag"><b>A-2</b>品牌理念主图 · 4:5 · 工作台上的手绘比例草图与未装配刀柄样品，自然侧光</span></div>
+        <div class="ph ph--studio r-4x5" data-r="img"><span class="ph__tag"><b>A-2</b>品牌理念主图 · 4:5 · 工作台上的手绘比例草图与未装配刀柄样品，自然侧光</span></div>
         <div class="abt-man__right">
-          <div class="ph r-16x10" data-r="img" style="--d:.1s"><span class="ph__tag"><b>A-3</b>理念辅图 · 16:10 · 折刀握持于掌心细节，浅景深干净中性背景</span></div>
+          <div class="ph ph--macro r-16x10" data-r="img" style="--d:.1s"><span class="ph__tag"><b>A-3</b>理念辅图 · 16:10 · 折刀握持于掌心细节，浅景深干净中性背景</span></div>
           <p class="abt-man__cap" data-r>Form follows how a blade opens with one thumb, sits securely in the hand and folds back quietly into a pocket.</p>
         </div>
       </div>
@@ -160,11 +179,11 @@
       <div class="abt-craft__media">
         <div class="abt-craft__sticky">
           <div class="abt-craft__frame">
-            <div class="ph abt-craft__ph is-on"><span class="ph__tag"><b>A-4</b>钢材 · 4:5 · 未开刃金属刀坯整齐阵列，冷调柔和棚拍</span></div>
-            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-5</b>热处理 · 4:5 · 深色金属表面与工业工装环境特写，克制暗调</span></div>
-            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-6</b>研磨开刃 · 4:5 · 刃面拉丝纹理与开刃线微距，清晰细节</span></div>
-            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-7</b>装配与锁检 · 4:5 · 双手调试刀轴与锁定咬合，浅景深纪实</span></div>
-            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-8</b>终检 · 4:5 · 浅灰检视台上的成刀与极简包装盒，自然光</span></div>
+            <div class="ph ph--studio abt-craft__ph is-on"><span class="ph__tag"><b>A-4</b>钢材 · 4:5 · 未开刃金属刀坯整齐阵列，冷调柔和棚拍</span></div>
+            <div class="ph ph--night abt-craft__ph"><span class="ph__tag"><b>A-5</b>热处理 · 4:5 · 深色金属表面与工业工装环境特写，克制暗调</span></div>
+            <div class="ph ph--macro abt-craft__ph"><span class="ph__tag"><b>A-6</b>研磨开刃 · 4:5 · 刃面拉丝纹理与开刃线微距，清晰细节</span></div>
+            <div class="ph ph--field abt-craft__ph"><span class="ph__tag"><b>A-7</b>装配与锁检 · 4:5 · 双手调试刀轴与锁定咬合，浅景深纪实</span></div>
+            <div class="ph ph--studio abt-craft__ph"><span class="ph__tag"><b>A-8</b>终检 · 4:5 · 浅灰检视台上的成刀与极简包装盒，自然光</span></div>
           </div>
           <p class="abt-craft__cap"><span><b id="abtCraftNo">01</b> / 05</span><span id="abtCraftName">Steel</span></p>
         </div>
@@ -176,40 +195,43 @@
           <h2 class="t-h2" data-r="mask"><span class="ln"><span>Step by step,</span></span><span class="ln" style="--d:.08s"><span>without shortcuts.</span></span></h2>
         </header>
 
-        <article class="abt-craft__item is-on" data-k="0" data-name="Steel">
-          <p class="abt-craft__no num">01</p>
-          <h3 class="t-h3">Steel</h3>
-          <p class="t-lead">Every blade begins with a steel matched to its job — stainless Sandvik 14C28N and 12C27 across the core range, with CPM-S35VN, N690Co and 154CM in the M Series.</p>
-          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-4</b>钢材 · 4:3 · 未开刃金属刀坯整齐阵列</span></div>
-        </article>
+        <div class="abt-craft__steps">
+          <div class="abt-craft__rail" aria-hidden="true"><i id="abtRailFill"></i></div>
+          <article class="abt-craft__item is-on" data-k="0" data-name="Steel">
+            <p class="abt-craft__no num">01</p>
+            <h3 class="t-h3">Steel</h3>
+            <p class="t-lead">Every blade begins with a steel matched to its job — stainless Sandvik 14C28N and 12C27 across the core range, with CPM-S35VN, N690Co and 154CM in the M Series.</p>
+            <div class="ph ph--studio r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-4</b>钢材 · 4:3 · 未开刃金属刀坯整齐阵列</span></div>
+          </article>
 
-        <article class="abt-craft__item" data-k="1" data-name="Heat treatment">
-          <p class="abt-craft__no num">02</p>
-          <h3 class="t-h3">Heat treatment</h3>
-          <p class="t-lead">Hardening and tempering are carefully controlled to balance lasting edge retention, reliable toughness and straightforward resharpening.</p>
-          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-5</b>热处理 · 4:3 · 暗调工业质感特写</span></div>
-        </article>
+          <article class="abt-craft__item" data-k="1" data-name="Heat treatment">
+            <p class="abt-craft__no num">02</p>
+            <h3 class="t-h3">Heat treatment</h3>
+            <p class="t-lead">Hardening and tempering are carefully controlled to balance lasting edge retention, reliable toughness and straightforward resharpening.</p>
+            <div class="ph ph--night r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-5</b>热处理 · 4:3 · 暗调工业质感特写</span></div>
+          </article>
 
-        <article class="abt-craft__item" data-k="2" data-name="Grinding">
-          <p class="abt-craft__no num">03</p>
-          <h3 class="t-h3">Grinding</h3>
-          <p class="t-lead">Consistent bevels and clean surface finishes prepare each blade for smooth cutting geometry and simple day-to-day maintenance.</p>
-          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-6</b>研磨开刃 · 4:3 · 刃面拉丝纹理微距</span></div>
-        </article>
+          <article class="abt-craft__item" data-k="2" data-name="Grinding">
+            <p class="abt-craft__no num">03</p>
+            <h3 class="t-h3">Grinding</h3>
+            <p class="t-lead">Consistent bevels and clean surface finishes prepare each blade for smooth cutting geometry and simple day-to-day maintenance.</p>
+            <div class="ph ph--macro r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-6</b>研磨开刃 · 4:3 · 刃面拉丝纹理微距</span></div>
+          </article>
 
-        <article class="abt-craft__item" data-k="3" data-name="Assembly &amp; lock check">
-          <p class="abt-craft__no num">04</p>
-          <h3 class="t-h3">Assembly &amp; lock check</h3>
-          <p class="t-lead">Pivots, scales and locking mechanisms are fitted together and checked by hand for smooth travel, solid engagement and clean alignment.</p>
-          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-7</b>装配与锁检 · 4:3 · 双手调试刀轴与锁定</span></div>
-        </article>
+          <article class="abt-craft__item" data-k="3" data-name="Assembly &amp; lock check">
+            <p class="abt-craft__no num">04</p>
+            <h3 class="t-h3">Assembly &amp; lock check</h3>
+            <p class="t-lead">Pivots, scales and locking mechanisms are fitted together and checked by hand for smooth travel, solid engagement and clean alignment.</p>
+            <div class="ph ph--field r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-7</b>装配与锁检 · 4:3 · 双手调试刀轴与锁定</span></div>
+          </article>
 
-        <article class="abt-craft__item" data-k="4" data-name="Final inspection">
-          <p class="abt-craft__no num">05</p>
-          <h3 class="t-h3">Final inspection</h3>
-          <p class="t-lead">Each finished knife is checked for blade centring, edge uniformity, lock security and hardware fit before it is packed for shipping.</p>
-          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-8</b>终检 · 4:3 · 浅灰检视台成刀与包装</span></div>
-        </article>
+          <article class="abt-craft__item" data-k="4" data-name="Final inspection">
+            <p class="abt-craft__no num">05</p>
+            <h3 class="t-h3">Final inspection</h3>
+            <p class="t-lead">Each finished knife is checked for blade centring, edge uniformity, lock security and hardware fit before it is packed for shipping.</p>
+            <div class="ph ph--studio r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-8</b>终检 · 4:3 · 浅灰检视台成刀与包装</span></div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -293,6 +315,7 @@ document.addEventListener("rk:ready", () => {
   const phs = $$(".abt-craft__ph");
   const noEl = $("#abtCraftNo");
   const nameEl = $("#abtCraftName");
+  const railFill = $("#abtRailFill");
 
   if (items.length && "IntersectionObserver" in window) {
     const kio = new IntersectionObserver((entries) => {
@@ -303,9 +326,14 @@ document.addEventListener("rk:ready", () => {
         phs.forEach((ph, i) => ph.classList.toggle("is-on", i === k));
         if (noEl) noEl.textContent = String(k + 1).padStart(2, "0");
         if (nameEl) nameEl.textContent = en.target.dataset.name || "";
+        if (railFill) railFill.style.transform = `scaleY(${(k + 1) / items.length})`;
       });
     }, { rootMargin: "-42% 0px -42% 0px" });
     items.forEach((it) => kio.observe(it));
+  }
+  if (RK.reduce || innerHeight > 1800) {
+    items.forEach((it) => it.classList.add("is-on"));
+    if (railFill) railFill.style.transform = "scaleY(1)";
   }
 
   /* ---- 3. Product families rows with real counts from RK.collections.totals ---- */
@@ -313,17 +341,17 @@ document.addEventListener("rk:ready", () => {
   const T = (collections && collections.totals) || {};
   const FAMILIES = [
     {
-      no: "01", name: "Folding knives", count: T.folding,
+      no: "01", name: "Folding knives", count: T.folding, tone: "ph--studio",
       desc: "Everyday and field folders across the P, M and D Series.",
       href: "shop.html?c=folding", imgId: "A-9", imgNote: "折刀家族概览 · 16:9 · P/M/D 系列代表款俯拍阵列"
     },
     {
-      no: "02", name: "Multi-functional", count: T.multi,
+      no: "02", name: "Multi-functional", count: T.multi, tone: "ph--macro",
       desc: "Pocket multi-tool knives spanning the S, M, L and LD Series.",
       href: "shop.html?c=multi", imgId: "A-10", imgNote: "多功能刀家族 · 16:9 · L/LD 系列工具展开秩序构图"
     },
     {
-      no: "03", name: "Fixed blades", count: T.fixed,
+      no: "03", name: "Fixed blades", count: T.fixed, tone: "ph--field",
       desc: "Full-tang F Series blades built for camp and trail work.",
       href: "shop.html?c=fixed", imgId: "A-11", imgNote: "直刀家族概览 · 16:9 · F118/F186 搭配刀鞘静物"
     }
@@ -337,7 +365,7 @@ document.addEventListener("rk:ready", () => {
         <span class="abt-fam__count num">${typeof f.count === "number" ? `${f.count} knives` : "View range"}</span>
       </div>
       <p class="abt-fam__desc">${f.desc}</p>
-      <div class="abt-fam__media"><div class="ph"><span class="ph__tag"><b>${f.imgId}</b>${f.imgNote}</span></div></div>
+      <div class="abt-fam__media"><div class="ph ${f.tone} rk-sweep"><span class="ph__tag"><b>${f.imgId}</b>${f.imgNote}</span></div></div>
       <span class="abt-fam__arr arr" aria-hidden="true">→</span>
     </a>`).join("");
     initReveal(famList);

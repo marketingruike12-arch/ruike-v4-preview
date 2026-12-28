@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/rk.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* ===================== PRODUCT DETAIL PAGE (PDP) ===================== */
 
@@ -82,6 +83,8 @@
 .pd-sku{color:var(--steel);font-weight:500}
 .pd-head{display:grid;gap:10px}
 .pd-price{font:500 clamp(22px,1.8vw,28px)/1.15 var(--f-display);letter-spacing:-.025em;margin:4px 0 0}
+.pd-sla{margin:0;font-size:12.5px;color:var(--steel)}
+.pd-sla span{color:var(--mute);margin-left:6px}
 .pd-summary{margin:0;color:var(--steel);font-size:15px;line-height:1.58;max-width:46ch}
 
 /* Variant swatches */
@@ -109,9 +112,10 @@
 .pd-legal{margin:0;font-size:12.5px;color:var(--mute);line-height:1.5}
 .pd-legal a{color:var(--steel);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pd-legal a:hover{color:var(--ink)}
-.pd-anchor-row{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--steel)}
-.pd-anchor-row a{text-decoration:underline;text-underline-offset:3px}
-.pd-anchor-row a:hover{color:var(--ink)}
+.pd-anchor-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:12.5px;color:var(--steel)}
+.pd-anchor-row a,.pd-cmp-link{text-decoration:underline;text-underline-offset:3px;font-size:12.5px;color:var(--steel)}
+.pd-anchor-row a:hover,.pd-cmp-link:hover,.pd-cmp-link.is-on{color:var(--ink)}
+.pd-cmp-link.is-on{font-weight:500}
 .pd-buy .acc__btn{padding:18px 0;font-size:15.5px}
 .pd-buy .acc__panel p{font-size:14px;margin-bottom:18px}
 
@@ -125,7 +129,7 @@
 .pd-seg[hidden]{display:none}
 
 .pd-dim-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(28px,4vw,64px);align-items:start}
-.pd-blueprint{padding:clamp(20px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:24px}
+.pd-blueprint{padding:clamp(20px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:24px;overflow-x:clip}
 .pd-svg-wrap{width:100%;overflow:hidden}
 .pd-svg{width:100%;height:auto;color:var(--ink)}
 .pd-svg-caption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:0}
@@ -141,8 +145,12 @@
 .pd-weight__head strong{font-weight:500;color:var(--ink)}
 .pd-weight__track{position:relative;height:2px;background:var(--line-2)}
 .pd-weight__fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .8s var(--e-out)}
-.pd-weight__dot{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);transition:left .8s var(--e-out)}
+.pd-weight__dot-wrap{position:absolute;inset:0;transform:translateX(0);transition:transform .8s var(--e-out);pointer-events:none}
+.pd-weight__dot{position:absolute;left:0;top:50%;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%)}
 .pd-weight__scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.pd-truescale-btn{height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);font-size:12.5px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .2s ease}
+.pd-truescale-btn:hover:not(:disabled){border-color:var(--ink)}
+.pd-truescale-btn:disabled{opacity:.45;cursor:not-allowed}
 
 .pd-scale-photo{display:grid;gap:12px}
 .pd-scale-photo p{margin:0;font-size:13px;color:var(--steel);max-width:44ch}
@@ -159,6 +167,38 @@
 .pd-spec-row dt{font-size:14px;color:var(--steel)}
 .pd-spec-row dd{margin:0;font-size:14.5px;font-weight:500;color:var(--ink);text-align:right}
 .pd-spec-note{margin:20px 0 0;font-size:12.5px;color:var(--mute);max-width:60ch}
+
+/* C7 — Lock Mechanism Explainer */
+.pd-lock-sec[hidden]{display:none}
+.pd-lock-grid{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(28px,5vw,84px);align-items:center}
+.pd-lock-copy{display:grid;gap:18px;align-content:start}
+.pd-lock-steps{display:flex;gap:8px;flex-wrap:wrap}
+.pd-lock-step{height:34px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);font-size:12.5px;font-weight:500;color:var(--steel);transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.pd-lock-step:hover{border-color:var(--ink);color:var(--ink)}
+.pd-lock-step.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pd-lock-cap{margin:0;color:var(--steel);font-size:15px;line-height:1.58;max-width:44ch}
+.pd-lock-stage{padding:clamp(20px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.pd-lock-svg{width:100%;height:auto;color:var(--ink)}
+
+/* D5 — Reviews empty state */
+.pd-reviews{border-top:1px solid var(--line)}
+.pd-rev-box{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(28px,3.5vw,44px) 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+.pd-rev-box p{margin:6px 0 0;color:var(--steel);font-size:14.5px;max-width:52ch}
+
+/* C5 — True-Scale View modal */
+.pd-ts-scrim{position:fixed;inset:0;z-index:175;background:rgba(20,19,16,.5);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.pd-ts-scrim.is-open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.pd-ts-wrap{position:fixed;inset:0;z-index:182;display:grid;place-items:center;padding:20px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.pd-ts-wrap.is-open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.pd-ts-dialog{width:min(960px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,36px);pointer-events:auto;display:grid;gap:22px;transform:translateY(14px) scale(.985);transition:transform .4s var(--e-out)}
+.pd-ts-wrap.is-open .pd-ts-dialog{transform:none}
+.pd-ts-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pd-ts-cal{display:grid;gap:18px;justify-items:start}
+.pd-ts-card{border:1.5px solid var(--ink);border-radius:8px;background:var(--stone);display:grid;place-items:center;position:relative;color:var(--steel);font-size:12px;text-align:center;padding:10px}
+.pd-ts-slider{width:min(380px,100%);accent-color:var(--ink)}
+.pd-ts-stage{overflow-x:auto;padding:28px 16px;background:var(--stone);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:18px;justify-items:start}
+.pd-ts-ruler{display:flex;align-items:flex-end;border-top:1px solid var(--line-2);height:24px;position:relative;font-size:10.5px;color:var(--mute)}
+.pd-ts-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* Section 4 — Product design details (asymmetric editorial rows) */
 .pd-details-list{display:grid;gap:clamp(64px,8vw,120px)}
@@ -214,7 +254,7 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
   .pd-split{grid-template-columns:1fr;gap:40px}
   .pd-buy{position:static}
   .pd-dim-grid{grid-template-columns:1fr}
-  .pd-specs-grid{grid-template-columns:1fr;gap:36px}
+  .pd-specs-grid,.pd-lock-grid{grid-template-columns:1fr;gap:36px}
   .pd-specs-side{position:static}
   .pd-drow,.pd-drow--rev{grid-template-columns:1fr;gap:28px}
   .pd-drow--rev .pd-drow__media,.pd-drow--rev .pd-drow__copy{order:initial}
@@ -290,6 +330,7 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
         <div class="pd-head">
           <h1 class="t-h1" id="pdTitle" data-r="mask"><span class="ln"><span>RUIKE P108</span></span></h1>
           <p class="pd-price num" id="pdPrice">$49.95</p>
+          <p class="pd-sla">Ships in 1–2 business days · Free tracked shipping over $79<span>(Draft SLA)</span></p>
         </div>
 
         <p class="pd-summary" id="pdSummary" data-r style="--d:.06s"></p>
@@ -319,12 +360,17 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
           <a href="#dimensions">Dimensions &amp; weight</a>
           <a href="#specs">Full specifications</a>
           <a href="#details">Design details</a>
+          <button type="button" class="pd-cmp-link" id="pdCompareBtn" data-cmp="ruike-p108" data-cmp-label="Add to compare" aria-pressed="false">Add to compare</button>
         </div>
 
         <div class="acc" id="pdAccordions">
           <div class="acc__item is-open">
             <button class="acc__btn" type="button" aria-expanded="true">Shipping &amp; returns<span class="acc__ico" aria-hidden="true"></span></button>
             <div class="acc__panel"><div><p>Free tracked courier shipping applies to orders over $79. Unused knives in original packaging may be returned within 30 days of delivery. Adult signature may be required depending on region.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" type="button" aria-expanded="false">In the box<span class="acc__ico" aria-hidden="true"></span></button>
+            <div class="acc__panel"><div><p>Includes the knife, factory-fitted pocket clip or belt sheath (where supplied for the model), care and warranty card, and 18+ safety insert. Exact accessories vary by series.</p></div></div>
           </div>
           <div class="acc__item">
             <button class="acc__btn" type="button" aria-expanded="false">Warranty &amp; care<span class="acc__ico" aria-hidden="true"></span></button>
@@ -356,6 +402,7 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
             <button type="button" class="is-on" data-unit="metric">mm / g</button>
             <button type="button" data-unit="imperial">in / oz</button>
           </div>
+          <button type="button" class="pd-truescale-btn" id="pdTrueScaleBtn">View at actual size</button>
         </div>
       </div>
 
@@ -371,7 +418,7 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
         </div>
 
         <div class="pd-scale-photo" data-r style="--d:.08s">
-          <div class="ph r-16x9" data-r="img"><span class="ph__tag" id="pdTag7"><b>PD-7</b>比例对照实拍 · 16:9 · 刀身平放对比标尺或手掌比例</span></div>
+          <div class="ph ph--studio rk-sweep r-16x9" data-r="img"><span class="ph__tag" id="pdTag7"><b>PD-7</b>比例对照实拍 · 16:9 · 刀身平放对比标尺或手掌比例</span></div>
           <p>Pair studio line drawings with one calm overhead scale frame showing true grip length, spine thickness and pocket footprint.</p>
         </div>
       </div>
@@ -390,6 +437,26 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
       <div>
         <div class="pd-spec-groups" id="pdSpecGroups" data-r></div>
         <p class="pd-spec-note">Read-only snapshot from the RUIKE Shopify catalog (2026-12-25). Unpopulated metafields are shown as “—” rather than estimated.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b. C7 LOCK MECHANISM EXPLAINER ============ -->
+  <section class="sec sec--tight pd-lock-sec" id="lockExplainer" data-prestige="Custom section: rk-lock-explainer">
+    <div class="wrap">
+      <hr class="rule" style="margin-bottom:clamp(44px,5vw,72px)">
+      <div class="pd-lock-grid">
+        <div class="pd-lock-copy">
+          <p class="t-label">Lock mechanics</p>
+          <h2 class="t-h2" id="pdLockTitle">Frame Lock.</h2>
+          <div class="pd-lock-steps" id="pdLockSteps" role="group" aria-label="Lock step">
+            <button type="button" class="pd-lock-step is-on" data-lstep="0" aria-pressed="true">01 Locked</button>
+            <button type="button" class="pd-lock-step" data-lstep="1" aria-pressed="false">02 Disengage</button>
+            <button type="button" class="pd-lock-step" data-lstep="2" aria-pressed="false">03 Closing</button>
+          </div>
+          <p class="pd-lock-cap" id="pdLockCap"></p>
+        </div>
+        <div class="pd-lock-stage" id="pdLockSvgWrap" data-r></div>
       </div>
     </div>
   </section>
@@ -429,33 +496,52 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
         </div>
         <div class="pd-comp-grid">
           <article class="pd-comp" data-r>
-            <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PD-11</b>刀鞘/收纳袋 · 4:3 · 浅灰背景配套尼龙或皮质刀鞘静物</span></div>
+            <div class="ph ph--studio rk-sweep r-4x3" data-r="img"><span class="ph__tag"><b>PD-11</b>刀鞘/收纳袋 · 4:3 · 浅灰背景配套尼龙或皮质刀鞘静物</span></div>
             <div class="pd-comp__body">
               <span class="pd-comp__tag">Planned companion SKU</span>
               <h4>Carry sheath / pouch</h4>
               <p>Fitted belt sheath or soft zip pouch sized to the blade family.</p>
-              <button type="button" class="pd-comp__btn" onclick="RK.toast('Registered interest — companion SKU coming soon')">Notify me</button>
+              <button type="button" class="pd-comp__btn" data-action="toast" data-msg="Registered interest — companion SKU coming soon">Notify me</button>
             </div>
           </article>
           <article class="pd-comp" data-r style="--d:.08s">
-            <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PD-12</b>主轴保养油 · 4:3 · 滴管瓶与布面保养静物</span></div>
+            <div class="ph ph--macro rk-sweep r-4x3" data-r="img"><span class="ph__tag"><b>PD-12</b>主轴保养油 · 4:3 · 滴管瓶与布面保养静物</span></div>
             <div class="pd-comp__body">
               <span class="pd-comp__tag">Planned companion SKU</span>
               <h4>Light pivot oil</h4>
               <p>Low-viscosity mineral lubricant for smooth bearing action and rust protection.</p>
-              <button type="button" class="pd-comp__btn" onclick="RK.toast('Registered interest — companion SKU coming soon')">Notify me</button>
+              <button type="button" class="pd-comp__btn" data-action="toast" data-msg="Registered interest — companion SKU coming soon">Notify me</button>
             </div>
           </article>
           <article class="pd-comp" data-r style="--d:.16s">
-            <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PD-13</b>便携磨刀石 · 4:3 · 陶瓷细目便携磨刀棒/油石静物</span></div>
+            <div class="ph ph--field rk-sweep r-4x3" data-r="img"><span class="ph__tag"><b>PD-13</b>便携磨刀石 · 4:3 · 陶瓷细目便携磨刀棒/油石静物</span></div>
             <div class="pd-comp__body">
               <span class="pd-comp__tag">Planned companion SKU</span>
               <h4>Ceramic field sharpener</h4>
               <p>Compact touch-up rod suited for routine maintenance of stainless and tool steels.</p>
-              <button type="button" class="pd-comp__btn" onclick="RK.toast('Registered interest — companion SKU coming soon')">Notify me</button>
+              <button type="button" class="pd-comp__btn" data-action="toast" data-msg="Registered interest — companion SKU coming soon">Notify me</button>
             </div>
           </article>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. D5 REVIEWS PLACEHOLDER ============ -->
+  <section class="sec sec--tight pd-reviews" id="reviews" data-prestige="App block: product reviews">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:24px">
+        <div>
+          <p class="t-label">Reviews</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Owner feedback.</span></span></h2>
+        </div>
+      </div>
+      <div class="pd-rev-box" data-r>
+        <div>
+          <h3 class="t-h4">Be the first to review.</h3>
+          <p>Verified owner reviews will populate here once connected to the store reviews app. No sample ratings are invented in this design draft.</p>
+        </div>
+        <button type="button" class="btn btn--line btn--sm" data-action="toast" data-msg="Reviews will connect to the Shopify Reviews app at launch">Write a review</button>
       </div>
     </div>
   </section>
@@ -471,6 +557,44 @@ body.pd-sticky-open .tagtoggle{bottom:86px}
     <div class="pd-sticky__act">
       <span class="pd-sticky__price num" id="pdStickyPrice">$49.95</span>
       <button type="button" class="btn btn--solid btn--sm" id="pdStickyAdd">Add to bag</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ C5 TRUE-SCALE MODAL ============ -->
+<div class="pd-ts-scrim" id="pdTsScrim" aria-hidden="true"></div>
+<div class="pd-ts-wrap" id="pdTsWrap" role="dialog" aria-modal="true" aria-labelledby="pdTsTitle" aria-hidden="true">
+  <div class="pd-ts-dialog">
+    <div class="pd-ts-head">
+      <div>
+        <p class="t-label" style="margin-bottom:8px">True-scale view (1:1)</p>
+        <h2 class="t-h3" id="pdTsTitle">Compare at physical size</h2>
+      </div>
+      <button type="button" class="x-btn" id="pdTsClose" aria-label="Close actual size view">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="pd-ts-cal" id="pdTsCal">
+      <p class="t-body" style="margin:0">Hold a standard bank or ID card (ISO ID-1, 85.60 × 53.98 mm) against your screen and slide until the outline matches.</p>
+      <div class="pd-ts-card" id="pdTsCard"><span>ISO ID-1 Card<br><strong class="num">85.60 × 53.98 mm</strong></span></div>
+      <label class="t-small" for="pdTsRange">Calibration scale: <strong class="num" id="pdTsDpi">3.78 px/mm</strong></label>
+      <input class="pd-ts-slider" id="pdTsRange" type="range" min="2.2" max="8.0" step="0.02" value="3.78">
+      <button type="button" class="btn btn--solid btn--sm" id="pdTsSave">Save calibration &amp; view knife</button>
+    </div>
+
+    <div id="pdTsView" hidden>
+      <div class="pd-ts-bar" style="margin-bottom:14px">
+        <span class="t-small num" id="pdTsMeta"></span>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="pd-seg" id="pdTsFold" role="group" aria-label="True-scale position">
+            <button type="button" class="is-on" data-tsfold="open">Open</button>
+            <button type="button" data-tsfold="closed">Closed</button>
+          </div>
+          <button type="button" class="btn btn--line btn--sm" id="pdTsRecal">Recalibrate</button>
+        </div>
+      </div>
+      <div class="pd-ts-stage" id="pdTsStage"></div>
     </div>
   </div>
 </div>
@@ -589,14 +713,15 @@ document.addEventListener("rk:ready", () => {
     const thumbs = $("#pdThumbs");
     const dots = $("#pdDots");
 
+    const slotTones = ["ph--studio", "ph--night", "ph--macro", "ph--studio", "ph--macro", "ph--field"];
     thumbs.innerHTML = slots.map((s, i) => `
       <button type="button" class="pd-thumb${i === st.slide ? " is-on" : ""}" data-slide="${i}" role="tab" aria-selected="${i === st.slide}" aria-label="${s.label}">
-        <div class="ph"><span class="ph__tag"><b>${s.id}</b>${s.short}</span></div>
+        <div class="ph ${slotTones[i]}"><span class="ph__tag"><b>${s.id}</b>${s.short}</span></div>
         ${s.isVideo ? `<span class="pd-thumb__play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 2.2 10 6l-7 3.8V2.2Z"/></svg></span>` : ""}
       </button>`).join("");
 
     stage.innerHTML = slots.map((s, i) => {
-      const tone = i % 2 === 1 ? "background:#DDD9D2" : (i === 4 ? "background:#E2DFD8" : "");
+      const toneCls = slotTones[i] || "ph--studio";
       const vidClass = s.isVideo ? ` pd-vid-slide${st.playing ? " is-playing" : ""}` : "";
       const vidOverlay = s.isVideo ? `
         <div class="pd-vid-ui">
@@ -618,7 +743,7 @@ document.addEventListener("rk:ready", () => {
       const zoomBtn = !s.isVideo ? `<button type="button" class="pd-slide-zoom" data-open-lb="${i}" aria-label="Enlarge ${s.short}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-4.6-4.6M10.5 8v5M8 10.5h5"/></svg>Zoom</button>` : "";
       return `<div class="pd-slide${vidClass}${i === st.slide ? " is-on" : ""}" data-slide-panel="${i}">
-        <div class="ph${s.isVideo ? " ph--dark" : ""}" style="${s.isVideo ? "" : tone}">
+        <div class="ph ${toneCls}${s.isVideo ? "" : " rk-sweep"}">
           <span class="ph__tag"><b>${s.id}</b>${s.tag}</span>
         </div>
         ${zoomBtn}
@@ -785,14 +910,89 @@ document.addEventListener("rk:ready", () => {
       const lblMin = st.unit === "metric" ? "0 g" : "0 oz";
       wb.innerHTML = `
         <div class="pd-weight__head"><span>Weight scale (vs. RUIKE range)</span><strong class="num">${fmtG(rec.netWeight)}</strong></div>
-        <div class="pd-weight__track"><div class="pd-weight__fill" style="transform:scaleX(${pct / 100})"></div><span class="pd-weight__dot" style="left:${pct}%"></span></div>
+        <div class="pd-weight__track"><div class="pd-weight__fill" style="transform:scaleX(${pct / 100})"></div><div class="pd-weight__dot-wrap" style="transform:translateX(${pct}%)"><span class="pd-weight__dot"></span></div></div>
         <div class="pd-weight__scale num"><span>${lblMin}</span><span>${lblMid}</span><span>${lblMax}</span></div>`;
     } else {
       wb.innerHTML = `<div class="pd-weight__head"><span>Weight scale</span><strong>— (not yet populated in Shopify metafields)</strong></div>
         <div class="pd-weight__track"></div>`;
     }
 
+    const tsBtn = $("#pdTrueScaleBtn");
+    if (tsBtn) {
+      tsBtn.disabled = !hasDims;
+      tsBtn.title = hasDims ? "Calibrate screen to inspect knife at 1:1 physical size" : "Dimensions metafields required";
+    }
+
     $("#pdTag7").innerHTML = `<b>PD-7</b>${rec.base.model} 比例对照实拍 · 16:9 · 刀身平放对比标尺或手掌比例`;
+  }
+
+  /* C7 — Lock Mechanism Explainer (Frame Lock / Liner Lock / Slip Joint) */
+  let lockStep = 0, lockPlayed = false;
+  const LOCK_COPY = {
+    frame: {
+      title: "Frame Lock.",
+      caps: [
+        "01 Locked — The integral handle scale springs behind the blade tang so cutting pressure reinforces lockup.",
+        "02 Disengage — Press the lock bar outward with your thumb to clear the tang face (disengage Beta Plus first where fitted).",
+        "03 Closing — Keep fingers clear of the blade path as the blade rotates smoothly back into the handle channel."
+      ]
+    },
+    liner: {
+      title: "Liner Lock.",
+      caps: [
+        "01 Locked — An internal spring-steel liner seats firmly against the blade heel behind the outer handle scales.",
+        "02 Disengage — Push the recessed liner tab sideways to unlock the blade tang cleanly.",
+        "03 Closing — Fold the blade into the chassis until the detent ball engages for secure pocket carry."
+      ]
+    },
+    slip: {
+      title: "Slip Joint.",
+      caps: [
+        "01 Open — A backspring holds the blade open under tension without a mechanical lock, suited for non-locking carry laws.",
+        "02 Half-stop — Applying closing pressure overcomes spring tension smoothly; keep fingers away from the edge.",
+        "03 Closed — Backspring tension pulls the blade securely flush into the handle channel."
+      ]
+    }
+  };
+  function detectLockKind(rec) {
+    if (rec.base.fam === "fixed") return null;
+    const raw = (rec.lockingMechanism || []).join(" ").toLowerCase();
+    if (raw.includes("frame")) return "frame";
+    if (raw.includes("liner")) return "liner";
+    if (raw.includes("slip")) return "slip";
+    return null;
+  }
+  function renderLockExplainer(rec) {
+    const sec = $("#lockExplainer");
+    const kind = detectLockKind(rec);
+    if (!kind) { sec.hidden = true; return; }
+    sec.hidden = false;
+    const info = LOCK_COPY[kind];
+    $("#pdLockTitle").textContent = info.title;
+    $("#pdLockCap").textContent = info.caps[lockStep] || info.caps[0];
+    $$("[data-lstep]", $("#pdLockSteps")).forEach((b) => {
+      const on = +b.dataset.lstep === lockStep;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    const angle = lockStep === 2 ? -55 : (lockStep === 1 ? -8 : 0);
+    const barShift = lockStep === 1 ? 14 : (lockStep === 2 ? 10 : 0);
+    const accentLock = lockStep === 0 ? "var(--accent)" : "rgba(20,19,16,.28)";
+    const labelStr = kind === "slip" ? "BACKSPRING" : (kind === "liner" ? "INTERNAL LINER" : "FRAME LOCK BAR");
+    $("#pdLockSvgWrap").innerHTML = `<svg class="pd-lock-svg" viewBox="0 0 560 220" role="img" aria-label="${info.title} step ${lockStep + 1}">
+      <line x1="40" y1="110" x2="520" y2="110" stroke="currentColor" stroke-opacity=".1" stroke-width="1"/>
+      <g transform="rotate(${angle} 260 110)" style="transition:transform .55s var(--e-out)">
+        <path d="M68 103 Q142 90 260 92 L260 128 Q154 132 68 103 Z" fill="rgba(20,19,16,.05)" stroke="currentColor" stroke-width="1.4"/>
+      </g>
+      <rect x="248" y="88" width="246" height="44" rx="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.4"/>
+      ${kind === "slip"
+        ? `<path d="M268 ${89 - barShift * 0.35} Q360 ${84 - barShift * 0.35} 478 90" fill="none" stroke="currentColor" stroke-width="2.2"/>`
+        : `<path d="M274 ${118 + barShift * 0.5} L428 ${118 + barShift * 0.5} L428 131" fill="none" stroke="currentColor" stroke-width="${lockStep === 0 ? 2.2 : 1.3}" stroke-dasharray="${kind === "liner" ? "4 3" : "none"}"/>`}
+      <circle cx="260" cy="110" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="260" cy="110" r="4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="278" cy="${kind === "slip" ? 91 : 118 + barShift * 0.5}" r="3.5" fill="${accentLock}"/>
+      <text x="280" y="184" text-anchor="middle" fill="currentColor" fill-opacity=".55" font-size="11" letter-spacing="1.2" font-family="Inter, sans-serif">${labelStr} · STEP 0${lockStep + 1} / 03</text>
+    </svg>`;
   }
 
   /* Specs table (mapped 1:1 to real Shopify custom.* metafields) */
@@ -874,10 +1074,11 @@ document.addEventListener("rk:ready", () => {
       ];
     }
 
-    $("#pdDetailsList").innerHTML = items.map((it) => `
+    const dTones = ["ph--macro", "ph--studio", "ph--field"];
+    $("#pdDetailsList").innerHTML = items.map((it, idx) => `
       <article class="pd-drow${it.rev ? " pd-drow--rev" : ""}" data-r>
         <div class="pd-drow__media">
-          <div class="ph ${it.ratio}" data-r="img"><span class="ph__tag"><b>${it.id}</b>${it.tag}</span></div>
+          <div class="ph ${dTones[idx % dTones.length]} rk-sweep ${it.ratio}" data-r="img"><span class="ph__tag"><b>${it.id}</b>${it.tag}</span></div>
         </div>
         <div class="pd-drow__copy">
           <span class="pd-drow__num">${it.n}</span>
@@ -946,9 +1147,13 @@ document.addEventListener("rk:ready", () => {
     renderGallery(rec, activeVar);
     renderDimensions(rec);
     renderSpecs(rec, activeVar);
+    lockStep = 0; lockPlayed = false;
+    renderLockExplainer(rec);
     renderDetails(rec);
     renderRelated(rec);
     updateVariantUI(rec);
+    const cmpBtn = $("#pdCompareBtn");
+    if (cmpBtn) { cmpBtn.dataset.cmp = rec.base.id; RK.renderCompareTray?.(); }
 
     if (pushUrl) {
       const q = new URLSearchParams(location.search);
@@ -957,7 +1162,8 @@ document.addEventListener("rk:ready", () => {
     }
   }
 
-  /* Lightbox */
+  /* Lightbox (with D6 focus trap) */
+  let releaseLbTrap = null;
   function openLb(idx) {
     const rec = getRecord(st.id);
     const activeVar = rec.variants[st.varIdx] || rec.variants[0];
@@ -971,6 +1177,7 @@ document.addEventListener("rk:ready", () => {
     $("#pdLb").setAttribute("aria-hidden", "false");
     st.lbOpen = true;
     document.documentElement.style.overflow = "hidden";
+    if (!releaseLbTrap && RK.trap) releaseLbTrap = RK.trap($("#pdLb"));
     updateStickyVisibility();
     setTimeout(() => $("#pdLbClose").focus(), 40);
   }
@@ -980,6 +1187,7 @@ document.addEventListener("rk:ready", () => {
     $("#pdLb").setAttribute("aria-hidden", "true");
     st.lbOpen = false;
     document.documentElement.style.overflow = "";
+    if (releaseLbTrap) { releaseLbTrap(); releaseLbTrap = null; }
     updateStickyVisibility();
   }
   function stepLb(dir) {
@@ -987,11 +1195,76 @@ document.addEventListener("rk:ready", () => {
     openLb(st.slide);
   }
 
+  /* C5 — True-Scale View modal */
+  let tsOpen = false, tsFold = "open", releaseTsTrap = null;
+  const getSavedPx = () => { try { const v = parseFloat(localStorage.getItem("rk4_pxmm") || ""); return (v >= 2 && v <= 9) ? v : null; } catch { return null; } };
+  function updateCardPreview(pxPerMm) {
+    const cardEl = $("#pdTsCard");
+    cardEl.style.width = Math.round(85.6 * pxPerMm) + "px";
+    cardEl.style.height = Math.round(53.98 * pxPerMm) + "px";
+    $("#pdTsDpi").textContent = `${Number(pxPerMm).toFixed(2)} px/mm`;
+  }
+  function renderTrueScaleStage(pxPerMm) {
+    const rec = getRecord(st.id);
+    const isFixed = rec.base.fam === "fixed";
+    $("#pdTsFold").hidden = isFixed;
+    if (isFixed) tsFold = "open";
+    $$("button", $("#pdTsFold")).forEach((b) => b.classList.toggle("is-on", b.dataset.tsfold === tsFold));
+    const lenMm = tsFold === "closed" ? (rec.closedLength ?? rec.handleLength ?? (rec.overallLength - rec.bladeLength)) : rec.overallLength;
+    const wPx = Math.round(lenMm * pxPerMm);
+    const hPx = Math.max(44, Math.round(28 * pxPerMm));
+    const bladePx = Math.round(rec.bladeLength * pxPerMm);
+    $("#pdTsMeta").textContent = `${rec.base.name} · ${tsFold === "closed" ? "Closed" : "Open"} ${Number(lenMm).toFixed(0)} mm (${wPx} px at ${pxPerMm.toFixed(2)} px/mm)`;
+    const svg = tsFold === "closed"
+      ? `<svg width="${wPx}" height="${hPx + 12}" viewBox="0 0 ${wPx} ${hPx + 12}" style="display:block;max-width:none">
+          <rect x="1" y="6" width="${wPx - 2}" height="${hPx}" rx="${Math.round(hPx * 0.28)}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+          <circle cx="${Math.round(hPx * 0.55)}" cy="${Math.round(hPx / 2) + 6}" r="${Math.max(4, Math.round(hPx * 0.14))}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+        </svg>`
+      : `<svg width="${wPx}" height="${hPx + 12}" viewBox="0 0 ${wPx} ${hPx + 12}" style="display:block;max-width:none">
+          <rect x="1" y="6" width="${Math.max(24, wPx - bladePx)}" height="${hPx}" rx="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M ${wPx - bladePx} 8 Q ${wPx - bladePx * 0.35} 6 ${wPx - 2} ${Math.round(hPx * 0.5) + 6} Q ${wPx - bladePx * 0.3} ${hPx + 4} ${wPx - bladePx} ${hPx + 4} Z" fill="rgba(20,19,16,.05)" stroke="var(--ink)" stroke-width="1.5"/>
+        </svg>`;
+    const ticks = [];
+    for (let mm = 0; mm <= Math.ceil(lenMm / 50) * 50; mm += 50) {
+      ticks.push(`<span style="position:absolute;left:${Math.round(mm * pxPerMm)}px;bottom:0;border-left:1px solid var(--line-2);padding-left:4px">${mm} mm</span>`);
+    }
+    $("#pdTsStage").innerHTML = `${svg}<div class="pd-ts-ruler num" style="width:${Math.round(Math.ceil(lenMm / 50) * 50 * pxPerMm) + 40}px">${ticks.join("")}</div>`;
+  }
+  function openTrueScale() {
+    const rec = getRecord(st.id);
+    if (!rec.overallLength || !rec.bladeLength) return;
+    const saved = getSavedPx();
+    const px = saved || 3.78;
+    $("#pdTsRange").value = String(px);
+    updateCardPreview(px);
+    $("#pdTsCal").hidden = !!saved;
+    $("#pdTsView").hidden = !saved;
+    if (saved) renderTrueScaleStage(saved);
+    $("#pdTsScrim").classList.add("is-open");
+    $("#pdTsWrap").classList.add("is-open");
+    $("#pdTsWrap").setAttribute("aria-hidden", "false");
+    tsOpen = true;
+    document.documentElement.style.overflow = "hidden";
+    if (!releaseTsTrap && RK.trap) releaseTsTrap = RK.trap($("#pdTsWrap"));
+    updateStickyVisibility();
+    setTimeout(() => $("#pdTsClose").focus(), 40);
+  }
+  function closeTrueScale() {
+    if (!tsOpen) return;
+    $("#pdTsScrim").classList.remove("is-open");
+    $("#pdTsWrap").classList.remove("is-open");
+    $("#pdTsWrap").setAttribute("aria-hidden", "true");
+    tsOpen = false;
+    document.documentElement.style.overflow = "";
+    if (releaseTsTrap) { releaseTsTrap(); releaseTsTrap = null; }
+    updateStickyVisibility();
+  }
+
   /* Sticky purchase bar visibility */
   let addOutOfView = false;
   let footerInView = false;
   function updateStickyVisibility() {
-    const overlayOpen = st.lbOpen || !!$(".drawer.is-open,.search.is-open");
+    const overlayOpen = st.lbOpen || tsOpen || !!$(".drawer.is-open,.search.is-open,.rk-cmp-wrap.is-open");
     const show = addOutOfView && !footerInView && !overlayOpen;
     $("#pdSticky").classList.toggle("is-on", show);
     $("#pdSticky").setAttribute("aria-hidden", String(!show));
@@ -1014,6 +1287,18 @@ document.addEventListener("rk:ready", () => {
         updateStickyVisibility();
       }, { threshold: 0.05 });
       ioFtr.observe(ftr);
+    }
+
+    const lockSec = $("#lockExplainer");
+    if (lockSec && !RK.reduce) {
+      const ioLock = new IntersectionObserver((ents) => {
+        if (!ents[0].isIntersecting || lockPlayed || lockSec.hidden) return;
+        lockPlayed = true;
+        setTimeout(() => { lockStep = 1; renderLockExplainer(getRecord(st.id)); }, 900);
+        setTimeout(() => { lockStep = 2; renderLockExplainer(getRecord(st.id)); }, 1900);
+        setTimeout(() => { lockStep = 0; renderLockExplainer(getRecord(st.id)); }, 2900);
+      }, { threshold: 0.45 });
+      ioLock.observe(lockSec);
     }
   }
 
@@ -1082,7 +1367,7 @@ document.addEventListener("rk:ready", () => {
   const handleAdd = () => {
     const rec = getRecord(st.id);
     const v = rec.variants[st.varIdx] || rec.variants[0];
-    addToCart(rec.base.id, st.qty, `${v.sku} · ${v.color}`);
+    addToCart(rec.base.id, st.qty, `${v.sku} · ${v.color}`, v.price);
     updateStickyVisibility();
   };
   $("#pdAddBtn").addEventListener("click", handleAdd);
@@ -1110,10 +1395,41 @@ document.addEventListener("rk:ready", () => {
   });
   $("#pdUnitMirror").addEventListener("click", () => toggleUnit(st.unit === "metric" ? "imperial" : "metric"));
 
+  $("#pdTrueScaleBtn").addEventListener("click", openTrueScale);
+  $("#pdTsClose").addEventListener("click", closeTrueScale);
+  $("#pdTsScrim").addEventListener("click", closeTrueScale);
+  $("#pdTsWrap").addEventListener("click", (e) => { if (e.target.id === "pdTsWrap") closeTrueScale(); });
+  $("#pdTsRange").addEventListener("input", (e) => updateCardPreview(parseFloat(e.target.value)));
+  $("#pdTsSave").addEventListener("click", () => {
+    const px = parseFloat($("#pdTsRange").value);
+    try { localStorage.setItem("rk4_pxmm", String(px)); } catch {}
+    $("#pdTsCal").hidden = true;
+    $("#pdTsView").hidden = false;
+    renderTrueScaleStage(px);
+  });
+  $("#pdTsRecal").addEventListener("click", () => {
+    $("#pdTsCal").hidden = false;
+    $("#pdTsView").hidden = true;
+  });
+  $("#pdTsFold").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tsfold]");
+    if (!b) return;
+    tsFold = b.dataset.tsfold;
+    renderTrueScaleStage(getSavedPx() || parseFloat($("#pdTsRange").value));
+  });
+  $("#pdLockSteps").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lstep]");
+    if (!b) return;
+    lockPlayed = true;
+    lockStep = +b.dataset.lstep;
+    renderLockExplainer(getRecord(st.id));
+  });
+
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-open],[data-close],#scrim")) setTimeout(updateStickyVisibility, 40);
   });
   addEventListener("keydown", (e) => {
+    if (tsOpen && e.key === "Escape") { closeTrueScale(); return; }
     if (st.lbOpen) {
       if (e.key === "Escape") closeLb();
       else if (e.key === "ArrowLeft") stepLb(-1);
