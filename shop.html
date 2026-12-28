@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== SHOP ===================== */
+
+/* 1. Collection header */
+.shop-head{padding-block:clamp(36px,4.5vw,68px) clamp(28px,3.2vw,44px);border-bottom:1px solid var(--line)}
+.shop-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);margin-bottom:clamp(20px,2.6vw,34px)}
+.shop-crumb a:hover{color:var(--ink)}
+.shop-crumb span[aria-current="page"]{color:var(--ink)}
+.shop-head__row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,3.6vw,48px)}
+.shop-head__copy{display:grid;gap:14px}
+.shop-head__meta{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.shop-head__count{font-size:14px;color:var(--mute);white-space:nowrap}
+.shop-head__desc{margin:0;color:var(--steel);font-size:clamp(15px,1.2vw,17px);max-width:54ch}
+
+.shop-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.shop-cat{display:grid;gap:12px;text-align:left;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative;transition:border-color .25s ease}
+.shop-cat::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
+.shop-cat:hover::after,.shop-cat.is-on::after{transform:scaleX(1)}
+.shop-cat .ph{transition:transform .9s var(--e-out)}
+.shop-cat:hover .ph{transform:scale(.988)}
+.shop-cat__info{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.shop-cat__name{display:inline-flex;align-items:center;gap:8px;font:500 14.5px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--graphite)}
+.shop-cat.is-on .shop-cat__name{color:var(--ink)}
+.shop-cat.is-on .shop-cat__name::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+.shop-cat__count{font-size:12.5px;color:var(--mute)}
+
+.shop-utility{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:clamp(20px,2.4vw,30px);font-size:12.5px;color:var(--mute)}
+.shop-utility a{color:var(--steel);text-decoration:underline;text-underline-offset:3px}
+.shop-utility a:hover{color:var(--ink)}
+
+/* 2. Sticky toolbar */
+.shop-bar-wrap{position:sticky;top:var(--hdr);z-index:60;background:rgba(250,250,248,.92);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+.shop-bar{min-height:66px;padding-block:10px;display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.shop-bar__left,.shop-bar__right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shop-fbtn{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r);font:500 13px/1 var(--f-text);color:var(--ink);background:var(--paper);transition:border-color .2s ease}
+.shop-fbtn:hover{border-color:var(--ink)}
+.shop-fbtn svg{width:15px;height:15px}
+.shop-fbtn__dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:none}
+.shop-fbtn.has-active .shop-fbtn__dot{display:inline-block}
+.shop-fbtn__n{color:var(--mute);font-weight:400}
+.shop-series{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shop-series .chip{height:34px;padding:0 13px;font-size:12.5px}
+.shop-rescount{font-size:13px;color:var(--mute);white-space:nowrap;margin-right:6px}
+.shop-sort{height:38px;width:auto;min-width:168px;padding:0 32px 0 12px;font-size:13px;background:var(--paper)}
+.shop-dens{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;height:38px;background:var(--paper)}
+.shop-dens button{width:38px;height:100%;display:grid;place-items:center;font-size:12.5px;font-weight:500;color:var(--mute);transition:background-color .2s ease,color .2s ease}
+.shop-dens button+button{border-left:1px solid var(--line)}
+.shop-dens button.is-on{background:var(--ink);color:var(--paper)}
+
+/* 3. Active filters */
+.shop-active{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:24px}
+.shop-active[hidden]{display:none}
+.shop-active .chip{height:32px;padding:0 12px;font-size:12.5px}
+.shop-active__x{font-size:14px;line-height:1;opacity:.7;margin-left:2px}
+.shop-clear{margin-left:8px;font-size:13px;color:var(--steel);text-decoration:underline;text-underline-offset:3px}
+.shop-clear:hover{color:var(--ink)}
+
+/* 4. Product grid + editorial insert */
+.shop-grid-sec{padding-block:clamp(28px,3.6vw,48px) clamp(64px,8vw,120px)}
+.shop-note{margin:0 0 24px;font-size:13px;color:var(--mute)}
+.shop-promo{grid-column:span 2;display:grid;grid-template-columns:1.1fr .9fr;background:var(--stone);overflow:hidden;align-items:stretch}
+.shop-promo .ph{height:100%;min-height:260px;transition:transform 1.2s var(--e-out)}
+.shop-promo:hover .ph{transform:scale(1.03)}
+.shop-promo__body{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.shop-promo__copy{display:grid;gap:12px}
+.shop-promo__copy p{margin:0;color:var(--steel);font-size:14.5px;line-height:1.55;max-width:30ch}
+.pgrid--3 .shop-promo{grid-column:span 2}
+
+.shop-more{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(44px,5vw,72px)}
+.shop-more[hidden]{display:none}
+.shop-more__meta{font-size:13px;color:var(--mute);margin:0}
+
+/* Empty state */
+.shop-empty{padding-block:clamp(48px,6vw,84px);border-top:1px solid var(--line)}
+.shop-empty[hidden]{display:none}
+.shop-empty__head{display:grid;gap:14px;max-width:54ch;margin-bottom:clamp(40px,5vw,64px)}
+.shop-empty__head p{margin:0;color:var(--steel)}
+.shop-empty__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.shop-empty__sub{margin:0 0 24px;font-size:13px;color:var(--mute)}
+
+/* 5. Filter drawer (smooth .acc accordions) */
+.shop-fbody{padding:4px 28px 28px}
+.shop-fbody .acc{border-top:0}
+.shop-fbody .acc__btn{padding:18px 0;font:500 15px/1.2 var(--f-display);letter-spacing:-.01em}
+.shop-flist{display:grid;gap:2px;padding-bottom:18px}
+.shop-fopt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;width:100%;text-align:left;font-size:14px;color:var(--steel);transition:color .2s ease}
+.shop-fopt:hover{color:var(--ink)}
+.shop-fopt.is-on{color:var(--ink);font-weight:500}
+.shop-fopt__l{display:inline-flex;align-items:center;gap:10px}
+.shop-fopt__box{width:14px;height:14px;border:1px solid var(--line-2);border-radius:var(--r);display:inline-grid;place-items:center;flex:none;transition:border-color .2s ease,background-color .2s ease}
+.shop-fopt.is-on .shop-fopt__box{border-color:var(--ink);background:var(--ink)}
+.shop-fopt.is-on .shop-fopt__box::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.shop-fopt__c{font-size:12.5px;color:var(--mute)}
+.shop-ffoot{grid-template-columns:1fr 1.4fr}
+
+/* 6. Quick View modal (independent of rk.js #scrim/.drawer) */
+.qv-scrim{position:fixed;inset:0;z-index:145;background:rgba(20,19,16,.44);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.qv-scrim.is-open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.qv-wrap{position:fixed;inset:0;z-index:155;display:grid;place-items:center;padding:24px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.qv-wrap.is-open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.qv-dialog{position:relative;width:min(980px,100%);max-height:min(88vh,780px);overflow:auto;background:var(--paper);border-radius:var(--r);display:grid;grid-template-columns:1.05fr .95fr;pointer-events:auto;transform:translateY(18px) scale(.985);transition:transform .45s var(--e-out)}
+.qv-wrap.is-open .qv-dialog{transform:none}
+.qv-close{position:absolute;top:14px;right:14px;z-index:5;background:rgba(250,250,248,.9)}
+.qv-media{padding:24px;background:var(--stone);display:grid;gap:12px;align-content:start}
+.qv-main{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ph)}
+.qv-main__layer{position:absolute;inset:0;height:100%;opacity:0;transform:scale(1.03);transition:opacity .5s ease,transform .9s var(--e-out)}
+.qv-main__layer.is-on{opacity:1;transform:none}
+.qv-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qv-thumb{position:relative;border:1px solid transparent;padding:0;transition:border-color .2s ease}
+.qv-thumb.is-on{border-color:var(--ink)}
+.qv-thumb .ph__tag{left:8px;bottom:6px;font-size:10px}
+.qv-info{padding:clamp(24px,3.2vw,42px);display:flex;flex-direction:column;gap:20px}
+.qv-head{display:grid;gap:8px;padding-right:36px}
+.qv-price{font:500 20px/1.2 var(--f-display);letter-spacing:-.02em;margin:4px 0 0}
+.qv-specs{border-top:1px solid var(--line);margin:0}
+.qv-spec-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.qv-spec-row dt{color:var(--mute)}
+.qv-spec-row dd{margin:0;color:var(--ink);font-weight:500;text-align:right}
+.qv-group{display:grid;gap:10px}
+.qv-group__lbl{font-size:12.5px;color:var(--steel);font-weight:500}
+.qv-chips{display:flex;gap:8px;flex-wrap:wrap}
+.qv-qty{margin-top:0;height:40px;justify-self:start}
+.qv-qty button{width:38px}
+.qv-qty span{min-width:30px;font-size:14px}
+.qv-foot{display:grid;gap:12px;margin-top:auto;padding-top:8px}
+.qv-full{justify-self:start;margin-top:2px}
+.qv-legal{margin:0;font-size:12.5px;color:var(--mute)}
+.qv-legal a{color:var(--steel);text-decoration:underline;text-underline-offset:3px}
+
+/* 7. Below grid */
+.shop-recent[hidden]{display:none}
+.shop-services__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.shop-srv{padding-top:20px;border-top:1px solid var(--line-2);display:grid;gap:10px;align-content:start}
+.shop-srv p{margin:0;color:var(--steel);font-size:14px;max-width:38ch}
+
+@media (max-width:1100px){
+  .shop-cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shop-dens{display:none}
+  .shop-promo{grid-column:1/-1}
+  .pgrid--3 .shop-promo{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .qv-dialog{grid-template-columns:1fr;max-height:90vh}
+  .qv-media{padding:18px}
+  .qv-main{aspect-ratio:4/3}
+  .shop-promo{grid-template-columns:1fr}
+  .shop-promo .ph{min-height:200px}
+  .shop-services__grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .shop-bar{align-items:stretch}
+  .shop-bar__left,.shop-bar__right{width:100%;justify-content:space-between}
+  .shop-series{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .shop-series::-webkit-scrollbar{display:none}
+  .shop-series .chip{flex:none}
+  .shop-sort{min-width:150px;flex:1}
+  .shop-rescount{white-space:normal}
+  .qv-wrap{padding:12px}
+  .qv-info{padding:20px}
+}
+</style>
+</head>
+<body data-page="shop">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ 1. COLLECTION HEADER ============ -->
+  <section class="shop-head" data-prestige="Collection banner + Subcollection links">
+    <div class="wrap">
+      <nav class="shop-crumb" aria-label="Breadcrumb" id="shopCrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop</span>
+      </nav>
+
+      <div class="shop-head__row">
+        <div class="shop-head__copy">
+          <div class="shop-head__meta">
+            <h1 class="t-h1" id="shopTitle" data-r="mask"><span class="ln"><span>All knives</span></span></h1>
+            <span class="shop-head__count num" id="shopHeadCount">73 knives</span>
+          </div>
+          <p class="shop-head__desc" id="shopDesc" data-r style="--d:.08s">Folding knives, multi-functional tools and fixed blades engineered for reliable everyday and outdoor work.</p>
+        </div>
+        <a class="link-arrow" href="search.html" data-r style="--d:.12s">Search by model or steel <span class="arr">→</span></a>
+      </div>
+
+      <div class="shop-cats" id="shopCats" role="tablist" aria-label="Knife families">
+        <button class="shop-cat is-on" type="button" role="tab" aria-selected="true" data-cat="all" data-cursor="Browse">
+          <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>S-1</b>全部刀具 · 4:3 · 全系代表款静物俯拍阵列</span></div>
+          <div class="shop-cat__info"><span class="shop-cat__name">All</span><span class="shop-cat__count num" id="catCountAll">73</span></div>
+        </button>
+        <button class="shop-cat" type="button" role="tab" aria-selected="false" data-cat="folding" data-cursor="Browse">
+          <div class="ph r-4x3" data-r="img" style="--d:.06s"><span class="ph__tag"><b>S-2</b>折刀分类 · 4:3 · P/M/D 系列折刀浅灰石面</span></div>
+          <div class="shop-cat__info"><span class="shop-cat__name">Folding</span><span class="shop-cat__count num" id="catCountFolding">41</span></div>
+        </button>
+        <button class="shop-cat" type="button" role="tab" aria-selected="false" data-cat="multi" data-cursor="Browse">
+          <div class="ph r-4x3" data-r="img" style="--d:.12s"><span class="ph__tag"><b>S-3</b>多功能刀分类 · 4:3 · LD/L 系列工具展开构图</span></div>
+          <div class="shop-cat__info"><span class="shop-cat__name">Multi-functional</span><span class="shop-cat__count num" id="catCountMulti">27</span></div>
+        </button>
+        <button class="shop-cat" type="button" role="tab" aria-selected="false" data-cat="fixed" data-cursor="Browse">
+          <div class="ph r-4x3" data-r="img" style="--d:.18s"><span class="ph__tag"><b>S-4</b>直刀分类 · 4:3 · F118/F186 搭配刀鞘静物</span></div>
+          <div class="shop-cat__info"><span class="shop-cat__name">Fixed blade</span><span class="shop-cat__count num" id="catCountFixed">5</span></div>
+        </button>
+      </div>
+
+      <p class="shop-utility">
+        <span>Free tracked shipping over $79 · <a href="policies.html#shipping">Shipping</a></span>
+        <span>30-day returns · <a href="policies.html#returns">Returns</a></span>
+        <span>Buyer must be 18+ · <a href="policies.html#legal">Knife law &amp; age</a></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 2. TOOLBAR + GRID ============ -->
+  <section class="shop-main" data-prestige="Main collection (filters, sort, product grid, pagination)">
+    <div class="shop-bar-wrap">
+      <div class="wrap shop-bar">
+        <div class="shop-bar__left">
+          <button class="shop-fbtn" id="openFilterBtn" type="button" aria-controls="filterDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            <span>Filter</span>
+            <span class="shop-fbtn__dot" aria-hidden="true"></span>
+            <span class="shop-fbtn__n num" id="filterBtnCount"></span>
+          </button>
+          <div class="shop-series" id="seriesChips" aria-label="Series quick filter"></div>
+        </div>
+        <div class="shop-bar__right">
+          <span class="shop-rescount num" id="barCount" aria-live="polite">Showing 12 of 50</span>
+          <label for="shopSort" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Sort products</label>
+          <select class="select shop-sort" id="shopSort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="alpha">Model: A–Z</option>
+          </select>
+          <div class="shop-dens" role="group" aria-label="Grid columns">
+            <button type="button" data-cols="3" aria-pressed="false" title="3 columns">3</button>
+            <button type="button" data-cols="4" class="is-on" aria-pressed="true" title="4 columns">4</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="shop-active" id="activeFilters" hidden aria-label="Active filters"></div>
+    </div>
+
+    <div class="wrap shop-grid-sec">
+      <p class="shop-note num" id="demoNote">Showing 12 of 50 in demo data (73 total in store).</p>
+      <div class="pgrid pgrid--4" id="shopGrid"></div>
+      <div class="shop-empty" id="shopEmpty" hidden>
+        <div class="shop-empty__head">
+          <h2 class="t-h2" id="emptyTitle">No knives match these filters.</h2>
+          <p id="emptyDesc">Adjust or clear filters to browse the full demo range.</p>
+          <div class="shop-empty__actions">
+            <button class="btn btn--solid btn--sm" type="button" id="emptyClearBtn">Clear all filters</button>
+            <a class="btn btn--line btn--sm" href="search.html">Open search</a>
+          </div>
+        </div>
+        <p class="shop-empty__sub">Popular starting points</p>
+        <div class="pgrid pgrid--4" id="emptySuggest"></div>
+      </div>
+      <div class="shop-more" id="shopMore" hidden>
+        <p class="shop-more__meta num" id="moreMeta"></p>
+        <button class="btn btn--line" type="button" id="loadMoreBtn">Load more</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. RECENTLY VIEWED ============ -->
+  <section class="sec sec--tight shop-recent" id="recentSec" hidden data-prestige="Recently viewed products">
+    <div class="wrap">
+      <hr class="rule" style="margin-bottom:clamp(44px,5vw,72px)">
+      <div class="sec-head" style="margin-bottom:clamp(24px,3vw,40px)">
+        <div>
+          <p class="t-label">History</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Recently viewed.</span></span></h2>
+        </div>
+        <button class="t-small" type="button" id="clearRecentBtn" style="text-decoration:underline">Clear history</button>
+      </div>
+      <div class="pgrid pgrid--4" id="recentGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SERVICE STRIP ============ -->
+  <section class="sec sec--tight bg-stone shop-services" data-prestige="Text with icons / Value propositions (3-column quiet strip)">
+    <div class="wrap shop-services__grid">
+      <article class="shop-srv" data-r>
+        <h3 class="t-h4">Free tracked shipping over $79</h3>
+        <p>Dispatched with tracked courier delivery. Adult signature may be required for bladed tools.</p>
+        <a class="link-arrow" href="policies.html#shipping">Shipping policy <span class="arr">→</span></a>
+      </article>
+      <article class="shop-srv" data-r style="--d:.08s">
+        <h3 class="t-h4">30-day unused returns</h3>
+        <p>Return uncarried knives with original packaging and proof of purchase within 30 days of delivery.</p>
+        <a class="link-arrow" href="policies.html#returns">Returns policy <span class="arr">→</span></a>
+      </article>
+      <article class="shop-srv" data-r style="--d:.16s">
+        <h3 class="t-h4">Craftsmanship warranty &amp; care</h3>
+        <p>Backed against defects in materials and factory workmanship, with straightforward care guidance.</p>
+        <a class="link-arrow" href="support.html#warranty">Warranty &amp; registration <span class="arr">→</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- ============ LEFT FILTER DRAWER ============ -->
+<aside class="drawer drawer--left" id="filterDrawer" aria-label="Filters">
+  <div class="drawer__head">
+    <span class="t-h4">Filters</span>
+    <button class="x-btn" data-close aria-label="Close filters">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body shop-fbody" id="filterBody"></div>
+  <div class="drawer__foot shop-ffoot" style="display:grid;gap:12px">
+    <button class="btn btn--line btn--sm" type="button" id="drawerClearBtn">Clear all</button>
+    <button class="btn btn--solid btn--sm" type="button" data-close id="drawerApplyBtn">Show 50 results</button>
+  </div>
+</aside>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="qv-scrim" id="qvScrim" aria-hidden="true"></div>
+<div class="qv-wrap" id="qvWrap" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+  <div class="qv-dialog" id="qvDialog">
+    <button class="x-btn qv-close" type="button" id="qvCloseBtn" aria-label="Close quick view">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="qv-media">
+      <div class="qv-main" id="qvMainPh">
+        <div class="ph qv-main__layer is-on" data-qv-layer="0"><span class="ph__tag" id="qvTag0"></span></div>
+        <div class="ph qv-main__layer" data-qv-layer="1" style="background:#DDD9D2"><span class="ph__tag" id="qvTag1"></span></div>
+        <div class="ph qv-main__layer" data-qv-layer="2" style="background:#E2DFD8"><span class="ph__tag" id="qvTag2"></span></div>
+      </div>
+      <div class="qv-thumbs" id="qvThumbs"></div>
+    </div>
+    <div class="qv-info">
+      <div class="qv-head">
+        <span class="t-small" id="qvFam"></span>
+        <h2 class="t-h2" id="qvTitle"></h2>
+        <p class="qv-price num" id="qvPrice"></p>
+      </div>
+      <dl class="qv-specs" id="qvSpecs"></dl>
+      <div class="qv-group">
+        <span class="qv-group__lbl">Finish</span>
+        <div class="qv-chips" id="qvFinish">
+          <button class="chip is-on" type="button" data-finish="Satin">Satin</button>
+          <button class="chip" type="button" data-finish="Black">Black</button>
+        </div>
+      </div>
+      <div class="qv-group">
+        <span class="qv-group__lbl">Quantity</span>
+        <div class="qty qv-qty">
+          <button type="button" id="qvQtyDec" aria-label="Decrease quantity">−</button>
+          <span id="qvQtyVal" class="num">1</span>
+          <button type="button" id="qvQtyInc" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="qv-foot">
+        <button class="btn btn--solid btn--block" type="button" id="qvAddBtn">Add to bag</button>
+        <a class="link-arrow qv-full" id="qvFullLink" href="product.html">View full details <span class="arr">→</span></a>
+        <p class="qv-legal">Buyer must be 18+ · 30-day returns · <a href="policies.html#legal">Knife law &amp; age</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, catalog, collections, byId, money, card, addToCart, open, closeAll, initReveal } = RK;
+  const T = (collections && collections.totals) || { all: 73, folding: 41, multi: 27, fixed: 5, edc: 21, outdoor: 30 };
+  const PAGE_SIZE = 12;
+  const RECENT_KEY = "rk4_recent";
+  const STARTER_IDS = ["ruike-m121", "ruike-p801", "ruike-jager-f118", "ruike-ld43"];
+
+  /* ---- State & URL contract ---- */
+  const state = {
+    c: "",
+    series: "",
+    steel: "",
+    lock: "",
+    use: "",
+    price: "",
+    sort: "featured",
+    cols: 4,
+    shown: PAGE_SIZE,
+    view: ""
+  };
+
+  function readURL() {
+    const q = new URLSearchParams(location.search);
+    const c = (q.get("c") || "").toLowerCase();
+    state.c = ["folding", "multi", "fixed"].includes(c) ? c : "";
+    state.series = (q.get("series") || "").toUpperCase();
+    state.steel = q.get("steel") || "";
+    state.lock = q.get("lock") || "";
+    const u = (q.get("use") || "").toLowerCase();
+    state.use = ["edc", "outdoor", "hunting", "collecting"].includes(u) ? u : "";
+    const pr = q.get("price") || "";
+    state.price = ["under-40", "40-75", "over-75"].includes(pr) ? pr : "";
+    const so = q.get("sort") || "featured";
+    state.sort = ["featured", "price-asc", "price-desc", "alpha"].includes(so) ? so : "featured";
+    state.view = q.get("view") || "";
+  }
+
+  function writeURL() {
+    const q = new URLSearchParams();
+    if (state.c) q.set("c", state.c);
+    if (state.series) q.set("series", state.series);
+    if (state.lock) q.set("lock", state.lock);
+    if (state.steel) q.set("steel", state.steel);
+    if (state.use) q.set("use", state.use);
+    if (state.price) q.set("price", state.price);
+    if (state.sort && state.sort !== "featured") q.set("sort", state.sort);
+    if (state.view) q.set("view", state.view);
+    const qs = q.toString();
+    const target = location.pathname + (qs ? "?" + qs : "");
+    history.replaceState(null, "", target);
+  }
+
+  /* ---- Filtering rules ---- */
+  function matchSteel(productSteel, targetSteel) {
+    if (!targetSteel) return true;
+    const ps = (productSteel || "").toLowerCase();
+    const ts = targetSteel.toLowerCase();
+    if (ps === ts) return true;
+    if ((ts === "s35vn" && ps === "cpm-s35vn") || (ts === "cpm-s35vn" && ps === "s35vn")) return true;
+    return false;
+  }
+
+  function matches(p, s = state) {
+    if (s.c && p.fam !== s.c) return false;
+    if (s.series) {
+      if (s.series === "MM") {
+        if (!(p.fam === "multi" && p.series === "MM")) return false;
+      } else if (s.series === "M") {
+        if (s.c === "multi") return false;
+        if (!(p.fam === "folding" && p.series === "M")) return false;
+      } else {
+        if (p.series.toUpperCase() !== s.series) return false;
+      }
+    }
+    if (s.steel && !matchSteel(p.steel, s.steel)) return false;
+    if (s.lock && (p.lock || "").toLowerCase() !== s.lock.toLowerCase()) return false;
+    if (s.use) {
+      if (s.use === "collecting") {
+        if (!(p.series === "M" || p.badge === "Titanium")) return false;
+      } else if (!(p.use || []).includes(s.use)) {
+        return false;
+      }
+    }
+    if (s.price === "under-40" && !(p.price < 40)) return false;
+    if (s.price === "40-75" && !(p.price >= 40 && p.price <= 75)) return false;
+    if (s.price === "over-75" && !(p.price > 75)) return false;
+    return true;
+  }
+
+  function getFiltered() {
+    const list = catalog.filter((p) => matches(p, state));
+    if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price || a.order - b.order);
+    else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price || a.order - b.order);
+    else if (state.sort === "alpha") list.sort((a, b) => a.model.localeCompare(b.model));
+    else list.sort((a, b) => a.order - b.order);
+    return list;
+  }
+
+  const countIf = (patch) => catalog.filter((p) => matches(p, { ...state, ...patch })).length;
+  const activeFilterCount = () => ["c", "series", "steel", "lock", "use", "price"].filter((k) => !!state[k]).length;
+
+  /* ---- Copy helpers ---- */
+  const FAM_META = {
+    all: { title: "All knives", desc: "Folding knives, multi-functional tools and fixed blades engineered for reliable everyday and outdoor work.", store: T.all },
+    folding: { title: "Folding knives", desc: "Everyday and field folders across the P, M and D Series with smooth bearing actions and dependable locks.", store: T.folding },
+    multi: { title: "Multi-functional", desc: "Pocket multi-tool knives spanning the S, M, L and LD Series for practical daily tasks.", store: T.multi },
+    fixed: { title: "Fixed blades", desc: "Full-tang F Series blades with protective sheaths built for camp, trail and field use.", store: T.fixed }
+  };
+  const USE_META = {
+    edc: { title: "Everyday Carry", desc: "Compact, balanced pocket knives built for clean daily utility." },
+    outdoor: { title: "Outdoor", desc: "Field-ready folders, fixed blades and multi-tools suited for trail and camp." },
+    collecting: { title: "Collecting", desc: "M Series titanium-framed knives with considered blade steels and refined finishes." },
+    hunting: { title: "Hunting", desc: "Dedicated hunting selection coming soon." }
+  };
+  const SERIES_LABELS = {
+    P: "P Series", M: "M Series", D: "D Series", S: "S Series", MM: "M Series (Multi)", L: "L Series", LD: "LD Series", F: "F Series"
+  };
+  const PRICE_LABELS = { "under-40": "Under $40", "40-75": "$40 – $75", "over-75": "Over $75" };
+
+  function updateHeaderUI(filtered) {
+    const fam = state.c || "all";
+    let title = FAM_META[fam].title;
+    let desc = FAM_META[fam].desc;
+    let headCount = `${filtered.length} in demo`;
+
+    if (state.use && !state.c && !state.series && !state.steel && !state.lock) {
+      title = USE_META[state.use].title;
+      desc = USE_META[state.use].desc;
+      if (state.use === "edc") headCount = `${T.edc} in store`;
+      else if (state.use === "outdoor") headCount = `${T.outdoor} in store`;
+      else if (state.use === "collecting") headCount = `${filtered.length} shown`;
+      else headCount = "Coming soon";
+    } else if (state.series && !state.steel && !state.lock && !state.use) {
+      title = SERIES_LABELS[state.series] || (state.series + " Series");
+      if (state.series === "MM") {
+        desc = "Multi-functional M Series models from the live Shopify catalog.";
+        headCount = "8 in store";
+      } else {
+        const pair = [...(collections.series?.folding || []), ...(collections.series?.multi || []), ...(collections.series?.fixed || [])]
+          .find(([k]) => k === state.series);
+        headCount = pair ? `${pair[2]} in store` : `${filtered.length} in demo`;
+      }
+    } else if (state.steel && !state.c && !state.series && !state.lock) {
+      title = state.steel;
+      desc = `Knives featuring ${state.steel} blade steel.`;
+      const pair = (collections.steels || []).find(([n]) => n.toLowerCase() === state.steel.toLowerCase() || (state.steel.toLowerCase() === "s35vn" && n === "CPM-S35VN"));
+      if (pair) headCount = `${pair[1]} in store`;
+    } else if (state.lock && !state.c && !state.series && !state.steel) {
+      title = state.lock;
+      desc = `Knives equipped with a ${state.lock.toLowerCase()} mechanism.`;
+      const pair = (collections.locks || []).find(([n]) => n.toLowerCase() === state.lock.toLowerCase());
+      if (pair) headCount = `${pair[1]} in store`;
+    } else if (!activeFilterCount()) {
+      headCount = `${T.all} knives`;
+    } else if (state.c && activeFilterCount() === 1) {
+      headCount = `${FAM_META[state.c].store} knives`;
+    }
+
+    const titleEl = $("#shopTitle");
+    if (titleEl.dataset.curTitle !== title) {
+      titleEl.dataset.curTitle = title;
+      titleEl.classList.remove("in");
+      titleEl.innerHTML = `<span class="ln"><span>${title}</span></span>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => titleEl.classList.add("in")));
+    }
+    $("#shopDesc").textContent = desc;
+    $("#shopHeadCount").textContent = headCount;
+
+    // Breadcrumb
+    const crumb = [`<a href="index.html">Home</a>`];
+    if (activeFilterCount()) {
+      crumb.push(`<a href="shop.html" data-reset-all>Shop</a>`);
+      if (state.c && activeFilterCount() > 1) {
+        crumb.push(`<a href="shop.html?c=${state.c}" data-set-cat="${state.c}">${FAM_META[state.c].title}</a>`);
+        crumb.push(`<span aria-current="page">${title === FAM_META[state.c].title ? "Filtered" : title}</span>`);
+      } else {
+        crumb.push(`<span aria-current="page">${title}</span>`);
+      }
+    } else {
+      crumb.push(`<span aria-current="page">Shop</span>`);
+    }
+    $("#shopCrumb").innerHTML = crumb.join(`<span aria-hidden="true">/</span>`);
+
+    // Category tiles
+    $$(".shop-cat", $("#shopCats")).forEach((btn) => {
+      const on = (btn.dataset.cat === "all" && !state.c) || btn.dataset.cat === state.c;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  function renderSeriesChips() {
+    let items = [];
+    if (state.c === "folding") items = [["P", "P Series"], ["M", "M Series"], ["D", "D Series"]];
+    else if (state.c === "multi") items = [["S", "S Series"], ["MM", "M Series"], ["L", "L Series"], ["LD", "LD Series"]];
+    else if (state.c === "fixed") items = [["F", "F Series"]];
+    else items = [["P", "P Series"], ["M", "M Series"], ["LD", "LD Series"], ["L", "L Series"], ["F", "F Series"]];
+    $("#seriesChips").innerHTML = items.map(([k, lbl]) =>
+      `<button class="chip${state.series === k ? " is-on" : ""}" type="button" data-series="${k}">${lbl}</button>`
+    ).join("");
+  }
+
+  function renderActiveChips() {
+    const pills = [];
+    if (state.c) pills.push(["c", FAM_META[state.c].title]);
+    if (state.series) pills.push(["series", SERIES_LABELS[state.series] || state.series]);
+    if (state.steel) pills.push(["steel", `Steel: ${state.steel}`]);
+    if (state.lock) pills.push(["lock", `Lock: ${state.lock}`]);
+    if (state.use) pills.push(["use", USE_META[state.use]?.title || state.use]);
+    if (state.price) pills.push(["price", PRICE_LABELS[state.price] || state.price]);
+
+    const box = $("#activeFilters");
+    const btn = $("#openFilterBtn");
+    btn.classList.toggle("has-active", pills.length > 0);
+    $("#filterBtnCount").textContent = pills.length ? `(${pills.length})` : "";
+
+    if (!pills.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = pills.map(([k, lbl]) =>
+      `<button class="chip is-on" type="button" data-rm-filter="${k}">${lbl}<span class="shop-active__x" aria-hidden="true">×</span></button>`
+    ).join("") + `<button class="shop-clear" type="button" data-reset-all>Clear all</button>`;
+  }
+
+  const openGroups = new Set(["category", "series", "steel"]);
+  function renderFilterDrawer(totalFiltered) {
+    const body = $("#filterBody");
+    $$(".acc__item[data-grp]", body).forEach((it) => {
+      it.classList.contains("is-open") ? openGroups.add(it.dataset.grp) : openGroups.delete(it.dataset.grp);
+    });
+    const optBtn = (key, val, label, count, on) =>
+      `<button class="shop-fopt${on ? " is-on" : ""}" type="button" data-f-key="${key}" data-f-val="${val}">
+        <span class="shop-fopt__l"><span class="shop-fopt__box" aria-hidden="true"></span><span>${label}</span></span>
+        <span class="shop-fopt__c num">${count}</span>
+      </button>`;
+
+    const catOpts = [
+      ["", "All knives", countIf({ c: "", series: "" })],
+      ["folding", "Folding knives", countIf({ c: "folding", series: "" })],
+      ["multi", "Multi-functional", countIf({ c: "multi", series: "" })],
+      ["fixed", "Fixed blades", countIf({ c: "fixed", series: "" })]
+    ].map(([v, l, n]) => optBtn("c", v, l, n, state.c === v)).join("");
+
+    const seriesOpts = [
+      ["P", "P Series (Folding)", "folding"],
+      ["M", "M Series (Folding)", "folding"],
+      ["D", "D Series (Folding)", "folding"],
+      ["S", "S Series (Multi)", "multi"],
+      ["MM", "M Series (Multi)", "multi"],
+      ["L", "L Series (Multi)", "multi"],
+      ["LD", "LD Series (Multi)", "multi"],
+      ["F", "F Series (Fixed)", "fixed"]
+    ].map(([v, l, fam]) => {
+      const storeMap = { MM: "8 in store" };
+      const cnt = countIf({ series: v, c: fam === "multi" && v === "MM" ? "multi" : (v === "M" ? "folding" : state.c) });
+      return optBtn("series", state.series === v ? "" : v, l, storeMap[v] || cnt, state.series === v);
+    }).join("");
+
+    const steelOpts = (collections.steels || []).map(([name, storeN]) => {
+      const demoN = catalog.filter((p) => matchSteel(p.steel, name)).length;
+      const on = state.steel.toLowerCase() === name.toLowerCase() || (state.steel.toLowerCase() === "s35vn" && name === "CPM-S35VN");
+      return optBtn("steel", on ? "" : name, name, demoN || `${storeN} store`, on);
+    }).join("");
+
+    const lockOpts = (collections.locks || []).map(([name, storeN]) => {
+      const demoN = catalog.filter((p) => (p.lock || "").toLowerCase() === name.toLowerCase()).length;
+      const on = state.lock.toLowerCase() === name.toLowerCase();
+      return optBtn("lock", on ? "" : name, name, demoN || `${storeN} store`, on);
+    }).join("");
+
+    const useOpts = [
+      ["edc", "Everyday Carry", catalog.filter((p) => (p.use || []).includes("edc")).length],
+      ["outdoor", "Outdoor", catalog.filter((p) => (p.use || []).includes("outdoor")).length],
+      ["collecting", "Collecting (M Series)", catalog.filter((p) => p.series === "M" || p.badge === "Titanium").length],
+      ["hunting", "Hunting", "Soon"]
+    ].map(([v, l, n]) => optBtn("use", state.use === v ? "" : v, l, n, state.use === v)).join("");
+
+    const priceOpts = [
+      ["under-40", "Under $40", catalog.filter((p) => p.price < 40).length],
+      ["40-75", "$40 – $75", catalog.filter((p) => p.price >= 40 && p.price <= 75).length],
+      ["over-75", "Over $75", catalog.filter((p) => p.price > 75).length]
+    ].map(([v, l, n]) => optBtn("price", state.price === v ? "" : v, l, n, state.price === v)).join("");
+
+    const grp = (id, title, inner) => {
+      const isOpen = openGroups.has(id);
+      return `<div class="acc__item${isOpen ? " is-open" : ""}" data-grp="${id}">
+        <button class="acc__btn" type="button" aria-expanded="${isOpen}">${title}<span class="acc__ico" aria-hidden="true"></span></button>
+        <div class="acc__panel"><div><div class="shop-flist">${inner}</div></div></div>
+      </div>`;
+    };
+    body.innerHTML = `<div class="acc">
+      ${grp("category", "Category", catOpts)}
+      ${grp("series", "Series", seriesOpts)}
+      ${grp("steel", "Blade steel", steelOpts)}
+      ${grp("lock", "Lock type", lockOpts)}
+      ${grp("use", "Activity", useOpts)}
+      ${grp("price", "Price range", priceOpts)}
+    </div>`;
+    $("#drawerApplyBtn").textContent = `Show ${totalFiltered} ${totalFiltered === 1 ? "result" : "results"}`;
+  }
+
+  function getEmptyMessage() {
+    if (state.series === "MM") {
+      return {
+        title: "Multi-functional M Series isn't in this demo subset.",
+        desc: "8 real Multi-functional M Series knives exist in the live Shopify store (functional-m-series). They are outside the 50-product demo catalog."
+      };
+    }
+    if (state.use === "hunting") {
+      return {
+        title: "Hunting collection is coming soon.",
+        desc: "No products are currently assigned to the Hunting collection. Explore Outdoor fixed blades and folders in the meantime."
+      };
+    }
+    if (state.lock) {
+      const pair = (collections.locks || []).find(([n]) => n.toLowerCase() === state.lock.toLowerCase());
+      if (pair) {
+        return {
+          title: `No ${state.lock.toLowerCase()} models in this demo subset.`,
+          desc: `${pair[1]} ${pair[1] === 1 ? "model exists" : "models exist"} in the live Shopify store with ${state.lock.toLowerCase()}; they are outside this 50-product demo subset.`
+        };
+      }
+    }
+    if (state.steel) {
+      const pair = (collections.steels || []).find(([n]) => n.toLowerCase() === state.steel.toLowerCase());
+      if (pair) {
+        return {
+          title: `No ${state.steel} models in this demo subset.`,
+          desc: `${pair[1]} ${pair[1] === 1 ? "model exists" : "models exist"} in the live Shopify store; try clearing other filters to view it.`
+        };
+      }
+    }
+    return {
+      title: "No knives match these filters.",
+      desc: "Try removing one or more filters to browse the 50-product demo catalog (73 total in store)."
+    };
+  }
+
+  function renderGrid(filtered) {
+    const grid = $("#shopGrid");
+    const empty = $("#shopEmpty");
+    const more = $("#shopMore");
+    const note = $("#demoNote");
+    grid.className = "pgrid " + (state.cols === 3 ? "pgrid--3" : "pgrid--4");
+
+    const visible = filtered.slice(0, state.shown);
+    $("#barCount").textContent = filtered.length ? `Showing ${visible.length} of ${filtered.length}` : "0 results";
+    note.textContent = filtered.length
+      ? `Showing ${visible.length} of ${filtered.length} in demo data (${T.all} total in store).`
+      : `0 matches in demo data (${T.all} total in store).`;
+
+    if (!filtered.length) {
+      grid.innerHTML = "";
+      empty.hidden = false;
+      more.hidden = true;
+      const msg = getEmptyMessage();
+      $("#emptyTitle").textContent = msg.title;
+      $("#emptyDesc").textContent = msg.desc;
+      $("#emptySuggest").innerHTML = STARTER_IDS.map(byId).filter(Boolean).map(card).join("");
+      initReveal($("#emptySuggest"));
+      return;
+    }
+
+    empty.hidden = true;
+    const showPromo = !state.steel && !state.lock && !state.price && !state.series && visible.length >= 6;
+    const parts = [];
+    visible.forEach((p, i) => {
+      parts.push(card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${Math.min(i % 4, 3) * 0.05}s"`));
+      if (showPromo && i === 5) {
+        parts.push(`<article class="shop-promo" data-r data-cursor="View campaign">
+          <div class="ph" data-r="img"><span class="ph__tag"><b>S-5</b>商城插页推广位 · 16:9 · 冬季户外组合静物</span></div>
+          <div class="shop-promo__body">
+            <div class="shop-promo__copy">
+              <p class="t-label">Campaign</p>
+              <h3 class="t-h3">The Winter Field Edit</h3>
+              <p>Sheath-ready blades and sure grips chosen for short days outdoors.</p>
+            </div>
+            <a class="link-arrow" href="campaigns.html">View campaign <span class="arr">→</span></a>
+          </div>
+        </article>`);
+      }
+    });
+    grid.innerHTML = parts.join("");
+    initReveal(grid);
+
+    const rem = filtered.length - visible.length;
+    if (rem > 0) {
+      more.hidden = false;
+      $("#moreMeta").textContent = `Showing ${visible.length} of ${filtered.length} products`;
+      $("#loadMoreBtn").textContent = `Load more (${rem} remaining)`;
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  function renderAll() {
+    $("#shopSort").value = state.sort;
+    const filtered = getFiltered();
+    updateHeaderUI(filtered);
+    renderSeriesChips();
+    renderActiveChips();
+    renderFilterDrawer(filtered.length);
+    renderGrid(filtered);
+    writeURL();
+  }
+
+  function resetAll() {
+    state.c = ""; state.series = ""; state.steel = ""; state.lock = ""; state.use = ""; state.price = "";
+    state.shown = PAGE_SIZE;
+    renderAll();
+  }
+
+  /* ---- Recently viewed ---- */
+  function loadRecent() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter((id) => !!byId(id)); } catch { return []; }
+  }
+  function pushRecent(id) {
+    if (!byId(id)) return;
+    const list = [id, ...loadRecent().filter((x) => x !== id)].slice(0, 4);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch {}
+    renderRecent();
+  }
+  function renderRecent() {
+    const ids = loadRecent();
+    const sec = $("#recentSec");
+    if (!ids.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    $("#recentGrid").innerHTML = ids.map(byId).filter(Boolean).map(card).join("");
+    initReveal($("#recentGrid"));
+  }
+
+  /* ---- Quick View modal ---- */
+  let qvProduct = null;
+  let qvFinish = "Satin";
+  let qvQty = 1;
+  let qvPrevFocus = null;
+
+  function setQvMain(viewIdx) {
+    if (!qvProduct) return;
+    $$("[data-qv-layer]", $("#qvMainPh")).forEach((el, i) => el.classList.toggle("is-on", i === viewIdx));
+    $$(".qv-thumb", $("#qvThumbs")).forEach((b, i) => b.classList.toggle("is-on", i === viewIdx));
+  }
+
+  function openQV(id, pushUrl = true) {
+    const p = byId(id);
+    if (!p) return;
+    qvProduct = p;
+    qvFinish = "Satin";
+    qvQty = 1;
+    qvPrevFocus = document.activeElement;
+
+    $("#qvFam").textContent = `${p.famName} · ${p.series} Series`;
+    $("#qvTitle").textContent = p.model;
+    $("#qvPrice").textContent = money(p.price);
+    $("#qvFullLink").href = "product.html?id=" + p.id;
+    $("#qvTag0").innerHTML = `<b>${p.model}</b>主图 · 4:5 · 浅底正面/45°`;
+    $("#qvTag1").innerHTML = `<b>${p.model}·2</b>细节 · 4:5 · 刀刃拉丝与锁定特写`;
+    $("#qvTag2").innerHTML = `<b>${p.model}·3</b>手持 · 4:5 · 真实握持比例参考`;
+    $("#qvSpecs").innerHTML = `
+      <div class="qv-spec-row"><dt>Blade steel</dt><dd>${p.steel || "—"}</dd></div>
+      <div class="qv-spec-row"><dt>Lock type</dt><dd>${p.lock || (p.fam === "fixed" ? "Fixed blade" : "See product page")}</dd></div>
+      <div class="qv-spec-row"><dt>Family</dt><dd>${p.famName}</dd></div>
+      <div class="qv-spec-row"><dt>Series</dt><dd>${SERIES_LABELS[p.series] || p.series}</dd></div>`;
+    $("#qvThumbs").innerHTML = ["Main", "Detail", "In hand"].map((lbl, i) =>
+      `<button class="qv-thumb${i === 0 ? " is-on" : ""}" type="button" data-qv-thumb="${i}" data-cursor="View" aria-label="${lbl} view">
+        <div class="ph r-1x1"><span class="ph__tag"><b>${lbl}</b></span></div>
+      </button>`
+    ).join("");
+    setQvMain(0);
+    $$("[data-finish]", $("#qvFinish")).forEach((b) => b.classList.toggle("is-on", b.dataset.finish === "Satin"));
+    $("#qvQtyVal").textContent = "1";
+    updateQvAddLabel();
+
+    $("#qvScrim").classList.add("is-open");
+    $("#qvWrap").classList.add("is-open");
+    $("#qvWrap").setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
+    pushRecent(p.id);
+    if (pushUrl) { state.view = p.id; writeURL(); }
+    setTimeout(() => $("#qvCloseBtn").focus(), 60);
+  }
+
+  function closeQV(restoreFocus = true) {
+    if (!$("#qvWrap").classList.contains("is-open")) return;
+    $("#qvScrim").classList.remove("is-open");
+    $("#qvWrap").classList.remove("is-open");
+    $("#qvWrap").setAttribute("aria-hidden", "true");
+    document.documentElement.style.overflow = "";
+    state.view = "";
+    writeURL();
+    qvProduct = null;
+    if (restoreFocus && qvPrevFocus && qvPrevFocus.focus) qvPrevFocus.focus();
+  }
+
+  function updateQvAddLabel() {
+    if (!qvProduct) return;
+    $("#qvAddBtn").textContent = `Add to bag — ${money(qvProduct.price * qvQty)}`;
+  }
+
+  /* ---- Event bindings ---- */
+  $("#shopCats").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    state.c = btn.dataset.cat === "all" ? "" : btn.dataset.cat;
+    state.series = "";
+    state.shown = PAGE_SIZE;
+    renderAll();
+  });
+
+  $("#seriesChips").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-series]");
+    if (!btn) return;
+    const k = btn.dataset.series;
+    state.series = state.series === k ? "" : k;
+    if (state.series === "MM") state.c = "multi";
+    else if (state.series === "M" && state.c === "multi") state.c = "folding";
+    state.shown = PAGE_SIZE;
+    renderAll();
+  });
+
+  $("#openFilterBtn").addEventListener("click", () => open("filterDrawer"));
+
+  $("#filterBody").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-f-key]");
+    if (!btn) return;
+    const k = btn.dataset.fKey, v = btn.dataset.fVal;
+    state[k] = v;
+    if (k === "c") state.series = "";
+    if (k === "series" && v === "MM") state.c = "multi";
+    if (k === "series" && v === "M") state.c = "folding";
+    state.shown = PAGE_SIZE;
+    renderAll();
+  });
+
+  $("#drawerClearBtn").addEventListener("click", resetAll);
+  $("#emptyClearBtn").addEventListener("click", resetAll);
+
+  $("#activeFilters").addEventListener("click", (e) => {
+    const rm = e.target.closest("[data-rm-filter]");
+    if (rm) { state[rm.dataset.rmFilter] = ""; state.shown = PAGE_SIZE; renderAll(); return; }
+    if (e.target.closest("[data-reset-all]")) resetAll();
+  });
+
+  $("#shopCrumb").addEventListener("click", (e) => {
+    if (e.target.closest("[data-reset-all]")) { e.preventDefault(); resetAll(); return; }
+    const sc = e.target.closest("[data-set-cat]");
+    if (sc) {
+      e.preventDefault();
+      state.c = sc.dataset.setCat; state.series = ""; state.steel = ""; state.lock = ""; state.use = ""; state.price = "";
+      state.shown = PAGE_SIZE; renderAll();
+    }
+  });
+
+  $("#shopSort").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    state.shown = PAGE_SIZE;
+    renderAll();
+  });
+
+  $$(".shop-dens button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.cols = +btn.dataset.cols;
+      $$(".shop-dens button").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      renderGrid(getFiltered());
+    });
+  });
+
+  $("#loadMoreBtn").addEventListener("click", () => {
+    state.shown += PAGE_SIZE;
+    renderGrid(getFiltered());
+  });
+
+  $("#clearRecentBtn").addEventListener("click", () => {
+    try { localStorage.removeItem(RECENT_KEY); } catch {}
+    renderRecent();
+  });
+
+  /* Intercept Quick View clicks inside shop page */
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-add]")) return;
+    const qv = e.target.closest("[data-qv]");
+    if (!qv) return;
+    e.preventDefault();
+    openQV(qv.dataset.qv, true);
+  });
+
+  $("#qvThumbs").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-qv-thumb]");
+    if (t) setQvMain(+t.dataset.qvThumb);
+  });
+  $("#qvFinish").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-finish]");
+    if (!b) return;
+    qvFinish = b.dataset.finish;
+    $$("[data-finish]", $("#qvFinish")).forEach((x) => x.classList.toggle("is-on", x === b));
+  });
+  $("#qvQtyDec").addEventListener("click", () => { qvQty = Math.max(1, qvQty - 1); $("#qvQtyVal").textContent = qvQty; updateQvAddLabel(); });
+  $("#qvQtyInc").addEventListener("click", () => { qvQty = Math.min(20, qvQty + 1); $("#qvQtyVal").textContent = qvQty; updateQvAddLabel(); });
+  $("#qvAddBtn").addEventListener("click", () => {
+    if (!qvProduct) return;
+    const id = qvProduct.id, qty = qvQty, fin = qvFinish;
+    closeQV(false);
+    addToCart(id, qty, fin);
+  });
+  $("#qvCloseBtn").addEventListener("click", () => closeQV(true));
+  $("#qvScrim").addEventListener("click", () => closeQV(true));
+  $("#qvWrap").addEventListener("click", (e) => { if (e.target.id === "qvWrap") closeQV(true); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeQV(true); });
+
+  /* ---- Initial boot ---- */
+  readURL();
+  renderAll();
+  renderRecent();
+  if (state.view && byId(state.view)) openQV(state.view, false);
+});
+</script>
+</body>
+</html>

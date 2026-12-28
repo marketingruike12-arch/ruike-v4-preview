@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== ABOUT ===================== */
+
+/* 1. Dark full-bleed hero */
+.abt-hero{position:relative;height:96svh;min-height:640px;max-height:1060px;color:var(--on-dark);background:var(--dark);overflow:hidden;display:flex;align-items:flex-end}
+.abt-hero__media{position:absolute;inset:0;height:100%;transform:scale(1.03);transition:transform 1.8s var(--e-out)}
+.abt-hero.is-ready .abt-hero__media{transform:scale(1)}
+.abt-hero__media .ph__tag{left:var(--gut);bottom:auto;top:calc(var(--hdr) + 18px)}
+.abt-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,16,.48) 0%,rgba(20,19,16,.06) 34%,rgba(20,19,16,.2) 58%,rgba(20,19,16,.72) 100%);pointer-events:none}
+.abt-hero__in{position:relative;z-index:2;width:100%;padding-block:0 clamp(52px,8vh,96px)}
+.abt-hero__kicker{color:var(--on-dark-2);margin-bottom:24px}
+.abt-hero__title{max-width:10ch}
+.abt-hero__row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:clamp(28px,4vw,44px)}
+.abt-hero__sub{margin:0;max-width:42ch;color:var(--on-dark-2);font-size:clamp(15px,1.15vw,17px);line-height:1.55}
+.abt-scroll{font-size:12.5px;color:var(--on-dark-2);display:inline-flex;align-items:center;gap:12px;flex:none}
+.abt-scroll i{width:1px;height:36px;background:rgba(244,242,238,.3);position:relative;overflow:hidden;display:block}
+.abt-scroll i::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--on-dark);animation:abtScrollCue 2.2s var(--e-io) infinite}
+@keyframes abtScrollCue{to{top:100%}}
+
+/* 2. Manifesto — big typography + asymmetric image pair */
+.abt-manifesto{scroll-margin-top:var(--hdr)}
+.abt-man__head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,56px);margin-bottom:clamp(56px,8vw,120px)}
+.abt-man__big{font:500 clamp(28px,3.35vw,56px)/1.12 var(--f-display);letter-spacing:-.035em;margin:0;max-width:22ch}
+.abt-man__sub{margin:28px 0 0;color:var(--steel);max-width:46ch;font-size:clamp(15px,1.15vw,17px);line-height:1.6}
+.abt-man__imgs{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,92px);align-items:start}
+.abt-man__right{padding-top:clamp(0px,8vw,128px);display:grid;gap:20px}
+.abt-man__cap{margin:0;font-size:13.5px;color:var(--steel);max-width:38ch}
+
+/* 3. How we make them — sticky media + 5 scrolling chapters */
+.abt-craft{scroll-margin-top:var(--hdr)}
+.abt-craft__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,120px)}
+.abt-craft__sticky{position:sticky;top:calc(var(--hdr) + 32px)}
+.abt-craft__frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ph)}
+.abt-craft__ph{position:absolute;inset:0;height:100%;opacity:0;transform:scale(1.04);transition:opacity .75s ease,transform 1.3s var(--e-out)}
+.abt-craft__ph.is-on{opacity:1;transform:none}
+.abt-craft__cap{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--mute)}
+.abt-craft__cap b{color:var(--ink);font-weight:500}
+.abt-craft__head{margin-bottom:clamp(56px,7vw,120px)}
+.abt-craft__head .t-label{margin-bottom:20px}
+.abt-craft__item{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .55s ease}
+.abt-craft__item.is-on{opacity:1}
+.abt-craft__item:last-child{min-height:46vh}
+.abt-craft__no{font-size:13px;color:var(--mute);margin-bottom:24px}
+.abt-craft__item h3{margin-bottom:16px}
+.abt-craft__mob{display:none;margin-top:24px}
+
+/* 4. Product families — 3 editorial rows */
+.abt-fam__list{border-bottom:1px solid var(--line)}
+.abt-fam__row{display:grid;grid-template-columns:48px minmax(180px,1.25fr) minmax(180px,1.4fr) minmax(160px,.95fr) 28px;align-items:center;gap:20px 32px;padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--line)}
+.abt-fam__no{font-size:13px;color:var(--mute)}
+.abt-fam__info{display:grid;gap:8px}
+.abt-fam__count{font-size:13.5px;color:var(--mute)}
+.abt-fam__desc{margin:0;color:var(--steel);font-size:15px;max-width:42ch}
+.abt-fam__media .ph{aspect-ratio:16/9;transition:transform .9s var(--e-out)}
+.abt-fam__row:hover .abt-fam__media .ph{transform:scale(.98)}
+.abt-fam__arr{justify-self:end;font-size:18px}
+.abt-fam__row:hover .abt-fam__arr{transform:translateX(5px)}
+
+/* 5. Values — 3 short editorial columns */
+.abt-val__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
+.abt-val__col{padding-top:24px;border-top:1px solid var(--line-2);display:grid;gap:14px;align-content:start}
+.abt-val__no{font-size:12.5px;color:var(--mute)}
+.abt-val__col p{margin:0;color:var(--steel);max-width:34ch}
+
+/* 6. Closing CTA band */
+.abt-cta{border-bottom:1px solid var(--line-dark)}
+.abt-cta__in{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.abt-cta__copy{display:grid;gap:20px}
+.abt-cta__actions{display:flex;gap:12px;flex-wrap:wrap}
+
+@media (max-width:1100px){
+  .abt-man__head,.abt-craft__grid{grid-template-columns:1fr}
+  .abt-craft__media{display:none}
+  .abt-craft__item{min-height:auto;opacity:1;padding:40px 0}
+  .abt-craft__item:last-child{min-height:auto}
+  .abt-craft__mob{display:block}
+  .abt-fam__row{grid-template-columns:40px 1fr 180px 24px;gap:12px 24px}
+  .abt-fam__desc{grid-column:2/3}
+  .abt-fam__media{grid-column:3/4;grid-row:1/3}
+  .abt-fam__arr{grid-column:4/5;grid-row:1/3}
+  .abt-val__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .abt-man__imgs{grid-template-columns:1fr}
+  .abt-man__right{padding-top:0}
+  .abt-scroll{display:none}
+}
+@media (max-width:640px){
+  .abt-hero{height:90svh;min-height:580px}
+  .abt-fam__row{grid-template-columns:1fr 24px;gap:12px 16px;padding:28px 0}
+  .abt-fam__no{grid-column:1/2}
+  .abt-fam__info{grid-column:1/2}
+  .abt-fam__desc{grid-column:1/2}
+  .abt-fam__media{grid-column:1/-1;grid-row:auto;margin-top:8px}
+  .abt-fam__arr{grid-column:2/3;grid-row:2/3;align-self:start}
+  .abt-val__grid{grid-template-columns:1fr;gap:40px}
+  .abt-cta__in{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .abt-hero__media{transform:none!important}
+  .abt-scroll i::after{animation:none!important}
+}
+</style>
+</head>
+<body data-page="about" data-hero="dark">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ 1. HERO ============ -->
+  <section class="abt-hero hero" id="hero" data-hero-el data-dark data-prestige="Image with text overlay — full screen editorial hero">
+    <div class="ph ph--dark abt-hero__media"><span class="ph__tag"><b>A-1</b>关于品牌全屏主图 · 16:9 · 刀刃轮廓与金属表面暗调微距，柔和轮廓光</span></div>
+    <div class="abt-hero__shade"></div>
+
+    <div class="wrap abt-hero__in">
+      <p class="t-label abt-hero__kicker" data-r>About RUIKE</p>
+      <h1 class="t-hero abt-hero__title" id="abtHeroTitle" data-r="mask">
+        <span class="ln"><span>Tools, made</span></span><span class="ln" style="--d:.08s"><span>honestly.</span></span>
+      </h1>
+      <div class="abt-hero__row" data-r style="--d:.24s">
+        <p class="abt-hero__sub">Folding knives, multi-functional tools and fixed blades built around reliable steel, clean geometry and locks you can trust.</p>
+        <a class="abt-scroll" href="#manifesto"><i></i>Scroll</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. MANIFESTO ============ -->
+  <section class="sec abt-manifesto" id="manifesto" data-prestige="Custom section: rk-manifesto — fallback: Rich text + image pair">
+    <div class="wrap">
+      <div class="abt-man__head">
+        <p class="t-label" data-r>Manifesto</p>
+        <div data-r style="--d:.06s">
+          <p class="abt-man__big">A knife should feel obvious the moment you pick it up. Clear purpose, solid lockup, balanced weight — and nothing added just to fill a spec sheet.</p>
+          <p class="abt-man__sub">We favour restrained shapes and practical materials so every model earns a place in a pocket or pack long after the first impression.</p>
+        </div>
+      </div>
+
+      <div class="abt-man__imgs">
+        <div class="ph r-4x5" data-r="img"><span class="ph__tag"><b>A-2</b>品牌理念主图 · 4:5 · 工作台上的手绘比例草图与未装配刀柄样品，自然侧光</span></div>
+        <div class="abt-man__right">
+          <div class="ph r-16x10" data-r="img" style="--d:.1s"><span class="ph__tag"><b>A-3</b>理念辅图 · 16:10 · 折刀握持于掌心细节，浅景深干净中性背景</span></div>
+          <p class="abt-man__cap" data-r>Form follows how a blade opens with one thumb, sits securely in the hand and folds back quietly into a pocket.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. HOW WE MAKE THEM ============ -->
+  <section class="sec bg-stone abt-craft" id="craft" data-prestige="Custom section: rk-sticky-chapters — fallback: Image with text (multi-row)">
+    <div class="wrap abt-craft__grid">
+      <div class="abt-craft__media">
+        <div class="abt-craft__sticky">
+          <div class="abt-craft__frame">
+            <div class="ph abt-craft__ph is-on"><span class="ph__tag"><b>A-4</b>钢材 · 4:5 · 未开刃金属刀坯整齐阵列，冷调柔和棚拍</span></div>
+            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-5</b>热处理 · 4:5 · 深色金属表面与工业工装环境特写，克制暗调</span></div>
+            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-6</b>研磨开刃 · 4:5 · 刃面拉丝纹理与开刃线微距，清晰细节</span></div>
+            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-7</b>装配与锁检 · 4:5 · 双手调试刀轴与锁定咬合，浅景深纪实</span></div>
+            <div class="ph abt-craft__ph"><span class="ph__tag"><b>A-8</b>终检 · 4:5 · 浅灰检视台上的成刀与极简包装盒，自然光</span></div>
+          </div>
+          <p class="abt-craft__cap"><span><b id="abtCraftNo">01</b> / 05</span><span id="abtCraftName">Steel</span></p>
+        </div>
+      </div>
+
+      <div>
+        <header class="abt-craft__head">
+          <p class="t-label">How we make them</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Step by step,</span></span><span class="ln" style="--d:.08s"><span>without shortcuts.</span></span></h2>
+        </header>
+
+        <article class="abt-craft__item is-on" data-k="0" data-name="Steel">
+          <p class="abt-craft__no num">01</p>
+          <h3 class="t-h3">Steel</h3>
+          <p class="t-lead">Every blade begins with a steel matched to its job — stainless Sandvik 14C28N and 12C27 across the core range, with CPM-S35VN, N690Co and 154CM in the M Series.</p>
+          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-4</b>钢材 · 4:3 · 未开刃金属刀坯整齐阵列</span></div>
+        </article>
+
+        <article class="abt-craft__item" data-k="1" data-name="Heat treatment">
+          <p class="abt-craft__no num">02</p>
+          <h3 class="t-h3">Heat treatment</h3>
+          <p class="t-lead">Hardening and tempering are carefully controlled to balance lasting edge retention, reliable toughness and straightforward resharpening.</p>
+          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-5</b>热处理 · 4:3 · 暗调工业质感特写</span></div>
+        </article>
+
+        <article class="abt-craft__item" data-k="2" data-name="Grinding">
+          <p class="abt-craft__no num">03</p>
+          <h3 class="t-h3">Grinding</h3>
+          <p class="t-lead">Consistent bevels and clean surface finishes prepare each blade for smooth cutting geometry and simple day-to-day maintenance.</p>
+          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-6</b>研磨开刃 · 4:3 · 刃面拉丝纹理微距</span></div>
+        </article>
+
+        <article class="abt-craft__item" data-k="3" data-name="Assembly &amp; lock check">
+          <p class="abt-craft__no num">04</p>
+          <h3 class="t-h3">Assembly &amp; lock check</h3>
+          <p class="t-lead">Pivots, scales and locking mechanisms are fitted together and checked by hand for smooth travel, solid engagement and clean alignment.</p>
+          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-7</b>装配与锁检 · 4:3 · 双手调试刀轴与锁定</span></div>
+        </article>
+
+        <article class="abt-craft__item" data-k="4" data-name="Final inspection">
+          <p class="abt-craft__no num">05</p>
+          <h3 class="t-h3">Final inspection</h3>
+          <p class="t-lead">Each finished knife is checked for blade centring, edge uniformity, lock security and hardware fit before it is packed for shipping.</p>
+          <div class="ph r-4x3 abt-craft__mob"><span class="ph__tag"><b>A-8</b>终检 · 4:3 · 浅灰检视台成刀与包装</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. PRODUCT FAMILIES ============ -->
+  <section class="sec abt-fam" data-prestige="Custom section: rk-family-rows — fallback: Collection list">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Product families</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Three families.</span></span></h2>
+        </div>
+        <a class="link-arrow" href="shop.html">Shop all knives <span class="arr">→</span></a>
+      </div>
+
+      <div class="abt-fam__list" id="abtFamList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. VALUES ============ -->
+  <section class="sec bg-stone abt-val" data-prestige="Multicolumn (3 editorial columns, no cards)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Values</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>What stays constant.</span></span></h2>
+        </div>
+      </div>
+
+      <div class="abt-val__grid">
+        <article class="abt-val__col" data-r>
+          <span class="abt-val__no num">01</span>
+          <h3 class="t-h3">Honest materials</h3>
+          <p class="t-body">Named blade steels, durable handle materials and plain specifications without exaggeration.</p>
+        </article>
+        <article class="abt-val__col" data-r style="--d:.08s">
+          <span class="abt-val__no num">02</span>
+          <h3 class="t-h3">Built to be used</h3>
+          <p class="t-body">Clean ergonomics and serviceable construction meant to be sharpened and kept working.</p>
+        </article>
+        <article class="abt-val__col" data-r style="--d:.16s">
+          <span class="abt-val__no num">03</span>
+          <h3 class="t-h3">Support for the long run</h3>
+          <p class="t-body">Clear care guidance, maintenance help and straightforward warranty support when you need it.</p>
+          <p style="margin-top:8px"><a class="link-arrow" href="support.html">Support centre <span class="arr">→</span></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CTA BAND ============ -->
+  <section class="sec sec--tight bg-dark abt-cta" data-prestige="Rich text / CTA band (dark)">
+    <div class="wrap abt-cta__in">
+      <div class="abt-cta__copy">
+        <p class="t-label">Next</p>
+        <h2 class="t-h1" data-r="mask"><span class="ln"><span>Carry one, or</span></span><span class="ln" style="--d:.08s"><span>build with us.</span></span></h2>
+      </div>
+      <div class="abt-cta__actions" data-r style="--d:.16s">
+        <a class="btn btn--light" href="shop.html">Shop knives</a>
+        <a class="btn btn--ghost-light" href="partnerships.html">Partner program</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, collections, initReveal } = RK;
+
+  /* ---- 1. Hero entrance ---- */
+  const hero = $("#hero"), heroTitle = $("#abtHeroTitle");
+  if (hero) requestAnimationFrame(() => hero.classList.add("is-ready"));
+  if (heroTitle) requestAnimationFrame(() => heroTitle.classList.add("in"));
+
+  /* ---- 2. Sticky craft chapters ---- */
+  const items = $$(".abt-craft__item");
+  const phs = $$(".abt-craft__ph");
+  const noEl = $("#abtCraftNo");
+  const nameEl = $("#abtCraftName");
+
+  if (items.length && "IntersectionObserver" in window) {
+    const kio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const k = +en.target.dataset.k;
+        items.forEach((it, i) => it.classList.toggle("is-on", i === k));
+        phs.forEach((ph, i) => ph.classList.toggle("is-on", i === k));
+        if (noEl) noEl.textContent = String(k + 1).padStart(2, "0");
+        if (nameEl) nameEl.textContent = en.target.dataset.name || "";
+      });
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    items.forEach((it) => kio.observe(it));
+  }
+
+  /* ---- 3. Product families rows with real counts from RK.collections.totals ---- */
+  const famList = $("#abtFamList");
+  const T = (collections && collections.totals) || {};
+  const FAMILIES = [
+    {
+      no: "01", name: "Folding knives", count: T.folding,
+      desc: "Everyday and field folders across the P, M and D Series.",
+      href: "shop.html?c=folding", imgId: "A-9", imgNote: "折刀家族概览 · 16:9 · P/M/D 系列代表款俯拍阵列"
+    },
+    {
+      no: "02", name: "Multi-functional", count: T.multi,
+      desc: "Pocket multi-tool knives spanning the S, M, L and LD Series.",
+      href: "shop.html?c=multi", imgId: "A-10", imgNote: "多功能刀家族 · 16:9 · L/LD 系列工具展开秩序构图"
+    },
+    {
+      no: "03", name: "Fixed blades", count: T.fixed,
+      desc: "Full-tang F Series blades built for camp and trail work.",
+      href: "shop.html?c=fixed", imgId: "A-11", imgNote: "直刀家族概览 · 16:9 · F118/F186 搭配刀鞘静物"
+    }
+  ];
+
+  if (famList) {
+    famList.innerHTML = FAMILIES.map((f, i) => `<a class="abt-fam__row" href="${f.href}" data-r style="--d:${i * 0.06}s" data-cursor="Shop">
+      <span class="abt-fam__no num">${f.no}</span>
+      <div class="abt-fam__info">
+        <h3 class="t-h3">${f.name}</h3>
+        <span class="abt-fam__count num">${typeof f.count === "number" ? `${f.count} knives` : "View range"}</span>
+      </div>
+      <p class="abt-fam__desc">${f.desc}</p>
+      <div class="abt-fam__media"><div class="ph"><span class="ph__tag"><b>${f.imgId}</b>${f.imgNote}</span></div></div>
+      <span class="abt-fam__arr arr" aria-hidden="true">→</span>
+    </a>`).join("");
+    initReveal(famList);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policies — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== POLICIES ===================== */
+
+.pol-sec{scroll-margin-top:calc(var(--hdr) + 36px)}
+
+/* Header */
+.pol-head{padding-block:clamp(56px,7vw,104px) clamp(36px,4.5vw,60px);border-bottom:1px solid var(--line)}
+.pol-head__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
+.pol-head__title .t-label{margin-bottom:20px}
+.pol-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:24px;font-size:13.5px;color:var(--steel)}
+.pol-notice{margin-top:28px;padding:16px 20px;background:var(--stone);border-left:2px solid var(--ink);display:flex;align-items:center;gap:12px;max-width:70ch;font-size:14px;color:var(--ink)}
+.pol-notice i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.pol-actions{display:flex;align-items:center;gap:12px}
+
+/* Two-column layout */
+.pol-wrap{padding-block:clamp(48px,6vw,96px) clamp(88px,10vw,152px)}
+.pol-grid{display:grid;grid-template-columns:minmax(200px,2.8fr) minmax(0,9.2fr);gap:clamp(32px,5vw,96px);align-items:start}
+
+/* Sticky index */
+.pol-nav{position:sticky;top:calc(var(--hdr) + 36px);display:grid;gap:18px}
+.pol-nav__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pol-nav__link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--steel);transition:color .2s ease}
+.pol-nav__link:hover{color:var(--ink)}
+.pol-nav__link.is-active{color:var(--ink);font-weight:500}
+.pol-nav__link span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pol-nav__link.is-active span{color:var(--ink)}
+.pol-nav__dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .25s var(--e-out);flex:none;margin-right:auto}
+.pol-nav__link.is-active .pol-nav__dot{opacity:1;transform:scale(1)}
+
+/* Long-form prose */
+.pol-prose{max-width:70ch}
+.pol-sec{padding-bottom:clamp(48px,5.5vw,80px);margin-bottom:clamp(48px,5.5vw,80px);border-bottom:1px solid var(--line)}
+.pol-sec:last-of-type{margin-bottom:40px}
+.pol-sec__no{font-size:12.5px;color:var(--mute);display:block;margin-bottom:12px}
+.pol-sec h2{font:500 clamp(28px,2.8vw,44px)/1.08 var(--f-display);letter-spacing:-.035em;margin:0 0 24px}
+.pol-sec h3{font:500 18px/1.3 var(--f-display);letter-spacing:-.015em;margin:30px 0 10px;color:var(--ink)}
+.pol-sec p{margin:0 0 16px;color:var(--steel);font-size:15.5px;line-height:1.72}
+.pol-sec p:last-child{margin-bottom:0}
+.pol-sec ul{margin:12px 0 20px;padding-left:20px;display:grid;gap:8px;color:var(--steel);font-size:15.5px;line-height:1.7}
+.pol-sec li::marker{color:var(--mute)}
+.pol-sec a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pol-sec a:hover{color:var(--graphite)}
+
+.pol-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:8px}
+
+/* Mobile horizontal tab row */
+@media (max-width:960px){
+  .pol-head__grid{grid-template-columns:1fr}
+  .pol-grid{grid-template-columns:1fr;gap:36px}
+  .pol-nav{position:sticky;top:var(--hdr);z-index:40;background:rgba(250,250,248,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-inline:calc(var(--gut) * -1);padding:0 var(--gut);border-bottom:1px solid var(--line)}
+  .pol-nav .t-label{display:none}
+  .pol-nav__list{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:0}
+  .pol-nav__list::-webkit-scrollbar{display:none}
+  .pol-nav__list li{flex:none}
+  .pol-nav__link{padding:15px 0;border-bottom:2px solid transparent;white-space:nowrap;gap:8px}
+  .pol-nav__link span{display:none}
+  .pol-nav__dot{margin-right:0}
+  .pol-nav__link.is-active{border-bottom-color:var(--ink)}
+  .pol-sec{scroll-margin-top:calc(var(--hdr) + 68px)}
+}
+
+/* Print stylesheet */
+@media print{
+  .hdr,.ftr,.pol-nav,.pol-actions,.pol-foot,.tagtoggle,.cursor,.toast{display:none!important}
+  body:not([data-hero]) main{padding-top:0}
+  .pol-grid{grid-template-columns:1fr}
+  .pol-prose{max-width:100%}
+  .pol-sec{break-inside:avoid-page}
+}
+</style>
+</head>
+<body data-page="policies">
+<div id="rk-header"></div>
+
+<main id="top">
+  <!-- ============ 1. POLICY HEADER ============ -->
+  <section class="pol-head" data-prestige="Custom section: rk-policy-header — fallback: Rich text">
+    <div class="wrap pol-head__grid">
+      <div class="pol-head__title">
+        <p class="t-label">Policy centre</p>
+        <h1 class="t-h1" data-r="mask"><span class="ln"><span>Policies</span></span></h1>
+        <div class="pol-meta">
+          <span>Last updated: [Month DD, YYYY]</span>
+          <span>Reference: RUIKE Storefront v4</span>
+        </div>
+        <div class="pol-notice" role="note">
+          <i aria-hidden="true"></i>
+          <span>Draft for legal review — not final policy text.</span>
+        </div>
+      </div>
+      <div class="pol-actions">
+        <button type="button" class="btn btn--line btn--sm" id="printBtn">Print policies</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. POLICY DOCUMENT ============ -->
+  <section class="pol-wrap" data-prestige="Custom section: rk-policy-document — fallback: Page">
+    <div class="wrap pol-grid">
+      <aside class="pol-nav" aria-label="Policy sections">
+        <p class="t-label">Contents</p>
+        <ul class="pol-nav__list" id="polNav">
+          <li><a class="pol-nav__link is-active" href="#shipping">Shipping<i class="pol-nav__dot" aria-hidden="true"></i><span class="num">01</span></a></li>
+          <li><a class="pol-nav__link" href="#returns">Returns<i class="pol-nav__dot" aria-hidden="true"></i><span class="num">02</span></a></li>
+          <li><a class="pol-nav__link" href="#warranty">Warranty<i class="pol-nav__dot" aria-hidden="true"></i><span class="num">03</span></a></li>
+          <li><a class="pol-nav__link" href="#privacy">Privacy<i class="pol-nav__dot" aria-hidden="true"></i><span class="num">04</span></a></li>
+          <li><a class="pol-nav__link" href="#legal">Knife law &amp; age<i class="pol-nav__dot" aria-hidden="true"></i><span class="num">05</span></a></li>
+          <li><a class="pol-nav__link" href="#terms">Terms<i class="pol-nav__dot" aria-hidden="true"></i><span class="num">06</span></a></li>
+        </ul>
+      </aside>
+
+      <div class="pol-prose">
+        <!-- 01 Shipping -->
+        <article class="pol-sec" id="shipping">
+          <span class="pol-sec__no num">01 / Shipping</span>
+          <h2>Shipping policy</h2>
+          <p>Orders placed through the RUIKE online store are dispatched with tracked courier service. Available shipping destinations, carrier options and estimated delivery windows are presented at checkout for your delivery address.</p>
+
+          <h3>Rates and free shipping</h3>
+          <ul>
+            <li>Orders over $79 qualify for free tracked shipping automatically at checkout.</li>
+            <li>Orders under $79 are calculated at checkout based on destination and carrier service.</li>
+          </ul>
+
+          <h3>Tracking, customs and delivery</h3>
+          <p>A tracking confirmation is sent by email once your parcel has been handed to the carrier. Where cross-border shipping applies, import duties, taxes or customs brokerage charges may be assessed by your local authority and remain the responsibility of the recipient unless stated otherwise at checkout.</p>
+          <p>Because orders contain bladed tools, carriers may require an adult signature upon delivery. Parcels that cannot be delivered due to restricted destination rules or failed age verification will be returned and refunded in line with our Returns section.</p>
+        </article>
+
+        <!-- 02 Returns -->
+        <article class="pol-sec" id="returns">
+          <span class="pol-sec__no num">02 / Returns</span>
+          <h2>Returns policy</h2>
+          <p>We offer 30-day returns from the date of delivery for items purchased directly from this storefront. To keep inspections fair and consistent, returned products must be in unused, resalable condition.</p>
+
+          <h3>Eligibility requirements</h3>
+          <ul>
+            <li>The knife must be unused, uncarried and unsharpened, with the factory edge intact.</li>
+            <li>Original box, protective insert, sheath, pocket clip, hardware and printed materials must all be included.</li>
+            <li>Proof of purchase or order number is required to authorize a return.</li>
+          </ul>
+
+          <h3>How to initiate a return</h3>
+          <p>To start a return or exchange, write to our team via the <a href="support.html#contact">Support contact form</a> or email <a href="mailto:support@ruike.example">support@ruike.example</a> with your order number. Once your return is received and inspected, approved refunds are issued back to your original payment method.</p>
+          <p>Items showing signs of field use, sharpening, disassembly or missing accessories may be declined or returned to the sender. Defective items are handled under our Warranty policy.</p>
+        </article>
+
+        <!-- 03 Warranty -->
+        <article class="pol-sec" id="warranty">
+          <span class="pol-sec__no num">03 / Warranty</span>
+          <h2>Limited warranty</h2>
+          <p>RUIKE knives are backed by a limited warranty covering defects in materials and factory workmanship under normal, intended cutting use. Claims are evaluated by our support team and resolved through repair, part replacement or product replacement at our discretion.</p>
+
+          <h3>What is covered</h3>
+          <ul>
+            <li>Manufacturing defects in blade steel or factory heat treatment.</li>
+            <li>Faults in locking mechanisms, pivot assemblies, bearings or factory fasteners.</li>
+            <li>Workmanship defects present on arrival.</li>
+          </ul>
+
+          <h3>Exclusions</h3>
+          <ul>
+            <li>Normal wear and tear, edge dulling from use or cosmetic marks on finishes.</li>
+            <li>Damage resulting from misuse — including prying, throwing, batoning with folding knives or using a blade as a screwdriver or chisel.</li>
+            <li>Surface corrosion resulting from prolonged exposure to moisture, salt or debris without routine cleaning.</li>
+            <li>Damage from improper sharpening, unauthorized disassembly or aftermarket modification.</li>
+          </ul>
+
+          <h3>Submitting a claim</h3>
+          <p>You may register your knife at <a href="support.html#warranty">Knife registration</a> and submit warranty requests through <a href="support.html#contact">Contact support</a> with your proof of purchase and clear photographs of the issue.</p>
+        </article>
+
+        <!-- 04 Privacy -->
+        <article class="pol-sec" id="privacy">
+          <span class="pol-sec__no num">04 / Privacy</span>
+          <h2>Privacy notice</h2>
+          <p>This draft privacy notice outlines how customer information is handled across storefront browsing, checkout, warranty registration and customer support. Final legal entity details and regional disclosures will be inserted by counsel prior to launch.</p>
+
+          <h3>Information we collect</h3>
+          <ul>
+            <li>Order and fulfilment details: name, billing and shipping addresses, email address, phone number and payment confirmation handled via Shopify checkout.</li>
+            <li>Support and warranty records: messages, knife model details, purchase dates and order references submitted through our Help centre.</li>
+            <li>Technical storefront data: essential session state (such as shopping bag contents) and, where permitted, analytics or preference cookies.</li>
+          </ul>
+
+          <h3>Your choices and data rights</h3>
+          <p>Depending on your region, you may have the right to request access to, correction of, or deletion of your personal information, or to opt out of certain data sharing or targeted advertising practices.</p>
+          <p>Manage your preferences at any time via <a href="/pages/data-sharing-opt-out">Your privacy choices</a>, or submit a request through <a href="support.html#contact">Support</a>.</p>
+        </article>
+
+        <!-- 05 Knife law & age -->
+        <article class="pol-sec" id="legal">
+          <span class="pol-sec__no num">05 / Knife law &amp; age</span>
+          <h2>Knife law &amp; age compliance</h2>
+          <p>Precision cutting tools are regulated differently across countries, states, provinces and municipalities. Purchasing from RUIKE carries legal responsibilities on the part of the buyer.</p>
+
+          <h3>Minimum age requirement (18+)</h3>
+          <p>You must be at least 18 years of age — or older where required by your local jurisdiction — to purchase any knife or multi-functional tool from this store. By placing an order, you confirm that you meet the minimum legal age requirement and may be asked to complete age verification at checkout or upon delivery.</p>
+
+          <h3>Buyer responsibility for local knife laws</h3>
+          <p>It is solely the buyer's responsibility to check and comply with all applicable national, state and local laws governing the purchase, ownership, import, carry and blade specifications (including blade length, opening mechanism and locking behaviour) in your jurisdiction before placing an order.</p>
+
+          <h3>Restricted destinations</h3>
+          <p>We reserve the right to restrict, hold or cancel orders destined for jurisdictions or postal zones where specific knife types, locking mechanisms or blade lengths are prohibited by law or carrier policy.</p>
+
+          <h3>Non-locking alternatives</h3>
+          <p>Where local regulations restrict locking blades or favour non-locking pocket knives, consider our slip-joint multi-functional range: <a href="shop.html?lock=Slip%20joint">Browse slip-joint models</a>.</p>
+        </article>
+
+        <!-- 06 Terms -->
+        <article class="pol-sec" id="terms">
+          <span class="pol-sec__no num">06 / Terms</span>
+          <h2>Terms of service</h2>
+          <p>By accessing or placing an order on this storefront, you agree to these draft Terms of Service. Final operator registration details, governing law and dispute resolution clauses will be completed during legal sign-off.</p>
+
+          <h3>Products, specifications and pricing</h3>
+          <ul>
+            <li>Product specifications, steels, finishes and pricing are subject to change without prior notice.</li>
+            <li>We reserve the right to limit order quantities or cancel orders containing pricing or inventory errors.</li>
+            <li>All RUIKE trademarks, product names, photography and storefront copy remain the property of [Operating Legal Entity Placeholder].</li>
+          </ul>
+
+          <h3>Limitation of liability &amp; governing law</h3>
+          <p>To the maximum extent permitted by applicable law, RUIKE and its operating entity shall not be liable for indirect or consequential damages arising from improper use, unlawful carry or third-party carrier delays. These terms are governed by the laws of [Jurisdiction Placeholder].</p>
+        </article>
+
+        <div class="pol-foot">
+          <a class="link-arrow" href="#top" id="backTop">Back to top <span class="arr" aria-hidden="true">↑</span></a>
+          <a class="link-arrow" href="support.html#contact">Questions? Contact support <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, reduce } = RK;
+  const links = $$(".pol-nav__link");
+  const sections = $$(".pol-sec");
+
+  function setActive(id) {
+    links.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("is-active", on);
+      if (on) {
+        a.setAttribute("aria-current", "location");
+        if (innerWidth <= 960) {
+          a.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
+        }
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: "-22% 0px -65% 0px", threshold: 0 });
+    sections.forEach((sec) => io.observe(sec));
+  }
+
+  /* Hash navigation on load */
+  function handleHash() {
+    const h = location.hash.slice(1);
+    if (!h) return;
+    const target = document.getElementById(h);
+    if (target) {
+      setActive(h);
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      });
+    }
+  }
+  handleHash();
+  addEventListener("hashchange", handleHash);
+
+  /* Print */
+  $("#printBtn")?.addEventListener("click", () => window.print());
+
+  /* Back to top */
+  $("#backTop")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+});
+</script>
+</body>
+</html>

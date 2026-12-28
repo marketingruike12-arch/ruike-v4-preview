@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaigns — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== CAMPAIGNS ===================== */
+
+/* 1. Full-bleed dark campaign hero */
+.cmp-hero{position:relative;height:100svh;min-height:660px;max-height:1080px;color:var(--on-dark);background:var(--dark);overflow:hidden;display:flex;align-items:flex-end}
+.cmp-hero__media{position:absolute;inset:0;height:100%;transform:scale(1.03);transition:transform 1.8s var(--e-out)}
+.cmp-hero.is-ready .cmp-hero__media{transform:scale(1)}
+.cmp-hero__media .ph__tag{left:var(--gut);bottom:auto;top:calc(var(--hdr) + 18px)}
+.cmp-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,16,.5) 0%,rgba(20,19,16,.08) 32%,rgba(20,19,16,.18) 54%,rgba(20,19,16,.72) 100%);pointer-events:none}
+.cmp-hero__in{position:relative;z-index:2;width:100%;padding-block:0 clamp(52px,8vh,96px)}
+.cmp-hero__kicker{color:var(--on-dark-2);margin-bottom:24px}
+.cmp-hero__title{max-width:11ch}
+.cmp-hero__foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:clamp(28px,4vw,48px);padding-top:26px;border-top:1px solid var(--line-dark)}
+.cmp-hero__left{display:grid;gap:24px;justify-items:start}
+.cmp-hero__sub{margin:0;max-width:42ch;color:var(--on-dark-2);font-size:clamp(15px,1.15vw,17px);line-height:1.55}
+.cmp-hero__actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.cmp-count{display:grid;gap:4px;text-align:right;flex:none}
+.cmp-count__lbl{font-size:12px;color:var(--on-dark-3)}
+.cmp-count__val{font:500 clamp(28px,2.8vw,44px)/1 var(--f-display);letter-spacing:-.035em;color:var(--on-dark)}
+.cmp-count__unit{font-size:12px;color:var(--on-dark-3)}
+
+/* 2. The edit — 4 product row */
+.cmp-edit{scroll-margin-top:var(--hdr)}
+.cmp-edit .pgrid{margin-top:0}
+
+/* 3. Editorial story — asymmetric 2-image layout */
+.cmp-story__grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,96px);align-items:start}
+.cmp-story__side{display:grid;gap:clamp(40px,5.5vw,84px);padding-top:clamp(0px,6vw,88px)}
+.cmp-story__copy{display:grid;gap:20px;max-width:44ch}
+.cmp-story__copy .t-label{margin-bottom:2px}
+.cmp-story__cap{margin:14px 0 0;font-size:13px;color:var(--mute)}
+
+/* 4. Campaign index — filter tabs + hover list */
+.cmp-tabs{display:flex;align-items:center;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:8px}
+.cmp-tab{position:relative;display:inline-flex;align-items:center;gap:8px;height:46px;font:500 14px/1 var(--f-text);color:var(--mute);transition:color .25s ease}
+.cmp-tab:hover{color:var(--ink)}
+.cmp-tab[aria-selected="true"]{color:var(--ink)}
+.cmp-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
+.cmp-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.cmp-tab__dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .25s ease}
+.cmp-tab[aria-selected="true"] .cmp-tab__dot{opacity:1}
+.cmp-index__meta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:clamp(24px,3vw,40px)}
+.cmp-count-meta{font-size:13px;color:var(--mute)}
+
+.cmp-list{border-bottom:1px solid var(--line)}
+.cmp-row{display:grid;grid-template-columns:minmax(130px,1.05fr) minmax(180px,1.7fr) minmax(200px,2.2fr) minmax(90px,.7fr) 28px;align-items:baseline;gap:16px 28px;padding:28px 0;border-top:1px solid var(--line);transition:opacity .35s ease,transform .45s var(--e-out)}
+.cmp-row:hover{opacity:1}
+.cmp-list:hover .cmp-row:not(:hover){opacity:.48}
+.cmp-row__date{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.cmp-row__title{font:500 clamp(20px,1.8vw,28px)/1.15 var(--f-display);letter-spacing:-.025em;margin:0;transition:transform .45s var(--e-out)}
+.cmp-row:hover .cmp-row__title{transform:translateX(4px)}
+.cmp-row__desc{margin:0;font-size:14.5px;line-height:1.5;color:var(--steel);max-width:44ch}
+.cmp-row__status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:var(--steel);white-space:nowrap;justify-self:start}
+.cmp-row__status.is-current{color:var(--ink)}
+.cmp-row__status.is-current::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cmp-row__arr{justify-self:end;font-size:16px;color:var(--ink)}
+.cmp-row:hover .cmp-row__arr{transform:translateX(4px)}
+.cmp-row[hidden]{display:none}
+.cmp-empty{padding:48px 0;color:var(--steel);border-top:1px solid var(--line)}
+
+/* Floating thumbnail on hover */
+.cmp-preview{position:fixed;left:0;top:0;z-index:80;width:272px;pointer-events:none;opacity:0;transform:translate3d(-400px,-400px,0) scale(.94);transition:opacity .28s ease;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(20,19,16,.14)}
+.cmp-preview.is-on{opacity:1}
+.cmp-preview .ph{aspect-ratio:4/5;background:var(--ph)}
+.cmp-preview .ph.is-dark{background:var(--ph-dark)}
+.cmp-preview .ph__tag{left:12px;bottom:10px;font-size:10.5px}
+
+/* 5. Newsletter band */
+.cmp-news{scroll-margin-top:var(--hdr)}
+.cmp-news__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:end}
+.cmp-news__form{display:grid;gap:18px;max-width:540px;width:100%}
+.cmp-news__line{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line-2);padding-bottom:8px;transition:border-color .2s ease}
+.cmp-news__line:focus-within{border-color:var(--ink)}
+.cmp-news__line.is-err{border-color:#9E3A26}
+.cmp-news__input{flex:1;height:44px;border:0;background:transparent;outline:none;font-size:15px;color:var(--ink);padding:0;min-width:0}
+.cmp-news__input::placeholder{color:var(--mute)}
+.cmp-news__submit{height:44px;display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--f-text);color:var(--ink);white-space:nowrap;flex:none}
+.cmp-news__submit:hover .arr{transform:translateX(4px)}
+.cmp-news__msg{margin:0;font-size:13px;color:var(--mute);min-height:1.4em}
+.cmp-news__msg.is-err{color:#9E3A26}
+.cmp-news__msg.is-ok{color:var(--ink)}
+
+@media (max-width:1100px){
+  .cmp-row{grid-template-columns:130px 1fr auto;gap:8px 20px;align-items:start}
+  .cmp-row__desc{grid-column:2/3}
+  .cmp-row__status{grid-column:1/2;grid-row:2}
+  .cmp-row__arr{grid-column:3/4;grid-row:1/3;align-self:center}
+  .cmp-preview{display:none}
+}
+@media (max-width:900px){
+  .cmp-story__grid,.cmp-news__grid{grid-template-columns:1fr}
+  .cmp-story__side{padding-top:0}
+  .cmp-hero__foot{flex-direction:column;align-items:flex-start}
+  .cmp-count{text-align:left}
+}
+@media (max-width:640px){
+  .cmp-hero{min-height:600px;height:94svh}
+  .cmp-row{grid-template-columns:1fr auto;gap:8px 16px;padding:22px 0}
+  .cmp-row__date{grid-column:1/2;font-size:12.5px}
+  .cmp-row__status{grid-column:2/3;grid-row:1;justify-self:end}
+  .cmp-row__title{grid-column:1/2}
+  .cmp-row__desc{grid-column:1/2}
+  .cmp-row__arr{grid-column:2/3;grid-row:2/4;align-self:center}
+  .cmp-index__meta{flex-direction:column;align-items:flex-start;gap:14px}
+  .cmp-tabs{gap:18px;width:100%}
+  .cmp-news__line{flex-wrap:wrap;border-bottom:0;gap:12px}
+  .cmp-news__input{width:100%;flex:none;border-bottom:1px solid var(--line-2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cmp-hero__media{transform:none!important}
+  .cmp-preview{display:none!important}
+}
+</style>
+</head>
+<body data-page="campaigns" data-hero="dark">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ 1. CAMPAIGN HERO ============ -->
+  <section class="cmp-hero hero" id="hero" data-hero-el data-dark data-prestige="Image with text overlay — full screen campaign hero">
+    <div class="ph ph--dark cmp-hero__media"><span class="ph__tag"><b>C-1</b>当季活动全屏主图 · 16:9 · 冬季低温山林/营地暗调环境，Jager F118 置于霜石或手持特写，侧逆光</span></div>
+    <div class="cmp-hero__shade"></div>
+
+    <div class="wrap cmp-hero__in">
+      <p class="t-label cmp-hero__kicker" data-r>Current campaign</p>
+      <h1 class="t-hero cmp-hero__title" id="cmpHeroTitle" data-r="mask">
+        <span class="ln"><span>The Winter</span></span><span class="ln" style="--d:.08s"><span>Field Edit.</span></span>
+      </h1>
+      <div class="cmp-hero__foot" data-r style="--d:.24s">
+        <div class="cmp-hero__left">
+          <p class="cmp-hero__sub">Sheath-ready blades, sure grips and a compact multi-tool selected for short days outdoors.</p>
+          <div class="cmp-hero__actions">
+            <a class="btn btn--light" href="shop.html?use=outdoor">Shop the edit</a>
+            <a class="link-arrow" href="#edit" style="color:var(--on-dark)">See the four <span class="arr">→</span></a>
+          </div>
+        </div>
+        <div class="cmp-count" aria-label="Time remaining in campaign">
+          <span class="cmp-count__lbl">Ends in</span>
+          <span class="cmp-count__val num" id="cmpCountdown">18:06:42</span>
+          <span class="cmp-count__unit">days : hours : min</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE EDIT (4 REAL PRODUCTS) ============ -->
+  <section class="sec cmp-edit" id="edit" data-prestige="Featured collection (4 products, grid)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">The edit</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Four for the cold.</span></span></h2>
+        </div>
+        <a class="link-arrow" href="shop.html?use=outdoor">Shop all outdoor <span class="arr">→</span></a>
+      </div>
+      <div class="pgrid pgrid--4" id="cmpEditGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. EDITORIAL STORY BLOCK ============ -->
+  <section class="sec bg-stone cmp-story" data-prestige="Custom section: rk-asymmetric-editorial — fallback: Image with text (multi-row)">
+    <div class="wrap cmp-story__grid">
+      <div>
+        <div class="ph r-4x5" data-r="img"><span class="ph__tag"><b>C-2</b>户外实测主图 · 4:5 · 冬季营地削木/备材，佩戴手套握持直刀，阴天柔光低饱和</span></div>
+        <p class="cmp-story__cap" data-r>Field notes — cold-weather grip and straightforward blade care.</p>
+      </div>
+      <div class="cmp-story__side">
+        <div class="cmp-story__copy" data-r>
+          <p class="t-label">Field story</p>
+          <h2 class="t-h2">Quiet gear for fading light.</h2>
+          <p class="t-lead">Cold weather removes patience for fussy hardware. Every piece in this edit favours confident grip, simple geometry and steels that sharpen cleanly back at camp.</p>
+          <p style="margin:6px 0 0"><a class="link-arrow" href="support.html#care">Read knife care guide <span class="arr">→</span></a></p>
+        </div>
+        <div class="ph r-16x10" data-r="img" style="--d:.12s"><span class="ph__tag"><b>C-3</b>环境静物辅图 · 16:10 · F186/P875/LD43 置于微霜岩石与松针间，自然散射光</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. CAMPAIGN INDEX (HOVER LIST) ============ -->
+  <section class="sec cmp-index" id="archive" data-prestige="Custom section: rk-hover-list — fallback: Rich text">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:clamp(24px,3vw,40px)">
+        <div>
+          <p class="t-label">Campaign index</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Releases &amp; edits.</span></span></h2>
+        </div>
+      </div>
+
+      <div class="cmp-index__meta">
+        <div class="cmp-tabs" role="tablist" aria-label="Filter campaigns by status" id="cmpTabs">
+          <button class="cmp-tab" type="button" role="tab" aria-selected="true" aria-controls="cmpList" data-filter="all"><span class="cmp-tab__dot" aria-hidden="true"></span>All</button>
+          <button class="cmp-tab" type="button" role="tab" aria-selected="false" aria-controls="cmpList" data-filter="current"><span class="cmp-tab__dot" aria-hidden="true"></span>Current</button>
+          <button class="cmp-tab" type="button" role="tab" aria-selected="false" aria-controls="cmpList" data-filter="upcoming"><span class="cmp-tab__dot" aria-hidden="true"></span>Upcoming</button>
+          <button class="cmp-tab" type="button" role="tab" aria-selected="false" aria-controls="cmpList" data-filter="past"><span class="cmp-tab__dot" aria-hidden="true"></span>Past</button>
+        </div>
+        <span class="cmp-count-meta num" id="cmpResultCount" aria-live="polite">6 campaigns</span>
+      </div>
+
+      <div class="cmp-list" id="cmpList" role="region" aria-label="Campaigns list"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. NEWSLETTER BAND ============ -->
+  <section class="sec sec--tight bg-stone cmp-news" id="notify" data-prestige="Newsletter — light minimal">
+    <div class="wrap cmp-news__grid">
+      <div data-r>
+        <p class="t-label" style="margin-bottom:16px">Dispatches</p>
+        <h2 class="t-h2">Be first to know.</h2>
+      </div>
+      <form class="cmp-news__form" id="cmpNewsForm" novalidate data-r style="--d:.08s">
+        <p class="t-lead" style="max-width:46ch">Notes ahead of limited runs, seasonal edits and restocks. Only when there is something worth sharing.</p>
+        <div class="cmp-news__line" id="cmpNewsLine">
+          <label for="cmpNewsEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Email address</label>
+          <input class="cmp-news__input" id="cmpNewsEmail" type="email" autocomplete="email" placeholder="Email address" aria-describedby="cmpNewsMsg">
+          <button class="cmp-news__submit" type="submit">Notify me <span class="arr">→</span></button>
+        </div>
+        <p class="cmp-news__msg" id="cmpNewsMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="cmp-preview" id="cmpPreview" aria-hidden="true">
+  <div class="ph"><span class="ph__tag" id="cmpPreviewTag"></span></div>
+</div>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, byId, card, initReveal, toast, reduce } = RK;
+
+  /* ---- 1. Hero entrance ---- */
+  const hero = $("#hero"), heroTitle = $("#cmpHeroTitle");
+  if (hero) requestAnimationFrame(() => hero.classList.add("is-ready"));
+  if (heroTitle) requestAnimationFrame(() => heroTitle.classList.add("in"));
+
+  /* ---- 2. Live plain-text countdown (relative demo window: 18d 06h 42m) ---- */
+  const cdEl = $("#cmpCountdown");
+  if (cdEl) {
+    const endAt = Date.now() + ((18 * 24 + 6) * 60 + 42) * 60 * 1000;
+    const pad = (n) => String(n).padStart(2, "0");
+    const renderCD = () => {
+      const diff = Math.max(0, endAt - Date.now());
+      const minsTotal = Math.floor(diff / 60000);
+      const d = Math.floor(minsTotal / 1440);
+      const h = Math.floor((minsTotal % 1440) / 60);
+      const m = minsTotal % 60;
+      cdEl.textContent = `${pad(d)}:${pad(h)}:${pad(m)}`;
+      cdEl.closest(".cmp-count")?.setAttribute("aria-label", `Ends in ${d} days, ${h} hours, ${m} minutes`);
+    };
+    renderCD();
+    setInterval(renderCD, 30000);
+  }
+
+  /* ---- 3. The edit product row ---- */
+  const editGrid = $("#cmpEditGrid");
+  if (editGrid) {
+    const ids = ["ruike-jager-f118", "ruike-ld43", "ruike-p875", "ruike-f186"];
+    const products = ids.map(byId).filter(Boolean);
+    editGrid.innerHTML = products.map((p, i) =>
+      card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${i * 0.07}s"`)
+    ).join("");
+    initReveal(editGrid);
+  }
+
+  /* ---- 4. Campaign index + filter tabs + cursor-following preview ---- */
+  const CAMPAIGNS = [
+    {
+      status: "current", label: "Current", date: "Dec 2026 – Feb 2027",
+      title: "The Winter Field Edit",
+      desc: "Fixed blades, grip-forward folders and a multi-functional standby for short winter days.",
+      href: "#edit", imgId: "C-4", imgNote: "冬季活动缩略图 · 4:5 · 霜面直刀与折刀组合静物", dark: true
+    },
+    {
+      status: "upcoming", label: "Upcoming", date: "Mar – May 2027",
+      title: "Spring Trail Carry",
+      desc: "Slimmer folders and pack-friendly profiles built for longer daylight.",
+      href: "#notify", imgId: "C-5", imgNote: "春季徒步预告 · 4:5 · 浅调林地与轻便折刀手持", dark: false
+    },
+    {
+      status: "upcoming", label: "Upcoming", date: "May – Jul 2027",
+      title: "Titanium Study",
+      desc: "A quiet focus on the M Series — titanium frames and considered blade steels.",
+      href: "#notify", imgId: "C-6", imgNote: "钛柄专题预告 · 4:5 · M 系列冷调金属纹理特写", dark: true
+    },
+    {
+      status: "past", label: "Past", date: "Sep – Nov 2026",
+      title: "Autumn Camp Kitchen",
+      desc: "Easy-clean stainless blades gathered for cooking outside a kitchen.",
+      href: "shop.html?use=outdoor", imgId: "C-7", imgNote: "秋季营地档案 · 4:5 · 砧板与食材旁的户外刀具", dark: false
+    },
+    {
+      status: "past", label: "Past", date: "Jun – Aug 2026",
+      title: "Quiet Pocket Carry",
+      desc: "Compact everyday folders and non-locking slip joints for city routines.",
+      href: "shop.html?use=edc", imgId: "C-8", imgNote: "日常随身档案 · 4:5 · 桌面/口袋低调俯拍场景", dark: false
+    },
+    {
+      status: "past", label: "Past", date: "Mar – May 2026",
+      title: "Utility & Rescue",
+      desc: "Locking multi-functional LD tools built around practical everyday tasks.",
+      href: "shop.html?c=multi", imgId: "C-9", imgNote: "多功能工具档案 · 4:5 · LD 系列工具展开秩序构图", dark: true
+    }
+  ];
+
+  const listEl = $("#cmpList");
+  const countEl = $("#cmpResultCount");
+  const tabBtns = $$(".cmp-tab", $("#cmpTabs"));
+  const preview = $("#cmpPreview");
+  const previewPh = preview ? $(".ph", preview) : null;
+  const previewTag = $("#cmpPreviewTag");
+
+  /* Floating cursor thumbnail (desktop hover pointers only) */
+  const canHover = matchMedia("(hover:hover) and (pointer:fine)").matches && !reduce;
+  let px = -400, py = -400, tx = -400, ty = -400, raf = 0, active = false;
+
+  function showPreview(row) {
+    if (!canHover || !preview || !previewPh || !previewTag) return;
+    previewPh.classList.toggle("is-dark", row.dataset.imgDark === "1");
+    previewTag.innerHTML = `<b>${row.dataset.imgId}</b>${row.dataset.imgNote}`;
+    preview.classList.add("is-on");
+    if (!active) {
+      active = true;
+      const tick = () => {
+        if (!active) return;
+        px += (tx - px) * 0.18;
+        py += (ty - py) * 0.18;
+        preview.style.transform = `translate3d(${px}px,${py}px,0) scale(1)`;
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+  }
+  function hidePreview() {
+    if (!preview) return;
+    preview.classList.remove("is-on");
+    active = false;
+    cancelAnimationFrame(raf);
+  }
+
+  function renderList(filter) {
+    if (!listEl) return;
+    const rows = filter === "all" ? CAMPAIGNS : CAMPAIGNS.filter((c) => c.status === filter);
+    listEl.innerHTML = rows.length
+      ? rows.map((c, i) => `<a class="cmp-row" href="${c.href}" data-r style="--d:${i * 0.04}s" data-img-id="${c.imgId}" data-img-note="${c.imgNote}" data-img-dark="${c.dark ? "1" : "0"}">
+          <span class="cmp-row__date">${c.date}</span>
+          <h3 class="cmp-row__title">${c.title}</h3>
+          <p class="cmp-row__desc">${c.desc}</p>
+          <span class="cmp-row__status${c.status === "current" ? " is-current" : ""}">${c.label}</span>
+          <span class="cmp-row__arr arr" aria-hidden="true">→</span>
+        </a>`).join("")
+      : `<p class="cmp-empty">No campaigns in this view right now.</p>`;
+    if (countEl) countEl.textContent = `${rows.length} ${rows.length === 1 ? "campaign" : "campaigns"}`;
+    initReveal(listEl);
+    hidePreview();
+  }
+
+  function setTab(btn) {
+    tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+    renderList(btn.dataset.filter || "all");
+  }
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabBtns[(idx + 1) % tabBtns.length];
+      if (e.key === "ArrowLeft") next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+      if (e.key === "Home") next = tabBtns[0];
+      if (e.key === "End") next = tabBtns[tabBtns.length - 1];
+      if (next) { e.preventDefault(); next.focus(); setTab(next); }
+    });
+  });
+
+  renderList("all");
+
+  if (canHover && listEl && preview) {
+    listEl.addEventListener("pointermove", (e) => {
+      const w = 272, h = 340;
+      const offsetX = e.clientX + 28 + w > innerWidth ? -(w + 28) : 28;
+      const rawY = e.clientY - h * 0.45;
+      tx = e.clientX + offsetX;
+      ty = Math.max(88, Math.min(innerHeight - h - 20, rawY));
+    }, { passive: true });
+    listEl.addEventListener("pointerover", (e) => {
+      const row = e.target.closest(".cmp-row");
+      if (row) {
+        if (!active) { px = tx; py = ty; }
+        showPreview(row);
+      }
+    });
+    listEl.addEventListener("pointerleave", hidePreview);
+    addEventListener("scroll", () => { if (active) hidePreview(); }, { passive: true });
+  }
+
+  /* ---- 5. Newsletter form (demo client-side validation) ---- */
+  const nForm = $("#cmpNewsForm"), nEmail = $("#cmpNewsEmail"), nLine = $("#cmpNewsLine"), nMsg = $("#cmpNewsMsg");
+  if (nForm && nEmail && nLine && nMsg) {
+    nEmail.addEventListener("input", () => {
+      nLine.classList.remove("is-err");
+      nEmail.removeAttribute("aria-invalid");
+      if (nMsg.classList.contains("is-err")) { nMsg.textContent = ""; nMsg.className = "cmp-news__msg"; }
+    });
+    nForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = nEmail.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      if (!ok) {
+        nLine.classList.add("is-err");
+        nEmail.setAttribute("aria-invalid", "true");
+        nMsg.className = "cmp-news__msg is-err";
+        nMsg.textContent = val ? "Please enter a valid email address." : "Please enter your email address.";
+        nEmail.focus();
+        return;
+      }
+      nForm.reset();
+      nLine.classList.remove("is-err");
+      nEmail.removeAttribute("aria-invalid");
+      nMsg.className = "cmp-news__msg is-ok";
+      nMsg.textContent = "You're on the list. Demo preview — no email was sent or stored.";
+      toast("Subscribed — demo preview");
+    });
+  }
+});
+</script>
+</body>
+</html>

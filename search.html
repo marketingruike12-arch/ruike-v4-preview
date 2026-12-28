@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== SEARCH ===================== */
+
+/* 1. Oversized underline search header */
+.srch-head{padding-block:clamp(48px,6.5vw,96px) clamp(28px,3.6vw,48px);border-bottom:1px solid var(--line)}
+.srch-head .t-label{margin-bottom:clamp(16px,2vw,24px)}
+.srch-form{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line-2);padding-bottom:12px;transition:border-color .25s ease}
+.srch-form:focus-within{border-color:var(--ink)}
+.srch-input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:500 clamp(32px,5.2vw,80px)/1.05 var(--f-display);letter-spacing:-.04em;color:var(--ink);padding:0}
+.srch-input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.srch-input::placeholder{color:#C5C1B9}
+.srch-actions{display:flex;align-items:center;gap:12px;flex:none}
+.srch-clear{font-size:13.5px;color:var(--steel);padding:8px 10px}
+.srch-clear:hover{color:var(--ink)}
+.srch-clear[hidden]{display:none}
+.srch-go{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);display:inline-grid;place-items:center;font-size:18px;color:var(--ink);transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.srch-go:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.srch-status{margin:18px 0 0;font-size:14px;color:var(--mute)}
+
+/* 2. Body */
+.srch-body{padding-block:clamp(36px,4.5vw,64px) clamp(72px,9vw,136px)}
+.srch-view[hidden]{display:none}
+
+/* Tabs */
+.srch-tabs{display:flex;align-items:center;gap:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(28px,3.2vw,40px)}
+.srch-tab{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;font:500 15px/1 var(--f-display);letter-spacing:-.01em;color:var(--mute);transition:color .25s ease}
+.srch-tab:hover{color:var(--ink)}
+.srch-tab[aria-selected="true"]{color:var(--ink)}
+.srch-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
+.srch-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.srch-tab__dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .25s ease}
+.srch-tab[aria-selected="true"] .srch-tab__dot{opacity:1}
+.srch-tab__n{color:var(--mute);font-size:13px;font-weight:400}
+.srch-panel[hidden]{display:none}
+
+/* Product controls */
+.srch-controls{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,36px)}
+.srch-fams{display:flex;gap:8px;flex-wrap:wrap}
+.srch-fams .chip{height:34px;padding:0 13px;font-size:12.5px}
+.srch-sort{height:38px;width:auto;min-width:168px;padding:0 32px 0 12px;font-size:13px}
+
+/* Pages list */
+.srch-pages{border-top:1px solid var(--line)}
+.srch-page{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr) 24px;align-items:baseline;gap:12px 28px;padding:24px 0;border-bottom:1px solid var(--line);transition:opacity .3s ease}
+.srch-pages:hover .srch-page:not(:hover){opacity:.5}
+.srch-page__cat{font-size:12.5px;color:var(--mute)}
+.srch-page__title{margin:0;font:500 clamp(19px,1.6vw,24px)/1.2 var(--f-display);letter-spacing:-.02em}
+.srch-page__desc{margin:0;font-size:14.5px;color:var(--steel);max-width:48ch}
+.srch-page__arr{justify-self:end;transition:transform .35s var(--e-out)}
+.srch-page:hover .srch-page__arr{transform:translateX(4px)}
+
+/* Empty / zero-results */
+.srch-zero{padding-bottom:clamp(40px,5vw,64px);margin-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--line);display:grid;gap:16px;justify-items:start}
+.srch-zero[hidden]{display:none}
+.srch-zero p{margin:0;color:var(--steel);max-width:56ch}
+.srch-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.srch-block{margin-bottom:clamp(56px,7vw,96px)}
+.srch-block:last-child{margin-bottom:0}
+.srch-block__head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:clamp(20px,2.4vw,30px)}
+.srch-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.srch-ftile{display:grid;gap:14px}
+.srch-ftile .ph{transition:transform 1s var(--e-out)}
+.srch-ftile:hover .ph{transform:scale(.988)}
+.srch-ftile__cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.srch-ftile__cap span{font-size:13px;color:var(--mute)}
+
+@media (max-width:960px){
+  .srch-page{grid-template-columns:1fr 24px;gap:6px 16px}
+  .srch-page__cat{grid-column:1/2}
+  .srch-page__title{grid-column:1/2}
+  .srch-page__desc{grid-column:1/2}
+  .srch-page__arr{grid-column:2/3;grid-row:2/3;align-self:center}
+  .srch-fgrid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .srch-go{width:42px;height:42px;font-size:16px}
+  .srch-controls{align-items:stretch}
+  .srch-sort{width:100%}
+}
+</style>
+</head>
+<body data-page="search">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ 1. SEARCH INPUT HEADER ============ -->
+  <section class="srch-head" data-prestige="Main search (query input + live count)">
+    <div class="wrap">
+      <p class="t-label">Search</p>
+      <form class="srch-form" id="srchForm" role="search" data-r>
+        <label for="srchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Search RUIKE knives and pages</label>
+        <input class="srch-input" id="srchInput" type="search" placeholder="Model, steel, lock or topic" autocomplete="off" autofocus>
+        <div class="srch-actions">
+          <button class="srch-clear" type="button" id="srchClear" hidden>Clear</button>
+          <button class="srch-go" type="submit" aria-label="Search">→</button>
+        </div>
+      </form>
+      <p class="srch-status num" id="srchStatus" aria-live="polite" data-r style="--d:.08s">Search 73 knives, blade steels, locks and help pages.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. RESULTS / EMPTY QUERY ============ -->
+  <section class="srch-body" data-prestige="Main search (tabbed product &amp; page results)">
+    <div class="wrap">
+      <!-- Empty query state -->
+      <div class="srch-view" id="emptyState">
+        <div class="srch-block">
+          <div class="srch-block__head">
+            <h2 class="t-h3" data-r="mask"><span class="ln"><span>Popular searches</span></span></h2>
+          </div>
+          <div class="srch-chips" id="popularChips" data-r style="--d:.08s"></div>
+        </div>
+
+        <div class="srch-block">
+          <div class="srch-block__head">
+            <h2 class="t-h3" data-r="mask"><span class="ln"><span>Browse by family</span></span></h2>
+            <a class="link-arrow" href="shop.html">Shop all knives <span class="arr">→</span></a>
+          </div>
+          <div class="srch-fgrid">
+            <a class="srch-ftile" href="shop.html?c=folding" data-cursor="Shop folding">
+              <div class="ph r-16x10" data-r="img"><span class="ph__tag"><b>SR-1</b>折刀系列 · 16:10 · P/M/D 系列代表款阵列</span></div>
+              <div class="srch-ftile__cap"><h3 class="t-h4">Folding knives</h3><span class="num">41 knives →</span></div>
+            </a>
+            <a class="srch-ftile" href="shop.html?c=multi" data-cursor="Shop multi">
+              <div class="ph r-16x10" data-r="img" style="--d:.07s"><span class="ph__tag"><b>SR-2</b>多功能刀 · 16:10 · LD/L 系列工具展开俯拍</span></div>
+              <div class="srch-ftile__cap"><h3 class="t-h4">Multi-functional</h3><span class="num">27 knives →</span></div>
+            </a>
+            <a class="srch-ftile" href="shop.html?c=fixed" data-cursor="Shop fixed">
+              <div class="ph r-16x10" data-r="img" style="--d:.14s"><span class="ph__tag"><b>SR-3</b>直刀 · 16:10 · F118/F186 搭配刀鞘静物</span></div>
+              <div class="srch-ftile__cap"><h3 class="t-h4">Fixed blades</h3><span class="num">5 knives →</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="srch-block">
+          <div class="srch-block__head">
+            <h2 class="t-h3" data-r="mask"><span class="ln"><span>Popular starting points</span></span></h2>
+          </div>
+          <div class="pgrid pgrid--4" id="starterGrid"></div>
+        </div>
+      </div>
+
+      <!-- Active query state -->
+      <div class="srch-view" id="resultsState" hidden>
+        <div class="srch-tabs" role="tablist" aria-label="Search result types" id="srchTabs">
+          <button class="srch-tab" type="button" role="tab" aria-selected="true" aria-controls="panelProducts" data-tab="products">
+            <span class="srch-tab__dot" aria-hidden="true"></span>Products <span class="srch-tab__n num" id="tabProdN">(0)</span>
+          </button>
+          <button class="srch-tab" type="button" role="tab" aria-selected="false" aria-controls="panelPages" data-tab="pages">
+            <span class="srch-tab__dot" aria-hidden="true"></span>Pages <span class="srch-tab__n num" id="tabPageN">(0)</span>
+          </button>
+        </div>
+
+        <div class="srch-panel" id="panelProducts" role="tabpanel">
+          <div class="srch-controls" id="prodControls">
+            <div class="srch-fams" id="famChips" aria-label="Filter by family">
+              <button class="chip is-on" type="button" data-fam="">All</button>
+              <button class="chip" type="button" data-fam="folding">Folding</button>
+              <button class="chip" type="button" data-fam="multi">Multi-functional</button>
+              <button class="chip" type="button" data-fam="fixed">Fixed blade</button>
+            </div>
+            <label for="srchSort" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Sort results</label>
+            <select class="select srch-sort" id="srchSort">
+              <option value="relevance">Relevance</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
+          <div class="pgrid pgrid--4" id="prodGrid"></div>
+          <div id="prodZero" hidden>
+            <div class="srch-zero">
+              <h2 class="t-h2" id="zeroTitle">No products match your search.</h2>
+              <p id="zeroDesc">Try a model number, blade steel or family name.</p>
+              <div class="srch-chips" id="zeroChips"></div>
+            </div>
+            <div class="srch-block">
+              <div class="srch-block__head">
+                <h3 class="t-h3">Popular knives</h3>
+                <a class="link-arrow" href="shop.html">Shop all knives <span class="arr">→</span></a>
+              </div>
+              <div class="pgrid pgrid--4" id="zeroSuggest"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="srch-panel" id="panelPages" role="tabpanel" hidden>
+          <div class="srch-pages" id="pageList"></div>
+          <div class="srch-zero" id="pageZero" hidden>
+            <h2 class="t-h3">No matching pages.</h2>
+            <p>Try searching for warranty, shipping, dealer, OEM, care, returns or knife law.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, byId, card, initReveal, searchCatalog, collections } = RK;
+  const POPULAR = ["P801", "M121", "Jager F118", "LD43", "14C28N", "12C27", "Titanium", "Frame lock", "Outdoor", "Warranty"];
+  const STARTER_IDS = ["ruike-m121", "ruike-p801", "ruike-jager-f118", "ruike-ld43"];
+
+  const PAGES = [
+    { cat: "Shop", title: "All knives", url: "shop.html", desc: "Browse folding knives, multi-functional tools and fixed blades with live filters.", kw: "shop catalog store knives folding multi fixed p series m series d series s series l series ld series f series price" },
+    { cat: "Campaigns", title: "The Winter Field Edit", url: "campaigns.html", desc: "Current seasonal selection for short days outdoors, plus past and upcoming edits.", kw: "campaign winter edit seasonal release new outdoor limited cold field" },
+    { cat: "Partnerships", title: "Field Partner Program", url: "partnerships.html#creator", desc: "For creators, reviewers, outdoor guides and communities who use RUIKE knives.", kw: "partner creator affiliate review youtube photographer guide community commission sample" },
+    { cat: "Partnerships", title: "Dealer enquiries", url: "partnerships.html#dealer", desc: "Apply to stock RUIKE knives at your retail store or specialist outfitter.", kw: "dealer wholesale retail stockist distributor store shop trade b2b" },
+    { cat: "Partnerships", title: "OEM & custom projects", url: "partnerships.html#oem", desc: "Custom engraving, corporate gifting, OEM and ODM briefs reviewed individually.", kw: "oem odm custom engraving corporate gift logo bulk private label" },
+    { cat: "About", title: "About RUIKE & craft", url: "about.html#craft", desc: "How we select blade steels, control heat treatment and check locks and centring.", kw: "about brand story craft steel 14c28n 12c27 s35vn n690co 154cm d2 g10 titanium micarta carbon fibre heat treatment grinding" },
+    { cat: "Support", title: "Help centre & FAQ", url: "support.html#faq", desc: "Answers on orders, shipping, returns, warranty coverage and knife maintenance.", kw: "support help faq question order tracking contact email status" },
+    { cat: "Support", title: "Warranty registration", url: "support.html#warranty", desc: "Register your knife purchase details for streamlined warranty support.", kw: "warranty guarantee register defect claim repair replacement receipt" },
+    { cat: "Support", title: "Knife care guide", url: "support.html#care", desc: "Three steps to clean, lubricate pivot bearings and sharpen your blade.", kw: "care clean oil lubricate sharpen maintenance rust corrosion pivot bearing" },
+    { cat: "Policies", title: "Shipping policy", url: "policies.html#shipping", desc: "Free tracked shipping over $79, delivery tracking and customs notes.", kw: "shipping delivery tracked courier free 79 customs duties signature" },
+    { cat: "Policies", title: "Returns policy", url: "policies.html#returns", desc: "30-day returns for unused, uncarried knives in original packaging.", kw: "return refund exchange 30 day unused packaging" },
+    { cat: "Policies", title: "Knife law & age compliance", url: "policies.html#legal", desc: "Minimum 18+ buyer requirement, local knife laws and slip-joint alternatives.", kw: "law legal age 18+ restriction slip joint non locking uk carry blade length" },
+    { cat: "Policies", title: "Privacy & data choices", url: "policies.html#privacy", desc: "Draft privacy notice and link to opt-out preferences.", kw: "privacy data cookie gdpr ccpa opt out terms policy" }
+  ];
+
+  /* Live-store hints for attributes absent or sparse in 50-item demo */
+  const STORE_HINTS = [
+    ["g10", "52 G10 handle models exist in the live Shopify store; handle filters will appear on the production storefront."],
+    ["slip joint", "10 Slip joint models exist in the live Shopify store; they are outside this 50-product demo subset."],
+    ["button lock", "3 Button lock models exist in the live Shopify store; they are outside this 50-product demo subset."],
+    ["crossbar", "1 Crossbar lock model exists in the live Shopify store; it is outside this 50-product demo subset."],
+    ["micarta", "3 Micarta handle models exist in the live Shopify store."],
+    ["carbon", "3 Carbon fibre handle models exist in the live Shopify store."],
+    ["aluminium", "4 Aluminium handle models exist in the live Shopify store."],
+    ["aluminum", "4 Aluminium handle models exist in the live Shopify store."],
+    ["hunting", "The Hunting collection is planned and has no products assigned yet."]
+  ];
+
+  const input = $("#srchInput");
+  const clearBtn = $("#srchClear");
+  const statusEl = $("#srchStatus");
+  const emptyState = $("#emptyState");
+  const resultsState = $("#resultsState");
+  const tabBtns = $$(".srch-tab", $("#srchTabs"));
+  let activeTab = "products";
+  let famFilter = "";
+  let sortMode = "relevance";
+  let debounceTimer = 0;
+
+  function scoreProduct(p, qRaw) {
+    const q = qRaw.trim().toLowerCase();
+    const model = p.model.toLowerCase();
+    const name = p.name.toLowerCase();
+    const spec = [p.steel, p.lock, p.badge].join(" ").toLowerCase();
+    const meta = [p.famName, p.series + " series", ...(p.use || [])].join(" ").toLowerCase();
+    if (model === q) return 100;
+    if (model.startsWith(q)) return 80;
+    if (name.includes(q)) return 60;
+    if (spec.includes(q)) return 40;
+    if (meta.includes(q)) return 20;
+    // multi-token fallback
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const hay = [model, name, spec, meta].join(" ");
+    if (tokens.length > 1 && tokens.every((t) => hay.includes(t))) return 30;
+    return 0;
+  }
+
+  function findProducts(q) {
+    const base = searchCatalog(q);
+    const qLow = q.trim().toLowerCase();
+    const extra = RK.catalog.filter((p) => !base.includes(p) && scoreProduct(p, qLow) > 0);
+    return base.concat(extra)
+      .map((p) => ({ p, s: scoreProduct(p, qLow) || 10 }))
+      .sort((a, b) => b.s - a.s || a.p.order - b.p.order)
+      .map((x) => x.p);
+  }
+
+  function findPages(q) {
+    const ql = q.trim().toLowerCase();
+    const tokens = ql.split(/\s+/).filter(Boolean);
+    return PAGES.filter((pg) => {
+      const hay = (pg.cat + " " + pg.title + " " + pg.desc + " " + pg.kw).toLowerCase();
+      return hay.includes(ql) || (tokens.length > 1 && tokens.every((t) => hay.includes(t)));
+    });
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    $("#panelProducts").hidden = tab !== "products";
+    $("#panelPages").hidden = tab !== "pages";
+  }
+
+  function makeChipList(el) {
+    el.innerHTML = POPULAR.map((term) => `<button class="chip" type="button" data-q="${term}">${term}</button>`).join("");
+  }
+
+  function render(qRaw, pushUrl = true) {
+    const q = (qRaw || "").trim();
+    clearBtn.hidden = !q;
+
+    if (pushUrl) {
+      const u = new URLSearchParams(location.search);
+      q ? u.set("q", q) : u.delete("q");
+      const qs = u.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+    }
+
+    if (!q) {
+      emptyState.hidden = false;
+      resultsState.hidden = true;
+      statusEl.textContent = `Search ${(collections.totals && collections.totals.all) || 73} knives, blade steels, locks and help pages.`;
+      return;
+    }
+
+    emptyState.hidden = true;
+    resultsState.hidden = false;
+
+    const allProds = findProducts(q);
+    const pages = findPages(q);
+    $("#tabProdN").textContent = `(${allProds.length})`;
+    $("#tabPageN").textContent = `(${pages.length})`;
+    statusEl.textContent = `Showing ${allProds.length} ${allProds.length === 1 ? "product" : "products"} and ${pages.length} ${pages.length === 1 ? "page" : "pages"} for “${q}”`;
+
+    // Products panel
+    let list = famFilter ? allProds.filter((p) => p.fam === famFilter) : allProds.slice();
+    if (sortMode === "price-asc") list.sort((a, b) => a.price - b.price || a.order - b.order);
+    else if (sortMode === "price-desc") list.sort((a, b) => b.price - a.price || a.order - b.order);
+
+    const prodGrid = $("#prodGrid");
+    const prodZero = $("#prodZero");
+    const prodControls = $("#prodControls");
+
+    if (list.length) {
+      prodZero.hidden = true;
+      prodControls.hidden = false;
+      prodGrid.innerHTML = list.map((p, i) =>
+        card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${Math.min(i % 4, 3) * 0.05}s"`)
+      ).join("");
+      initReveal(prodGrid);
+    } else {
+      prodGrid.innerHTML = "";
+      prodControls.hidden = allProds.length === 0;
+      prodZero.hidden = false;
+      $("#zeroTitle").textContent = allProds.length
+        ? `No ${famFilter} knives match “${q}”.`
+        : `No products match “${q}”.`;
+      const qLow = q.toLowerCase();
+      const hint = STORE_HINTS.find(([k]) => qLow.includes(k));
+      $("#zeroDesc").textContent = hint
+        ? hint[1]
+        : (allProds.length ? "Try switching the family chip back to All." : "Try a model number (P801, M121), a steel (14C28N) or a type (fixed blade).");
+      $("#zeroSuggest").innerHTML = STARTER_IDS.map(byId).filter(Boolean).map(card).join("");
+      initReveal($("#zeroSuggest"));
+    }
+
+    // Pages panel
+    const pageList = $("#pageList");
+    const pageZero = $("#pageZero");
+    if (pages.length) {
+      pageZero.hidden = true;
+      pageList.innerHTML = pages.map((pg, i) => `<a class="srch-page" href="${pg.url}" data-r style="--d:${i * 0.04}s">
+        <span class="srch-page__cat">${pg.cat}</span>
+        <h3 class="srch-page__title">${pg.title}</h3>
+        <p class="srch-page__desc">${pg.desc}</p>
+        <span class="srch-page__arr arr" aria-hidden="true">→</span>
+      </a>`).join("");
+      initReveal(pageList);
+    } else {
+      pageList.innerHTML = "";
+      pageZero.hidden = false;
+    }
+
+    // Auto-select Pages tab if zero products & matching pages exist (e.g. ?q=warranty)
+    if (!allProds.length && pages.length) setTab("pages");
+    else if (allProds.length && !pages.length) setTab("products");
+  }
+
+  /* Populate static lists */
+  makeChipList($("#popularChips"));
+  makeChipList($("#zeroChips"));
+  $("#starterGrid").innerHTML = STARTER_IDS.map(byId).filter(Boolean).map((p, i) =>
+    card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${i * 0.06}s"`)
+  ).join("");
+  initReveal($("#starterGrid"));
+
+  /* Bind events */
+  input.addEventListener("input", () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => { famFilter = ""; updateFamChips(); render(input.value, true); }, 140);
+  });
+  $("#srchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearTimeout(debounceTimer);
+    render(input.value, true);
+  });
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    famFilter = "";
+    updateFamChips();
+    setTab("products");
+    render("", true);
+    input.focus();
+  });
+
+  document.addEventListener("click", (e) => {
+    const qc = e.target.closest("[data-q]");
+    if (qc && qc.closest(".srch-chips")) {
+      input.value = qc.dataset.q;
+      famFilter = "";
+      updateFamChips();
+      setTab("products");
+      render(qc.dataset.q, true);
+      window.scrollTo({ top: 0, behavior: RK.reduce ? "auto" : "smooth" });
+    }
+  });
+
+  function updateFamChips() {
+    $$("[data-fam]", $("#famChips")).forEach((b) => b.classList.toggle("is-on", b.dataset.fam === famFilter));
+  }
+  $("#famChips").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fam]");
+    if (!b) return;
+    famFilter = b.dataset.fam;
+    updateFamChips();
+    render(input.value, false);
+  });
+
+  $("#srchSort").addEventListener("change", (e) => {
+    sortMode = e.target.value;
+    render(input.value, false);
+  });
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabBtns[(idx + 1) % tabBtns.length];
+      if (e.key === "ArrowLeft") next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+      if (next) { e.preventDefault(); next.focus(); setTab(next.dataset.tab); }
+    });
+  });
+
+  /* Initial query from URL */
+  const qInit = new URLSearchParams(location.search).get("q") || "";
+  input.value = qInit;
+  render(qInit, false);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partnerships — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== PARTNERSHIPS ===================== */
+
+/* 1. Light editorial hero */
+.prt-hero{padding-block:clamp(56px,7vw,96px) clamp(56px,7vw,104px)}
+.prt-hero__head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.prt-hero__kicker{margin-bottom:20px}
+.prt-hero__side{display:grid;gap:24px;justify-items:start}
+.prt-hero__ctas{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.prt-hero__sublinks{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:4px}
+.prt-hero__sublinks a{font-size:13.5px;color:var(--steel)}
+.prt-hero__sublinks a:hover{color:var(--ink)}
+
+/* 2. Who it's for — asymmetric staggered profiles */
+.prt-who__list{display:grid;gap:clamp(64px,8vw,132px)}
+.prt-profile{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,88px);align-items:end}
+.prt-profile--rev{grid-template-columns:minmax(0,.8fr) minmax(0,.95fr);justify-content:end}
+.prt-profile--rev .prt-profile__media{order:2}
+.prt-profile--rev .prt-profile__copy{order:1;justify-self:end;max-width:40ch}
+.prt-profile--third{grid-template-columns:minmax(0,.95fr) minmax(0,.95fr);align-items:center}
+.prt-profile__copy{display:grid;gap:14px;padding-top:20px;border-top:1px solid var(--line);max-width:44ch}
+.prt-profile__no{font-size:12.5px;color:var(--mute)}
+.prt-profile__copy p{margin:0}
+
+/* 3. What you get (numbered) + How it works (horizontal timeline) */
+.prt-ben__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,104px);align-items:start}
+.prt-ben__intro{position:sticky;top:calc(var(--hdr) + 32px);display:grid;gap:18px}
+.prt-ben__list{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+.prt-ben__item{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prt-ben__no{font-size:13px;color:var(--mute)}
+.prt-ben__item h3{margin:0 0 8px}
+.prt-ben__item p{margin:0;color:var(--steel);max-width:48ch}
+
+.prt-steps-wrap{padding-top:0}
+.prt-steps-inner{padding-top:clamp(56px,7vw,92px);border-top:1px solid var(--line)}
+.prt-steps-head{display:grid;gap:14px;margin-bottom:clamp(40px,5vw,64px)}
+.prt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,40px);list-style:none;margin:0;padding:0;position:relative}
+.prt-steps::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line-2)}
+.prt-step{position:relative;display:grid;gap:14px;padding-top:28px;align-content:start}
+.prt-step::before{content:"";position:absolute;left:0;top:2px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1px solid var(--ink)}
+.prt-step__no{font-size:12.5px;color:var(--mute)}
+.prt-step p{margin:0;font-size:14.5px;color:var(--steel);max-width:28ch}
+
+/* 4. Application hub — tabs + forms */
+.prt-hub{scroll-margin-top:calc(var(--hdr) + 12px)}
+.prt-tabs{display:flex;align-items:center;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:clamp(40px,5vw,64px)}
+.prt-tab{position:relative;display:inline-flex;align-items:center;gap:9px;height:52px;font:500 15px/1 var(--f-display);letter-spacing:-.01em;color:var(--mute);transition:color .25s ease}
+.prt-tab:hover{color:var(--ink)}
+.prt-tab[aria-selected="true"]{color:var(--ink)}
+.prt-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e-out)}
+.prt-tab[aria-selected="true"]::after{transform:scaleX(1)}
+.prt-tab__dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .25s ease}
+.prt-tab[aria-selected="true"] .prt-tab__dot{opacity:1}
+
+.prt-panel[hidden]{display:none}
+.prt-panel__grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(40px,6vw,104px);align-items:start}
+.prt-panel__intro{display:grid;gap:22px}
+.prt-panel__note{margin:0;font-size:13.5px;color:var(--mute);padding-top:18px;border-top:1px solid var(--line);max-width:40ch}
+.prt-panel__media{margin-top:12px}
+
+.prt-form{display:grid;gap:20px}
+.prt-frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prt-form .field label span{color:var(--mute);font-weight:400;margin-left:4px}
+.prt-err{margin:0;font-size:12.5px;color:#9E3A26;display:none}
+.field.is-invalid .prt-err{display:block}
+.field.is-invalid .input,.field.is-invalid .select,.field.is-invalid .textarea,.field.is-invalid .prt-file{border-color:#9E3A26}
+.prt-file{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:8px 16px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);transition:border-color .2s ease}
+.prt-file:focus-within{border-color:var(--ink)}
+.prt-file input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.prt-file__name{font-size:13.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prt-file__name.has-file{color:var(--ink)}
+.prt-file__meta{display:flex;align-items:center;gap:10px;flex:none;position:relative;z-index:2}
+.prt-file__btn{font-size:12.5px;font-weight:500;color:var(--ink);pointer-events:none}
+.prt-file__clear{font-size:12.5px;color:var(--mute);text-decoration:underline;display:none}
+.prt-file__clear.is-on{display:inline-block}
+.prt-form__foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:8px}
+.prt-form__disclaimer{margin:0;font-size:12.5px;color:var(--mute);max-width:44ch}
+
+.prt-success{padding:clamp(32px,4vw,48px);background:var(--paper);border-top:1px solid var(--ink);display:grid;gap:18px;justify-items:start}
+.prt-success__kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink)}
+.prt-success__kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.prt-success__ref{margin:0;font-size:13.5px;color:var(--steel)}
+.prt-success__ref strong{color:var(--ink);font-weight:600;margin-left:6px}
+.prt-success__text{margin:0;color:var(--steel);max-width:48ch}
+
+/* 5. FAQ */
+.prt-faq__grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(36px,6vw,104px);align-items:start}
+
+@media (max-width:1100px){
+  .prt-hero__head,.prt-profile,.prt-profile--rev,.prt-profile--third,.prt-ben__grid,.prt-panel__grid,.prt-faq__grid{grid-template-columns:1fr}
+  .prt-profile--rev .prt-profile__media{order:0}
+  .prt-profile--rev .prt-profile__copy{order:1;justify-self:start;max-width:48ch}
+  .prt-ben__intro{position:relative;top:0}
+  .prt-steps{grid-template-columns:repeat(2,1fr);gap:36px 28px}
+  .prt-steps::before{display:none}
+  .prt-step{border-top:1px solid var(--line-2);padding-top:20px}
+  .prt-step::before{top:-4px}
+}
+@media (max-width:640px){
+  .prt-frow{grid-template-columns:1fr}
+  .prt-steps{grid-template-columns:1fr;gap:0}
+  .prt-step{border-top:0;border-left:1px solid var(--line-2);padding:0 0 32px 24px}
+  .prt-step:last-child{padding-bottom:0}
+  .prt-step::before{left:-4px;top:5px}
+  .prt-tabs{gap:18px}
+  .prt-tab{font-size:14px;height:48px}
+  .prt-ben__item{grid-template-columns:36px 1fr;gap:14px}
+}
+</style>
+</head>
+<body data-page="partners">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ 1. HERO ============ -->
+  <section class="prt-hero" data-prestige="Custom section: rk-editorial-hero — fallback: Image with text">
+    <div class="wrap">
+      <div class="prt-hero__head">
+        <div>
+          <p class="t-label prt-hero__kicker" data-r>Partnerships</p>
+          <h1 class="t-h1" id="prtHeroTitle" data-r="mask">
+            <span class="ln"><span>Field Partner</span></span><span class="ln" style="--d:.08s"><span>Program.</span></span>
+          </h1>
+        </div>
+        <div class="prt-hero__side" data-r style="--d:.18s">
+          <p class="t-lead">Built for creators, guides and outdoor communities who put knives to real work.</p>
+          <div class="prt-hero__ctas">
+            <a class="btn btn--solid" href="#creator">Apply as a partner</a>
+          </div>
+          <nav class="prt-hero__sublinks" aria-label="Other enquiry tracks">
+            <a class="link-arrow" href="#dealer">Dealer enquiries <span class="arr">→</span></a>
+            <a class="link-arrow" href="#oem">OEM &amp; custom <span class="arr">→</span></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="ph r-21x9" data-r="img"><span class="ph__tag"><b>PL-1</b>合作计划全景主图 · 21:9 · 创作者与向导在户外营地拍摄/使用刀具，低饱和阴天自然光</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. WHO IT'S FOR ============ -->
+  <section class="sec bg-stone prt-who" data-prestige="Custom section: rk-asymmetric-profiles — fallback: Image with text (multi-row)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Who it's for</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>People in the field.</span></span></h2>
+        </div>
+      </div>
+
+      <div class="prt-who__list">
+        <article class="prt-profile">
+          <div class="ph r-16x10" data-r="img"><span class="ph__tag"><b>PL-2</b>测评创作者 · 16:10 · 工作室桌面陈列折刀与拍摄器材，柔和侧光</span></div>
+          <div class="prt-profile__copy" data-r style="--d:.08s">
+            <span class="prt-profile__no num">01</span>
+            <h3 class="t-h3">Creators &amp; reviewers</h3>
+            <p class="t-body">Photographers, filmmakers and writers sharing honest impressions of everyday carry and outdoor tools.</p>
+          </div>
+        </article>
+
+        <article class="prt-profile prt-profile--rev">
+          <div class="ph r-4x5" data-r="img"><span class="ph__tag"><b>PL-3</b>户外向导/教练 · 4:5 · 林间营地削木准备或课程现场，纪实自然光</span></div>
+          <div class="prt-profile__copy" data-r style="--d:.08s">
+            <span class="prt-profile__no num">02</span>
+            <h3 class="t-h3">Guides &amp; instructors</h3>
+            <p class="t-body">Field educators, trail leaders and camp cooks who depend on straightforward tools week after week.</p>
+          </div>
+        </article>
+
+        <article class="prt-profile prt-profile--third">
+          <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PL-4</b>俱乐部与社群 · 4:3 · 徒步/露营小组休息桌面工具合影，自然真实使用感</span></div>
+          <div class="prt-profile__copy" data-r style="--d:.08s">
+            <span class="prt-profile__no num">03</span>
+            <h3 class="t-h3">Clubs &amp; communities</h3>
+            <p class="t-body">Hiking groups, bushcraft collectives and regional clubs organising field meets, workshops or shared kit runs.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHAT YOU GET + HOW IT WORKS ============ -->
+  <section class="sec prt-benefits" data-prestige="Custom section: rk-numbered-steps — fallback: Multicolumn">
+    <div class="wrap">
+      <div class="prt-ben__grid">
+        <div class="prt-ben__intro" data-r>
+          <p class="t-label">What you get</p>
+          <h2 class="t-h2">Quiet support,<br>real collaboration.</h2>
+          <p class="t-lead">We prefer long-term relationships over one-off posts. Terms are kept plain and straightforward.</p>
+        </div>
+
+        <ol class="prt-ben__list">
+          <li class="prt-ben__item" data-r>
+            <span class="prt-ben__no num">01</span>
+            <div>
+              <h3 class="t-h3">Early access samples</h3>
+              <p>Field-test selected new releases ahead of public launch and share unfiltered feedback.</p>
+            </div>
+          </li>
+          <li class="prt-ben__item" data-r style="--d:.06s">
+            <span class="prt-ben__no num">02</span>
+            <div>
+              <h3 class="t-h3">Competitive commission</h3>
+              <p>Earn competitive commission on qualifying orders attributed through your personal link or code.</p>
+            </div>
+          </li>
+          <li class="prt-ben__item" data-r style="--d:.12s">
+            <span class="prt-ben__no num">03</span>
+            <div>
+              <h3 class="t-h3">Co-created editions</h3>
+              <p>Develop thoughtful small-batch configurations or field kits directly with our product team.</p>
+            </div>
+          </li>
+          <li class="prt-ben__item" data-r style="--d:.18s">
+            <span class="prt-ben__no num">04</span>
+            <div>
+              <h3 class="t-h3">Feature on RUIKE channels</h3>
+              <p>Have your dispatches, photography and field notes shared across RUIKE stories and social feeds.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3B. HOW IT WORKS ============ -->
+  <section class="sec prt-steps-wrap" style="padding-top:0" data-prestige="Custom section: rk-process-steps — fallback: Multicolumn">
+    <div class="wrap">
+      <div class="prt-steps-inner">
+        <div class="prt-steps-head" data-r>
+          <p class="t-label">How it works</p>
+          <h2 class="t-h2">Four steps to start.</h2>
+        </div>
+        <ol class="prt-steps">
+          <li class="prt-step" data-r>
+            <span class="prt-step__no num">01</span>
+            <h3 class="t-h4">Apply</h3>
+            <p>Submit your channel, store profile or project brief below.</p>
+          </li>
+          <li class="prt-step" data-r style="--d:.06s">
+            <span class="prt-step__no num">02</span>
+            <h3 class="t-h4">Review</h3>
+            <p>Our team reads every submission for fit and practical focus.</p>
+          </li>
+          <li class="prt-step" data-r style="--d:.12s">
+            <span class="prt-step__no num">03</span>
+            <h3 class="t-h4">Align</h3>
+            <p>Agree on samples, terms, stock lists or custom specifications.</p>
+          </li>
+          <li class="prt-step" data-r style="--d:.18s">
+            <span class="prt-step__no num">04</span>
+            <h3 class="t-h4">Build together</h3>
+            <p>Publish, stock or produce with direct contact on our side.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. APPLICATION HUB ============ -->
+  <section class="sec bg-stone prt-hub" id="apply" data-prestige="Custom section: rk-partner-application — fallback: Contact form">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:clamp(24px,3vw,36px)">
+        <div>
+          <p class="t-label">Apply</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Start a conversation.</span></span></h2>
+        </div>
+      </div>
+
+      <div class="prt-tabs" role="tablist" aria-label="Partnership application type" id="prtTabs">
+        <button class="prt-tab" type="button" role="tab" id="tab-creator" aria-selected="true" aria-controls="panel-creator" data-tab="creator">
+          <span class="prt-tab__dot" aria-hidden="true"></span>Field partner (Creator)
+        </button>
+        <button class="prt-tab" type="button" role="tab" id="tab-dealer" aria-selected="false" aria-controls="panel-dealer" data-tab="dealer">
+          <span class="prt-tab__dot" aria-hidden="true"></span>Dealer enquiries
+        </button>
+        <button class="prt-tab" type="button" role="tab" id="tab-oem" aria-selected="false" aria-controls="panel-oem" data-tab="oem">
+          <span class="prt-tab__dot" aria-hidden="true"></span>OEM &amp; custom
+        </button>
+      </div>
+
+      <!-- TAB 1: CREATOR -->
+      <div class="prt-panel" id="panel-creator" role="tabpanel" aria-labelledby="tab-creator" data-panel="creator">
+        <div class="prt-panel__grid">
+          <div class="prt-panel__intro">
+            <h3 class="t-h3">Apply as a field partner.</h3>
+            <p class="t-lead">Tell us where you publish and how you use cutting tools day to day. Relevance and honest craft matter more than audience size.</p>
+            <p class="prt-panel__note">Review samples depend on local import and carry regulations in your region.</p>
+            <div class="ph r-4x3 prt-panel__media"><span class="ph__tag"><b>PL-5</b>创作者申请配图 · 4:3 · 户外随拍/产品手持构图，自然光</span></div>
+          </div>
+
+          <div class="prt-form-slot" data-slot="creator">
+            <form class="prt-form" id="form-creator" novalidate>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="cr-name">Full name</label>
+                  <input class="input" id="cr-name" name="name" type="text" autocomplete="name" required>
+                  <p class="prt-err" id="cr-name-err"></p>
+                </div>
+                <div class="field">
+                  <label for="cr-email">Email address</label>
+                  <input class="input" id="cr-email" name="email" type="email" autocomplete="email" required>
+                  <p class="prt-err" id="cr-email-err"></p>
+                </div>
+              </div>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="cr-platform">Primary platform</label>
+                  <select class="select" id="cr-platform" name="platform" required>
+                    <option value="">Select platform</option>
+                    <option>YouTube</option>
+                    <option>Instagram</option>
+                    <option>TikTok</option>
+                    <option>Blog / Publication</option>
+                    <option>Podcast</option>
+                    <option>Community / Forum</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="prt-err" id="cr-platform-err"></p>
+                </div>
+                <div class="field">
+                  <label for="cr-audience">Audience size</label>
+                  <select class="select" id="cr-audience" name="audience" required>
+                    <option value="">Select range</option>
+                    <option>Under 1,000</option>
+                    <option>1,000 – 10,000</option>
+                    <option>10,000 – 50,000</option>
+                    <option>50,000 – 250,000</option>
+                    <option>250,000+</option>
+                  </select>
+                  <p class="prt-err" id="cr-audience-err"></p>
+                </div>
+              </div>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="cr-url">Channel or profile URL</label>
+                  <input class="input" id="cr-url" name="url" type="url" placeholder="https://" required>
+                  <p class="prt-err" id="cr-url-err"></p>
+                </div>
+                <div class="field">
+                  <label for="cr-country">Country / region</label>
+                  <input class="input" id="cr-country" name="country" type="text" autocomplete="country-name" required>
+                  <p class="prt-err" id="cr-country-err"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cr-create">What would you create?</label>
+                <textarea class="textarea" id="cr-create" name="create" placeholder="Share a brief idea of the formats, settings or stories you produce." required></textarea>
+                <p class="prt-err" id="cr-create-err"></p>
+              </div>
+              <div class="prt-form__foot">
+                <p class="prt-form__disclaimer">Demo form only — submissions stay in your browser and are not sent anywhere.</p>
+                <button class="btn btn--solid" type="submit">Submit application</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DEALER -->
+      <div class="prt-panel" id="panel-dealer" role="tabpanel" aria-labelledby="tab-dealer" data-panel="dealer" hidden>
+        <div class="prt-panel__grid">
+          <div class="prt-panel__intro">
+            <h3 class="t-h3">Stock RUIKE knives.</h3>
+            <p class="t-lead">We partner with specialist knife shops, outdoor outfitters and independent retailers around the world.</p>
+            <p class="prt-panel__note">Include your store profile and estimated annual volume so we can share the relevant wholesale overview.</p>
+            <div class="ph r-4x3 prt-panel__media"><span class="ph__tag"><b>PL-6</b>经销商申请配图 · 4:3 · 极简木石陈列架上的折刀与直刀，建筑感自然光</span></div>
+          </div>
+
+          <div class="prt-form-slot" data-slot="dealer">
+            <form class="prt-form" id="form-dealer" novalidate>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="dl-company">Company name</label>
+                  <input class="input" id="dl-company" name="company" type="text" autocomplete="organization" required>
+                  <p class="prt-err" id="dl-company-err"></p>
+                </div>
+                <div class="field">
+                  <label for="dl-contact">Contact name</label>
+                  <input class="input" id="dl-contact" name="contact" type="text" autocomplete="name" required>
+                  <p class="prt-err" id="dl-contact-err"></p>
+                </div>
+              </div>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="dl-email">Work email</label>
+                  <input class="input" id="dl-email" name="email" type="email" autocomplete="email" required>
+                  <p class="prt-err" id="dl-email-err"></p>
+                </div>
+                <div class="field">
+                  <label for="dl-country">Country / region</label>
+                  <input class="input" id="dl-country" name="country" type="text" autocomplete="country-name" required>
+                  <p class="prt-err" id="dl-country-err"></p>
+                </div>
+              </div>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="dl-type">Store type</label>
+                  <select class="select" id="dl-type" name="storeType" required>
+                    <option value="">Select store type</option>
+                    <option>Physical retail</option>
+                    <option>Online store</option>
+                    <option>Both physical &amp; online</option>
+                  </select>
+                  <p class="prt-err" id="dl-type-err"></p>
+                </div>
+                <div class="field">
+                  <label for="dl-volume">Estimated annual volume</label>
+                  <select class="select" id="dl-volume" name="volume" required>
+                    <option value="">Select range</option>
+                    <option>Under 100 units</option>
+                    <option>100 – 500 units</option>
+                    <option>500 – 2,000 units</option>
+                    <option>2,000+ units</option>
+                  </select>
+                  <p class="prt-err" id="dl-volume-err"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="dl-website">Website<span>(optional)</span></label>
+                <input class="input" id="dl-website" name="website" type="url" placeholder="https://">
+                <p class="prt-err" id="dl-website-err"></p>
+              </div>
+              <div class="field">
+                <label for="dl-message">Message</label>
+                <textarea class="textarea" id="dl-message" name="message" placeholder="Tell us about your store, customers and the RUIKE families you are interested in." required></textarea>
+                <p class="prt-err" id="dl-message-err"></p>
+              </div>
+              <div class="prt-form__foot">
+                <p class="prt-form__disclaimer">Demo form only — submissions stay in your browser and are not sent anywhere.</p>
+                <button class="btn btn--solid" type="submit">Submit enquiry</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: OEM & CUSTOM -->
+      <div class="prt-panel" id="panel-oem" role="tabpanel" aria-labelledby="tab-oem" data-panel="oem" hidden>
+        <div class="prt-panel__grid">
+          <div class="prt-panel__intro">
+            <h3 class="t-h3">OEM, ODM &amp; custom runs.</h3>
+            <p class="t-lead">From custom engraving and corporate gifting to dedicated product builds, share a concise project outline to begin.</p>
+            <p class="prt-panel__note">Attachments are shown locally for this demo preview and are never uploaded to a server.</p>
+            <div class="ph r-4x3 prt-panel__media"><span class="ph__tag"><b>PL-7</b>OEM 定制配图 · 4:3 · 工程图纸与金属刀坯平拍，干净冷调光线</span></div>
+          </div>
+
+          <div class="prt-form-slot" data-slot="oem">
+            <form class="prt-form" id="form-oem" novalidate>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="om-company">Company / organisation</label>
+                  <input class="input" id="om-company" name="company" type="text" autocomplete="organization" required>
+                  <p class="prt-err" id="om-company-err"></p>
+                </div>
+                <div class="field">
+                  <label for="om-contact">Contact name</label>
+                  <input class="input" id="om-contact" name="contact" type="text" autocomplete="name" required>
+                  <p class="prt-err" id="om-contact-err"></p>
+                </div>
+              </div>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="om-email">Work email</label>
+                  <input class="input" id="om-email" name="email" type="email" autocomplete="email" required>
+                  <p class="prt-err" id="om-email-err"></p>
+                </div>
+                <div class="field">
+                  <label for="om-type">Project type</label>
+                  <select class="select" id="om-type" name="projectType" required>
+                    <option value="">Select project type</option>
+                    <option>OEM</option>
+                    <option>ODM</option>
+                    <option>Corporate gifting</option>
+                    <option>Custom engraving</option>
+                  </select>
+                  <p class="prt-err" id="om-type-err"></p>
+                </div>
+              </div>
+              <div class="prt-frow">
+                <div class="field">
+                  <label for="om-model">Base model of interest</label>
+                  <select class="select" id="om-model" name="baseModel" required>
+                    <option value="">Select model</option>
+                    <option value="Not decided">Not decided / custom design</option>
+                  </select>
+                  <p class="prt-err" id="om-model-err"></p>
+                </div>
+                <div class="field">
+                  <label for="om-qty">Quantity range</label>
+                  <select class="select" id="om-qty" name="quantity" required>
+                    <option value="">Select range</option>
+                    <option>50 – 250 units</option>
+                    <option>250 – 1,000 units</option>
+                    <option>1,000 – 5,000 units</option>
+                    <option>5,000+ units</option>
+                  </select>
+                  <p class="prt-err" id="om-qty-err"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="om-timeline">Target timeline</label>
+                <select class="select" id="om-timeline" name="timeline" required>
+                  <option value="">Select timeline</option>
+                  <option>Exploring options</option>
+                  <option>Next quarter</option>
+                  <option>Within 6 months</option>
+                  <option>Flexible</option>
+                </select>
+                <p class="prt-err" id="om-timeline-err"></p>
+              </div>
+              <div class="field">
+                <label for="om-brief">Project brief</label>
+                <textarea class="textarea" id="om-brief" name="brief" placeholder="Outline intended use, materials, engraving or packaging notes." required></textarea>
+                <p class="prt-err" id="om-brief-err"></p>
+              </div>
+              <div class="field">
+                <label for="om-file">Reference file<span>(optional, demo only)</span></label>
+                <div class="prt-file" id="om-file-box">
+                  <span class="prt-file__name" id="om-file-name">PDF, PNG, JPG or ZIP — not uploaded</span>
+                  <div class="prt-file__meta">
+                    <button class="prt-file__clear" id="om-file-clear" type="button">Clear</button>
+                    <span class="prt-file__btn">Choose file</span>
+                  </div>
+                  <input id="om-file" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.zip">
+                </div>
+              </div>
+              <div class="prt-form__foot">
+                <p class="prt-form__disclaimer">Demo form only — submissions stay in your browser and are not sent anywhere.</p>
+                <button class="btn btn--solid" type="submit">Submit brief</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. FAQ ACCORDION ============ -->
+  <section class="sec prt-faq" data-prestige="Collapsible content (FAQ accordion, 5 items)">
+    <div class="wrap prt-faq__grid">
+      <div data-r>
+        <p class="t-label" style="margin-bottom:18px">FAQ</p>
+        <h2 class="t-h2">Common questions.</h2>
+      </div>
+      <div class="acc" data-r style="--d:.08s">
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">Who can join the Field Partner Program?<span class="acc__ico" aria-hidden="true"></span></button>
+          <div class="acc__panel"><div><p>Creators, reviewers, outdoor guides, instructors and community organisers who put knives to genuine use. Thoughtful presentation and audience fit weigh more than raw follower count.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">How does partner commission work?<span class="acc__ico" aria-hidden="true"></span></button>
+          <div class="acc__panel"><div><p>Approved partners earn competitive commission on qualifying orders placed through their referral link or code. Specific program terms are shared once an application is accepted.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">Can you ship review samples to my country?<span class="acc__ico" aria-hidden="true"></span></button>
+          <div class="acc__panel"><div><p>Sample availability depends on shipping lanes and local knife laws. Partners are responsible for complying with all regulations governing possession and import in their region.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">What do you look for in a retail dealer?<span class="acc__ico" aria-hidden="true"></span></button>
+          <div class="acc__panel"><div><p>We work with established physical stores, specialist online retailers and outdoor outfitters. Share your store type, region and estimated annual volume in the Dealer tab.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">Do you handle custom engraving and OEM briefs?<span class="acc__ico" aria-hidden="true"></span></button>
+          <div class="acc__panel"><div><p>Yes — corporate gifting, custom engraving, OEM and ODM requests are reviewed individually. Include your preferred base model, quantity range and timeline in the OEM &amp; custom tab.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, catalog, toast, reduce } = RK;
+
+  /* ---- 1. Hero mask reveal ---- */
+  const heroTitle = $("#prtHeroTitle");
+  if (heroTitle) requestAnimationFrame(() => heroTitle.classList.add("in"));
+
+  /* ---- 2. Populate OEM base models from real catalog ---- */
+  const modelSel = $("#om-model");
+  if (modelSel && Array.isArray(catalog)) {
+    const groups = { folding: "Folding knives", multi: "Multi-functional", fixed: "Fixed blades" };
+    Object.entries(groups).forEach(([fam, label]) => {
+      const items = catalog.filter((p) => p.fam === fam);
+      if (!items.length) return;
+      const og = document.createElement("optgroup");
+      og.label = label;
+      items.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.name;
+        opt.textContent = `${p.name} (${p.steel})`;
+        og.appendChild(opt);
+      });
+      modelSel.appendChild(og);
+    });
+  }
+
+  /* ---- 3. File input UI (demo only) ---- */
+  function bindOemFile(root) {
+    const fileIn = $("#om-file", root), fileName = $("#om-file-name", root), fileClear = $("#om-file-clear", root);
+    if (!fileIn || !fileName || !fileClear) return;
+    const defaultTxt = fileName.textContent;
+    fileIn.addEventListener("change", () => {
+      const f = fileIn.files && fileIn.files[0];
+      fileName.textContent = f ? f.name : defaultTxt;
+      fileName.classList.toggle("has-file", !!f);
+      fileClear.classList.toggle("is-on", !!f);
+    });
+    fileClear.addEventListener("click", (e) => {
+      e.preventDefault();
+      fileIn.value = "";
+      fileName.textContent = defaultTxt;
+      fileName.classList.remove("has-file");
+      fileClear.classList.remove("is-on");
+    });
+  }
+  bindOemFile(document);
+
+  /* ---- 4. Tabs + hash deep-linking (#creator | #dealer | #oem) ---- */
+  const validTabs = ["creator", "dealer", "oem"];
+  const tabBtns = $$(".prt-tab", $("#prtTabs"));
+  const panels = $$(".prt-panel");
+  const applySec = $("#apply");
+
+  function activateTab(key, shouldScroll, updateHash) {
+    const k = validTabs.includes(key) ? key : "creator";
+    tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === k)));
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== k; });
+    if (updateHash && location.hash !== "#" + k) {
+      history.replaceState(null, "", "#" + k);
+    }
+    if (shouldScroll && applySec) {
+      applySec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab, false, true));
+    btn.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabBtns[(idx + 1) % tabBtns.length];
+      if (e.key === "ArrowLeft") next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+      if (e.key === "Home") next = tabBtns[0];
+      if (e.key === "End") next = tabBtns[tabBtns.length - 1];
+      if (next) { e.preventDefault(); next.focus(); activateTab(next.dataset.tab, false, true); }
+    });
+  });
+
+  function syncFromHash(scrollIfMatch) {
+    const h = location.hash.replace("#", "").toLowerCase();
+    if (validTabs.includes(h)) {
+      activateTab(h, scrollIfMatch, false);
+    } else {
+      activateTab("creator", false, false);
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href="#creator"], a[href="#dealer"], a[href="#oem"]');
+    if (!link) return;
+    e.preventDefault();
+    const key = link.getAttribute("href").slice(1);
+    activateTab(key, true, true);
+  });
+
+  addEventListener("hashchange", () => syncFromHash(true));
+  requestAnimationFrame(() => syncFromHash(!!location.hash));
+
+  /* ---- 5. Client-side validation + demo confirmation state ---- */
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const URL_RE = /^https?:\/\/[^\s.]+\.[^\s]+/i;
+  const makeRef = (prefix) => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return `${prefix}-${out}`;
+  };
+
+  function setError(input, msg) {
+    const field = input.closest(".field");
+    if (!field) return;
+    const err = $(".prt-err", field);
+    if (msg) {
+      field.classList.add("is-invalid");
+      input.setAttribute("aria-invalid", "true");
+      if (err) { err.textContent = msg; input.setAttribute("aria-describedby", err.id); }
+    } else {
+      field.classList.remove("is-invalid");
+      input.removeAttribute("aria-invalid");
+      if (err) err.textContent = "";
+    }
+  }
+
+  function validateForm(form) {
+    let firstBad = null;
+    const controls = $$("input, select, textarea", form).filter((el) => el.type !== "file");
+    controls.forEach((el) => {
+      const val = el.value.trim();
+      let msg = "";
+      if (el.required && !val) {
+        msg = el.tagName === "SELECT" ? "Please select an option." : "This field is required.";
+      } else if (val && el.type === "email" && !EMAIL_RE.test(val)) {
+        msg = "Please enter a valid email address.";
+      } else if (val && el.type === "url" && !URL_RE.test(val)) {
+        msg = "Include https:// or http:// and a valid domain.";
+      }
+      setError(el, msg);
+      if (msg && !firstBad) firstBad = el;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+
+  const formMeta = {
+    creator: { prefix: "RK-CR", heading: "Application received", nameField: "name", note: "Our partnerships team reviews every creator, guide and community submission." },
+    dealer: { prefix: "RK-DL", heading: "Enquiry received", nameField: "contact", note: "Our trade desk reviews retail applications along with region and store fit." },
+    oem: { prefix: "RK-OM", heading: "Brief received", nameField: "contact", note: "Our product team reviews OEM, ODM, corporate gifting and engraving briefs." }
+  };
+
+  Object.entries(formMeta).forEach(([key, meta]) => {
+    const form = $("#form-" + key);
+    const slot = $(`.prt-form-slot[data-slot="${key}"]`);
+    if (!form || !slot) return;
+
+    const savedFormHTML = slot.innerHTML;
+    const bindForm = (f) => {
+      $$("input, select, textarea", f).forEach((el) => {
+        if (el.type === "file") return;
+        const ev = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(ev, () => {
+          if (el.closest(".field")?.classList.contains("is-invalid")) setError(el, "");
+        });
+      });
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!validateForm(f)) return;
+        const rawName = (f.elements[meta.nameField]?.value || "").trim().split(/\s+/)[0] || "partner";
+        const safeName = rawName.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+        const ref = makeRef(meta.prefix);
+        slot.innerHTML = `<div class="prt-success" role="status" aria-live="polite">
+          <span class="prt-success__kicker"><i></i>${meta.heading}</span>
+          <h3 class="t-h3">Thank you, ${safeName}.</h3>
+          <p class="prt-success__ref">Reference (demo)<strong class="num">${ref}</strong></p>
+          <p class="prt-success__text">${meta.note} This page is a design draft — no data was transmitted or stored.</p>
+          <button class="btn btn--line btn--sm" type="button" data-reset="${key}">Submit another</button>
+        </div>`;
+        const resetBtn = $(`[data-reset="${key}"]`, slot);
+        resetBtn?.addEventListener("click", () => {
+          slot.innerHTML = savedFormHTML;
+          const nf = $("#form-" + key, slot);
+          if (key === "oem") bindOemFile(slot);
+          if (nf) bindForm(nf);
+        });
+        toast(`${meta.heading} — ${ref}`);
+      });
+    };
+    bindForm(form);
+  });
+});
+</script>
+</body>
+</html>

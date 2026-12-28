@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== SUPPORT ===================== */
+
+/* Scroll offset for fixed header */
+[id]{scroll-margin-top:calc(var(--hdr) + 32px)}
+
+/* 1. Header & search */
+.sup-head{padding-block:clamp(56px,7vw,108px) clamp(48px,5.5vw,84px)}
+.sup-head__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,72px);align-items:end}
+.sup-head__title .t-label{margin-bottom:20px}
+.sup-head__intro{display:grid;gap:28px}
+.sup-search{position:relative;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-2);padding-bottom:12px;transition:border-color .25s ease}
+.sup-search:focus-within{border-color:var(--ink)}
+.sup-search svg{width:20px;height:20px;color:var(--mute);flex:none}
+.sup-search input{width:100%;min-width:0;border:0;background:transparent;outline:none;font:500 clamp(20px,2vw,28px)/1.2 var(--f-display);letter-spacing:-.025em;color:var(--ink)}
+.sup-search input::placeholder{color:#ABA79E}
+.sup-search__clear{font-size:13px;color:var(--steel);padding:6px 10px;border-radius:var(--r);flex:none;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.sup-search.has-val .sup-search__clear{opacity:1;pointer-events:auto}
+.sup-search__clear:hover{color:var(--ink)}
+
+/* 2. Quick links — minimal top-ruled tiles */
+.sup-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(20px,2.4vw,40px);margin-top:clamp(48px,6vw,84px)}
+.sup-tile{display:grid;gap:10px;padding-top:20px;border-top:1px solid var(--line-2);align-content:start;transition:border-color .3s ease}
+.sup-tile:hover{border-top-color:var(--ink)}
+.sup-tile__row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sup-tile__title{font:500 18px/1.25 var(--f-display);letter-spacing:-.015em;margin:0}
+.sup-tile .arr{color:var(--steel);transition:transform .4s var(--e-out),color .25s ease}
+.sup-tile:hover .arr{transform:translateX(4px);color:var(--ink)}
+.sup-tile p{margin:0;font-size:14px;color:var(--steel);max-width:34ch}
+
+/* 3. FAQ */
+.sup-faq__grid{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,8.8fr);gap:clamp(32px,5vw,96px);align-items:start}
+.sup-faq__side{position:sticky;top:calc(var(--hdr) + 32px);display:grid;gap:20px}
+.sup-faq__side .t-label{margin-bottom:4px}
+.sup-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.sup-faq__meta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;min-height:36px}
+.sup-faq__status{font-size:13px;color:var(--mute);margin:0}
+.sup-faq__cat{display:inline-block;font-size:11.5px;color:var(--mute);margin-right:10px;font-weight:400}
+.sup-faq .acc__panel a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.sup-empty{padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:14px;justify-items:start}
+.sup-empty p{margin:0}
+.sup-form[hidden],.sup-done[hidden],.sup-empty[hidden]{display:none}
+
+/* 4. Warranty & registration */
+.sup-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5.5vw,104px);align-items:start}
+.sup-cov{display:grid;gap:28px}
+.sup-cov__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sup-cov__list li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--steel)}
+.sup-cov__list strong{font-weight:500;color:var(--ink)}
+
+.sup-form{display:grid;gap:20px}
+.sup-form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sup-form__foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:6px}
+.sup-err{font-size:12.5px;color:#9B2C2C;min-height:1em;display:none}
+.field.is-bad .input,.field.is-bad .select,.field.is-bad .textarea{border-color:#9B2C2C}
+.field.is-bad .sup-err{display:block}
+.sup-done{padding:36px;background:var(--stone);border:1px solid var(--line);display:grid;gap:14px;justify-items:start}
+.sup-done h3{margin:0}
+.sup-done p{margin:0;color:var(--steel);max-width:52ch}
+
+/* 5. Knife care — 3 editorial steps */
+.sup-care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.4vw,40px)}
+.sup-step{display:grid;gap:18px;align-content:start}
+.sup-step__head{display:flex;align-items:baseline;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.sup-step__no{font-size:12.5px;color:var(--mute)}
+.sup-step p{margin:0;font-size:14.5px;color:var(--steel);max-width:38ch}
+
+/* 6. Contact */
+.sup-contact-info{display:grid;gap:0;border-top:1px solid var(--line)}
+.sup-contact-info div{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.sup-contact-info dt{font-size:12.5px;color:var(--mute)}
+.sup-contact-info dd{margin:0;font:500 17px/1.35 var(--f-display);letter-spacing:-.01em}
+.sup-contact-info dd a{text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:1024px){
+  .sup-head__top,.sup-faq__grid,.sup-split{grid-template-columns:1fr}
+  .sup-faq__side{position:static}
+  .sup-quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sup-care{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .sup-quick,.sup-care,.sup-form__row{grid-template-columns:1fr}
+  .sup-cov__list li{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body data-page="support">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ 1. HEADER + QUICK LINKS ============ -->
+  <section class="sup-head" data-prestige="Custom section: rk-support-hero — fallback: Rich text">
+    <div class="wrap">
+      <div class="sup-head__top">
+        <div class="sup-head__title">
+          <p class="t-label">Help centre</p>
+          <h1 class="t-h1" data-r="mask"><span class="ln"><span>How can we help?</span></span></h1>
+        </div>
+        <div class="sup-head__intro" data-r style="--d:.08s">
+          <p class="t-lead">Search answers on orders, shipping, warranty registration and knife care — or write directly to our support team.</p>
+          <div class="sup-search" id="supSearchWrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+            <input id="faqSearch" type="search" placeholder="Search questions (e.g. shipping, returns, lock, oil)" aria-label="Search frequently asked questions" autocomplete="off">
+            <button type="button" class="sup-search__clear" id="faqClear">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sup-quick" data-r style="--d:.14s">
+        <a class="sup-tile" href="#faq" data-jump-cat="orders">
+          <div class="sup-tile__row"><h2 class="sup-tile__title">Order status</h2><span class="arr" aria-hidden="true">→</span></div>
+          <p>Check tracking links, dispatch updates and order changes.</p>
+        </a>
+        <a class="sup-tile" href="policies.html#shipping">
+          <div class="sup-tile__row"><h2 class="sup-tile__title">Shipping</h2><span class="arr" aria-hidden="true">→</span></div>
+          <p>Free tracked shipping over $79 and destination rules.</p>
+        </a>
+        <a class="sup-tile" href="policies.html#returns">
+          <div class="sup-tile__row"><h2 class="sup-tile__title">Returns</h2><span class="arr" aria-hidden="true">→</span></div>
+          <p>30-day returns for unused knives in original packaging.</p>
+        </a>
+        <a class="sup-tile" href="#warranty">
+          <div class="sup-tile__row"><h2 class="sup-tile__title">Warranty</h2><span class="arr" aria-hidden="true">→</span></div>
+          <p>Coverage details and online knife registration.</p>
+        </a>
+        <a class="sup-tile" href="#care">
+          <div class="sup-tile__row"><h2 class="sup-tile__title">Knife care</h2><span class="arr" aria-hidden="true">→</span></div>
+          <p>Three straightforward steps to clean, lubricate and sharpen.</p>
+        </a>
+        <a class="sup-tile" href="#contact">
+          <div class="sup-tile__row"><h2 class="sup-tile__title">Contact</h2><span class="arr" aria-hidden="true">→</span></div>
+          <p>Write to our team with your order or product question.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. FAQ ============ -->
+  <section class="sec bg-stone" id="faq" data-prestige="Custom section: rk-faq-tabs — fallback: Collapsible content">
+    <div class="wrap sup-faq__grid">
+      <div class="sup-faq__side">
+        <div>
+          <p class="t-label">Frequently asked</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Questions,</span></span><span class="ln" style="--d:.08s"><span>answered.</span></span></h2>
+        </div>
+        <div class="sup-tabs" role="tablist" aria-label="FAQ categories" id="faqTabs">
+          <button class="chip is-on" type="button" role="tab" aria-selected="true" data-cat="orders">Orders &amp; shipping</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="returns">Returns</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="warranty">Warranty</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="care">Knife care</button>
+          <button class="chip" type="button" role="tab" aria-selected="false" data-cat="legal">Legal &amp; age</button>
+        </div>
+      </div>
+
+      <div class="sup-faq">
+        <div class="sup-faq__meta">
+          <p class="sup-faq__status" id="faqStatus" aria-live="polite">Orders &amp; shipping</p>
+          <button type="button" class="t-small" id="faqResetSearch" style="display:none;text-decoration:underline">Show all in category</button>
+        </div>
+        <div class="acc" id="faqList"></div>
+        <div class="sup-empty" id="faqEmpty" hidden>
+          <p class="t-h4">No matching questions</p>
+          <p class="t-body">Nothing in the help archive matched your search. Try another term or send us a message directly.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="btn btn--line btn--sm" id="faqEmptyClear">Clear search</button>
+            <a class="btn btn--solid btn--sm" href="#contact">Contact support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WARRANTY ============ -->
+  <section class="sec" id="warranty" data-prestige="Custom section: rk-warranty-registration — fallback: Contact form">
+    <div class="wrap sup-split">
+      <div class="sup-cov">
+        <div>
+          <p class="t-label" style="margin-bottom:18px">Warranty</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Stand behind</span></span><span class="ln" style="--d:.08s"><span>every edge.</span></span></h2>
+        </div>
+        <p class="t-lead">Every RUIKE knife is backed against defects in materials and workmanship when used for its intended purpose.</p>
+        <ul class="sup-cov__list">
+          <li><strong>Covered</strong><span>Manufacturing defects in blade steel, factory heat treatment, lock geometry, pivot bearings and hardware.</span></li>
+          <li><strong>Excluded</strong><span>Normal edge wear, sharpening marks, corrosion from lack of cleaning, prying or impact abuse, and unauthorized disassembly.</span></li>
+          <li><strong>Claims</strong><span>Keep your proof of purchase. Submit photos and your order or retailer details via <a href="#contact" style="text-decoration:underline;text-underline-offset:3px">Contact</a>.</span></li>
+        </ul>
+        <p><a class="link-arrow" href="policies.html#warranty">Read draft warranty policy <span class="arr">→</span></a></p>
+      </div>
+
+      <div>
+        <h3 class="t-h3" style="margin-bottom:8px">Register your knife</h3>
+        <p class="t-small" style="margin:0 0 28px">Record your purchase details to streamline future warranty support.</p>
+
+        <form class="sup-form" id="warrantyForm" novalidate>
+          <div class="sup-form__row">
+            <div class="field">
+              <label for="wName">Full name *</label>
+              <input class="input" id="wName" name="name" type="text" required autocomplete="name" placeholder="Alex Morgan">
+              <span class="sup-err" id="wNameErr">Please enter your full name.</span>
+            </div>
+            <div class="field">
+              <label for="wEmail">Email address *</label>
+              <input class="input" id="wEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              <span class="sup-err" id="wEmailErr">Please enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="sup-form__row">
+            <div class="field">
+              <label for="wModel">Knife model *</label>
+              <select class="select" id="wModel" name="model" required>
+                <option value="">Select a model</option>
+              </select>
+              <span class="sup-err" id="wModelErr">Please select your knife model.</span>
+            </div>
+            <div class="field">
+              <label for="wDate">Purchase date *</label>
+              <input class="input" id="wDate" name="date" type="date" required>
+              <span class="sup-err" id="wDateErr">Please select the purchase date.</span>
+            </div>
+          </div>
+
+          <div class="sup-form__row">
+            <div class="field">
+              <label for="wOrder">Order number or retailer *</label>
+              <input class="input" id="wOrder" name="order" type="text" required placeholder="e.g. RK-10482 or Authorized Dealer">
+              <span class="sup-err" id="wOrderErr">Please enter an order number or retailer name.</span>
+            </div>
+            <div class="field">
+              <label for="wSerial">Serial number (optional)</label>
+              <input class="input" id="wSerial" name="serial" type="text" placeholder="Engraved on blade or liner, if present">
+            </div>
+          </div>
+
+          <div class="sup-form__foot">
+            <span class="t-small">Demo form — registration data stays in your browser session.</span>
+            <button type="submit" class="btn btn--solid">Register knife</button>
+          </div>
+        </form>
+
+        <div class="sup-done" id="warrantyDone" hidden>
+          <p class="t-label">Recorded</p>
+          <h3 class="t-h3">Knife registration saved.</h3>
+          <p id="warrantySummary"></p>
+          <button type="button" class="btn btn--line btn--sm" id="warrantyReset">Register another knife</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. KNIFE CARE ============ -->
+  <section class="sec bg-stone" id="care" data-prestige="Multicolumn (3 steps) — fallback: Image with text">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Knife care</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Three habits</span></span><span class="ln" style="--d:.08s"><span>that last.</span></span></h2>
+        </div>
+        <p class="t-lead">A few minutes of routine maintenance keeps stainless blades clean, pivots centred and edges predictable.</p>
+      </div>
+
+      <div class="sup-care">
+        <article class="sup-step" data-r>
+          <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>SP-1</b>清洁保养 · 4:3 · 温水与软布擦拭折刀刃面，自然光线浅色石面</span></div>
+          <div class="sup-step__head"><span class="sup-step__no num">01</span><h3 class="t-h4">Clean</h3></div>
+          <p>Wipe the blade dry after every cut. Rinse off sap, grit or salt with warm water and mild soap, then dry thoroughly — especially inside the pivot and lock channel.</p>
+        </article>
+
+        <article class="sup-step" data-r style="--d:.08s">
+          <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>SP-2</b>轴承润滑 · 4:3 · 轻量养护油滴管对准折刀轴心滚珠轴承，干净微距</span></div>
+          <div class="sup-step__head"><span class="sup-step__no num">02</span><h3 class="t-h4">Lubricate pivot</h3></div>
+          <p>Once dry, apply a single small drop of light knife oil to each side of the pivot washer or bearing. Cycle the blade several times and wipe away any excess.</p>
+        </article>
+
+        <article class="sup-step" data-r style="--d:.16s">
+          <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>SP-3</b>研磨保持 · 4:3 · 细目磨刀石或陶瓷棒轻修刃口，克制静物构图</span></div>
+          <div class="sup-step__head"><span class="sup-step__no num">03</span><h3 class="t-h4">Sharpen</h3></div>
+          <p>Touch up the edge regularly with a ceramic rod or fine whetstone before it goes dull. Follow the factory bevel smoothly on both sides with light, even passes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. CONTACT ============ -->
+  <section class="sec" id="contact" data-prestige="Contact form (2-column)">
+    <div class="wrap sup-split">
+      <div>
+        <p class="t-label" style="margin-bottom:18px">Contact</p>
+        <h2 class="t-h2" data-r="mask" style="margin-bottom:20px"><span class="ln"><span>Write to us.</span></span></h2>
+        <p class="t-lead" style="margin-bottom:36px">Share your order number or model name so we can route your note directly.</p>
+
+        <dl class="sup-contact-info">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:support@ruike.example">support@ruike.example</a></dd>
+          </div>
+          <div>
+            <dt>Response time</dt>
+            <dd>Within 1–2 business days</dd>
+          </div>
+          <div>
+            <dt>Support hours</dt>
+            <dd>Monday – Friday, 09:00 – 17:30</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div>
+        <form class="sup-form" id="contactForm" novalidate>
+          <div class="sup-form__row">
+            <div class="field">
+              <label for="cName">Your name *</label>
+              <input class="input" id="cName" name="name" type="text" required autocomplete="name" placeholder="Alex Morgan">
+              <span class="sup-err">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="cEmail">Email address *</label>
+              <input class="input" id="cEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+              <span class="sup-err">Please enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="sup-form__row">
+            <div class="field">
+              <label for="cTopic">Topic *</label>
+              <select class="select" id="cTopic" name="topic" required>
+                <option value="">Select a topic</option>
+                <option value="Orders & shipping">Orders &amp; shipping</option>
+                <option value="Returns & exchanges">Returns &amp; exchanges</option>
+                <option value="Warranty & parts">Warranty &amp; parts</option>
+                <option value="Product & care advice">Product &amp; care advice</option>
+                <option value="Legal & age verification">Legal &amp; age verification</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="sup-err">Please choose a topic.</span>
+            </div>
+            <div class="field">
+              <label for="cOrder">Order number (optional)</label>
+              <input class="input" id="cOrder" name="order" type="text" placeholder="e.g. RK-10482">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cMsg">Message *</label>
+            <textarea class="textarea" id="cMsg" name="message" required placeholder="Tell us how we can help — include the knife model or question details."></textarea>
+            <span class="sup-err">Please enter a short message.</span>
+          </div>
+
+          <div class="sup-form__foot">
+            <span class="t-small">Demo form — no external message is transmitted.</span>
+            <button type="submit" class="btn btn--solid">Send message</button>
+          </div>
+        </form>
+
+        <div class="sup-done" id="contactDone" hidden>
+          <p class="t-label">Sent</p>
+          <h3 class="t-h3">We've received your note.</h3>
+          <p id="contactSummary"></p>
+          <button type="button" class="btn btn--line btn--sm" id="contactReset">Send another message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, catalog, toast } = RK;
+
+  /* ---- 1. FAQ data ---- */
+  const CAT_LABELS = {
+    orders: "Orders & shipping",
+    returns: "Returns",
+    warranty: "Warranty",
+    care: "Knife care",
+    legal: "Legal & age",
+  };
+
+  const FAQS = [
+    { cat: "orders", q: "How do I track my order?", a: "Once your parcel leaves our warehouse, you will receive an email with a tracking link. If you cannot locate your dispatch confirmation, contact support@ruike.example with your order number." },
+    { cat: "orders", q: "When do I qualify for free shipping?", a: "Orders over $79 qualify for free tracked shipping automatically at checkout. Orders below $79 show live tracked shipping rates before you complete payment." },
+    { cat: "orders", q: "Can I change or cancel an order after placing it?", a: "If your order has not yet been packed for dispatch, write to us via the Contact form below with your order number and we will update or cancel it if possible." },
+    { cat: "orders", q: "Which destinations do you ship to?", a: "Eligible shipping destinations are listed at checkout. Certain knife models cannot be shipped to addresses where local regulations or carrier rules restrict them — see our <a href=\"policies.html#legal\">Knife law &amp; age policy</a>." },
+    { cat: "orders", q: "My tracking has not updated — what should I do?", a: "Carrier scans can pause briefly during transit or customs inspection. If tracking shows no movement or a delivery exception, share your order number through <a href=\"#contact\">Contact</a> so we can check with the courier." },
+
+    { cat: "returns", q: "What is your return policy?", a: "Unused knives in original condition and complete packaging — including sheaths, clips, hardware and documentation — are eligible for 30-day returns from delivery. Read the full <a href=\"policies.html#returns\">draft returns policy</a>." },
+    { cat: "returns", q: "How do I start a return or exchange?", a: "Send us a note via the <a href=\"#contact\">Contact form</a> with your order number and the model you wish to return. Our team will reply within 1–2 business days with return instructions." },
+    { cat: "returns", q: "Can I return a knife that has been carried or sharpened?", a: "To qualify for a return, the knife must remain unused, uncarried and unsharpened with factory edge and packaging intact. Used knives with manufacturing defects are handled under Warranty instead." },
+    { cat: "returns", q: "How are refunds issued?", a: "Approved returns are refunded to your original payment method after inspection. Your card issuer or bank determines when the credit posts to your statement." },
+
+    { cat: "warranty", q: "What does the RUIKE warranty cover?", a: "Our limited warranty covers defects in materials and workmanship — including blade steel flaws, lock geometry issues, pivot bearing faults and factory hardware defects under normal intended use." },
+    { cat: "warranty", q: "What is excluded from warranty coverage?", a: "Normal wear and tear, dulling, sharpening marks, corrosion from lack of care, prying or impact abuse, and damage caused by unauthorized disassembly or modification are not covered." },
+    { cat: "warranty", q: "Do I need to register my knife for warranty support?", a: "Registration is optional but helpful — it stores your purchase date, model and retailer details so claims move faster. Always retain your original receipt or order confirmation." },
+    { cat: "warranty", q: "Can I request replacement pocket clips or screws?", a: "Yes. Write to us via <a href=\"#contact\">Contact</a> with your knife model and the part needed, and we will advise on availability." },
+
+    { cat: "care", q: "How should I clean a folding or multi-functional knife?", a: "Flush dust or residue out of the handle and pivot with warm water and mild soap, dry immediately with a lint-free cloth and compressed air if available, and apply a drop of light oil to the pivot." },
+    { cat: "care", q: "What oil should I use on bearing pivots?", a: "Use a lightweight, non-gumming synthetic knife oil or food-safe mineral oil if you use your knife around food. Avoid heavy greases or sticky solvents that trap pocket lint." },
+    { cat: "care", q: "Will 14C28N, 12C27 or D2 blades rust?", a: "Sandvik 14C28N and 12C27 offer high corrosion resistance, while D2 is a semi-stainless tool steel that needs extra drying after moisture exposure. Keep every blade clean and lightly oiled in humid or coastal conditions." },
+    { cat: "care", q: "Should I adjust the pivot screw myself?", a: "Slight tuning of the pivot screw is fine with the correct Torx driver if the blade drifts off centre. Full disassembly is discouraged unless necessary, as stripped screws or improper reassembly are not covered by warranty." },
+
+    { cat: "legal", q: "Is there a minimum age to purchase?", a: "Yes. Buyers must be 18+ (or meet a higher local minimum age where required) to purchase any RUIKE knife. Age confirmation may be requested at checkout or delivery." },
+    { cat: "legal", q: "How do I know which knife is legal to carry where I live?", a: "Knife carry laws vary widely by country, state and city — including rules on blade length, one-hand opening and locking blades. Buyers are responsible for knowing and following local regulations before ordering." },
+    { cat: "legal", q: "Do you offer non-locking knives?", a: "Yes. Our multi-functional S, L and LD models include non-locking slip-joint options. Browse <a href=\"shop.html?lock=Slip%20joint\">Slip joint models in the shop</a>." },
+    { cat: "legal", q: "Why can't certain models ship to my address?", a: "Orders to restricted destinations or jurisdictions that prohibit specific lock types or blade lengths may be declined or cancelled automatically. See our <a href=\"policies.html#legal\">Knife law &amp; age policy</a>." },
+  ];
+
+  const faqList = $("#faqList");
+  const faqTabs = $("#faqTabs");
+  const faqStatus = $("#faqStatus");
+  const faqEmpty = $("#faqEmpty");
+  const faqSearch = $("#faqSearch");
+  const supSearchWrap = $("#supSearchWrap");
+  const faqResetSearch = $("#faqResetSearch");
+  let activeCat = "orders";
+
+  function renderFAQ() {
+    const q = (faqSearch.value || "").trim().toLowerCase();
+    supSearchWrap.classList.toggle("has-val", q.length > 0);
+    faqResetSearch.style.display = q ? "inline" : "none";
+
+    const matches = q
+      ? FAQS.filter((item) => (item.q + " " + item.a + " " + CAT_LABELS[item.cat]).toLowerCase().includes(q))
+      : FAQS.filter((item) => item.cat === activeCat);
+
+    if (q) {
+      faqStatus.textContent = `${matches.length} matching ${matches.length === 1 ? "question" : "questions"} across all categories`;
+    } else {
+      faqStatus.textContent = `${CAT_LABELS[activeCat]} · ${matches.length} questions`;
+    }
+
+    if (!matches.length) {
+      faqList.innerHTML = "";
+      faqEmpty.hidden = false;
+      return;
+    }
+
+    faqEmpty.hidden = true;
+    faqList.innerHTML = matches.map((item, i) => `
+      <div class="acc__item${q && i === 0 ? " is-open" : ""}">
+        <button class="acc__btn" type="button" aria-expanded="${q && i === 0 ? "true" : "false"}">
+          <span>${q ? `<span class="sup-faq__cat">${CAT_LABELS[item.cat]}</span>` : ""}${item.q}</span>
+          <span class="acc__ico" aria-hidden="true"></span>
+        </button>
+        <div class="acc__panel"><div><p>${item.a}</p></div></div>
+      </div>`).join("");
+  }
+
+  function setCategory(cat) {
+    if (!CAT_LABELS[cat]) return;
+    activeCat = cat;
+    $$("[data-cat]", faqTabs).forEach((btn) => {
+      const on = btn.dataset.cat === cat;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderFAQ();
+  }
+
+  faqTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    if (faqSearch.value) faqSearch.value = "";
+    setCategory(btn.dataset.cat);
+  });
+
+  function clearSearch() {
+    faqSearch.value = "";
+    renderFAQ();
+    faqSearch.focus();
+  }
+  faqSearch.addEventListener("input", renderFAQ);
+  $("#faqClear").addEventListener("click", clearSearch);
+  faqResetSearch.addEventListener("click", clearSearch);
+  $("#faqEmptyClear").addEventListener("click", clearSearch);
+
+  $$("[data-jump-cat]").forEach((a) => {
+    a.addEventListener("click", () => {
+      if (faqSearch.value) faqSearch.value = "";
+      setCategory(a.dataset.jumpCat);
+    });
+  });
+
+  renderFAQ();
+
+  /* ---- 2. Populate Warranty model select from RK.catalog ---- */
+  const modelSel = $("#wModel");
+  const families = [
+    ["folding", "Folding knives"],
+    ["multi", "Multi-functional knives"],
+    ["fixed", "Fixed blades"],
+  ];
+  families.forEach(([fam, label]) => {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    catalog.filter((p) => p.fam === fam).forEach((p) => {
+      const opt = document.createElement("option");
+      opt.value = p.name;
+      opt.textContent = `${p.model} (${p.steel})`;
+      group.appendChild(opt);
+    });
+    modelSel.appendChild(group);
+  });
+  const otherOpt = document.createElement("option");
+  otherOpt.value = "Other RUIKE model";
+  otherOpt.textContent = "Other / unlisted RUIKE model";
+  modelSel.appendChild(otherOpt);
+
+  /* ---- 3. Form validation helper ---- */
+  function validateField(el) {
+    const wrap = el.closest(".field");
+    if (!wrap) return true;
+    const val = el.value.trim();
+    let ok = true;
+    if (el.hasAttribute("required") && !val) ok = false;
+    if (ok && el.type === "email" && val) {
+      ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+    wrap.classList.toggle("is-bad", !ok);
+    el.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
+
+  function wireForm(form, doneBox, summaryEl, resetBtn, onSuccess) {
+    const inputs = $$("input, select, textarea", form);
+    inputs.forEach((el) => {
+      el.addEventListener("blur", () => { if (el.closest(".field")?.classList.contains("is-bad")) validateField(el); });
+      el.addEventListener("input", () => { if (el.closest(".field")?.classList.contains("is-bad")) validateField(el); });
+      el.addEventListener("change", () => { if (el.closest(".field")?.classList.contains("is-bad")) validateField(el); });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let allOk = true;
+      let firstBad = null;
+      inputs.forEach((el) => {
+        const ok = validateField(el);
+        if (!ok) {
+          allOk = false;
+          if (!firstBad) firstBad = el;
+        }
+      });
+      if (!allOk) {
+        firstBad?.focus();
+        return;
+      }
+      const msg = onSuccess(new FormData(form));
+      summaryEl.textContent = msg;
+      form.hidden = true;
+      doneBox.hidden = false;
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      inputs.forEach((el) => {
+        el.closest(".field")?.classList.remove("is-bad");
+        el.removeAttribute("aria-invalid");
+      });
+      doneBox.hidden = true;
+      form.hidden = false;
+    });
+  }
+
+  wireForm(
+    $("#warrantyForm"),
+    $("#warrantyDone"),
+    $("#warrantySummary"),
+    $("#warrantyReset"),
+    (fd) => {
+      toast("Warranty registration recorded");
+      const serial = (fd.get("serial") || "").trim();
+      return `Registered ${fd.get("model")} purchased on ${fd.get("date")} (${fd.get("order")})${serial ? ` · Serial ${serial}` : ""} for ${fd.get("email")}.`;
+    }
+  );
+
+  wireForm(
+    $("#contactForm"),
+    $("#contactDone"),
+    $("#contactSummary"),
+    $("#contactReset"),
+    (fd) => {
+      toast("Message sent — thank you");
+      const ord = (fd.get("order") || "").trim();
+      return `Topic: ${fd.get("topic")}${ord ? ` · Order ${ord}` : ""}. Our support team replies to ${fd.get("email")} within 1–2 business days.`;
+    }
+  );
+
+  /* ---- 4. URL hash scroll on load ---- */
+  function scrollToHash() {
+    const h = location.hash;
+    if (!h) return;
+    const target = $(h);
+    if (target) {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: RK.reduce ? "auto" : "smooth", block: "start" });
+      });
+    }
+  }
+  scrollToHash();
+  addEventListener("hashchange", scrollToHash);
+});
+</script>
+</body>
+</html>

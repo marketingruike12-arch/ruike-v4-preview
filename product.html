@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — RUIKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rk.css">
+<style>
+/* ===================== PRODUCT DETAIL PAGE (PDP) ===================== */
+
+/* Top breadcrumb + discreet reviewer switcher */
+.pd-top{border-bottom:1px solid var(--line);background:var(--paper)}
+.pd-top__in{min-height:54px;padding-block:10px;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.pd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute)}
+.pd-crumb a:hover{color:var(--ink)}
+.pd-crumb span[aria-current="page"]{color:var(--ink)}
+.pd-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pd-switch__lbl{font-size:11.5px;color:var(--mute);margin-right:4px;white-space:nowrap}
+.pd-swbtn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid transparent;border-radius:var(--r);font-size:12px;color:var(--steel);white-space:nowrap;transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+.pd-swbtn:hover{color:var(--ink);border-color:var(--line-2)}
+.pd-swbtn.is-on{color:var(--ink);border-color:var(--line-2);background:var(--stone);font-weight:500}
+.pd-swbtn.is-on::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);flex:none}
+
+/* Section 1 — Main product split */
+.pd-hero{padding-block:clamp(28px,3.6vw,56px) clamp(64px,8vw,112px)}
+.pd-split{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(32px,4.8vw,84px);align-items:start}
+
+/* Gallery (desktop rail + stage; mobile snap carousel) */
+.pd-gallery{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+.pd-thumbs{display:grid;gap:10px}
+.pd-thumb{position:relative;border:1px solid transparent;padding:0;overflow:hidden;border-radius:var(--r);background:var(--ph);transition:border-color .25s ease,opacity .25s ease;opacity:.72}
+.pd-thumb:hover,.pd-thumb.is-on{opacity:1}
+.pd-thumb.is-on{border-color:var(--ink)}
+.pd-thumb .ph{aspect-ratio:4/5}
+.pd-thumb .ph__tag{left:6px;bottom:4px;font-size:9.5px;max-width:calc(100% - 12px)}
+.pd-thumb__play{position:absolute;right:6px;top:6px;z-index:4;width:20px;height:20px;border-radius:50%;background:rgba(20,19,16,.78);color:var(--on-dark);display:grid;place-items:center}
+.pd-thumb__play svg{width:9px;height:9px;margin-left:1px}
+
+.pd-stage-wrap{display:grid;gap:12px}
+.pd-stage{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ph);border-radius:var(--r);width:100%}
+.pd-slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.025);pointer-events:none;transition:opacity .55s ease,transform .95s var(--e-out)}
+.pd-slide.is-on{opacity:1;transform:none;pointer-events:auto}
+.pd-slide .ph{height:100%;width:100%}
+.pd-slide-zoom{position:absolute;top:16px;right:16px;z-index:5;height:34px;padding:0 12px;border-radius:var(--r);background:rgba(250,250,248,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:background-color .2s ease}
+.pd-slide-zoom:hover{background:var(--paper)}
+.pd-slide-zoom svg{width:13px;height:13px}
+
+/* Action video slot overlay (PD-2) */
+.pd-vid-ui{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding:20px;pointer-events:none}
+.pd-vid-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pd-vid-pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:var(--r);background:rgba(20,19,16,.76);color:var(--on-dark);font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.pd-vid-pill i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.pd-vid-center{display:grid;place-items:center;pointer-events:auto}
+.pd-vid-btn{width:64px;height:64px;border-radius:50%;background:rgba(20,19,16,.84);color:var(--on-dark);display:grid;place-items:center;transition:transform .35s var(--e-out),background-color .25s ease}
+.pd-vid-btn:hover{transform:scale(1.06);background:var(--ink)}
+.pd-vid-btn svg{width:20px;height:20px}
+.pd-vid-btn .ico-play{margin-left:2px}
+.pd-vid-btn .ico-pause{display:none}
+.pd-vid-slide.is-playing .pd-vid-btn .ico-play{display:none}
+.pd-vid-slide.is-playing .pd-vid-btn .ico-pause{display:block}
+.pd-vid-slide.is-playing .pd-vid-btn{background:rgba(20,19,16,.58)}
+.pd-vid-foot{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r);background:rgba(20,19,16,.72);color:var(--on-dark);pointer-events:auto}
+.pd-vid-meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--on-dark-2)}
+.pd-vid-track{height:2px;background:rgba(244,242,238,.22);overflow:hidden;position:relative}
+.pd-vid-fill{position:absolute;inset:0;background:var(--on-dark);transform-origin:left;transform:scaleX(0)}
+.pd-vid-slide.is-playing .pd-vid-fill{animation:pdVidBar 10s linear infinite}
+.pd-vid-note{font-size:11px;color:var(--on-dark-3)}
+@keyframes pdVidBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pd-vid-slide .ph__tag{bottom:86px;left:20px}
+
+.pd-stage-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12.5px;color:var(--mute)}
+.pd-dots{display:none;align-items:center;justify-content:center;gap:7px;padding-top:4px}
+.pd-dot{width:6px;height:6px;border-radius:50%;background:var(--line-2);padding:0;transition:background-color .25s ease,transform .25s var(--e-out)}
+.pd-dot.is-on{background:var(--accent);transform:scale(1.25)}
+
+/* Sticky right buy box */
+.pd-buy{position:sticky;top:calc(var(--hdr) + 28px);display:grid;gap:22px}
+.pd-meta-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.pd-sku{color:var(--steel);font-weight:500}
+.pd-head{display:grid;gap:10px}
+.pd-price{font:500 clamp(22px,1.8vw,28px)/1.15 var(--f-display);letter-spacing:-.025em;margin:4px 0 0}
+.pd-summary{margin:0;color:var(--steel);font-size:15px;line-height:1.58;max-width:46ch}
+
+/* Variant swatches */
+.pd-opt{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.pd-opt__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px}
+.pd-opt__lbl{color:var(--mute)}
+.pd-opt__val{color:var(--ink);font-weight:500}
+.pd-variants{display:flex;flex-wrap:wrap;gap:8px}
+.pd-var{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--paper);font-size:13px;color:var(--graphite);transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.pd-var:hover{border-color:var(--ink)}
+.pd-var.is-on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.pd-var__sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(20,19,16,.22);flex:none}
+.pd-var.is-on .pd-var__sw{border-color:rgba(244,242,238,.4)}
+
+/* 3-fact strip */
+.pd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.pd-fact dt{font-size:11.5px;color:var(--mute);margin-bottom:4px}
+.pd-fact dd{margin:0;font:500 14.5px/1.25 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+
+/* Buy row */
+.pd-actions{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:stretch}
+.pd-qty{margin-top:0;height:50px;background:var(--paper)}
+.pd-qty button{width:40px}
+.pd-qty span{min-width:28px;font-size:14px}
+.pd-legal{margin:0;font-size:12.5px;color:var(--mute);line-height:1.5}
+.pd-legal a{color:var(--steel);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.pd-legal a:hover{color:var(--ink)}
+.pd-anchor-row{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--steel)}
+.pd-anchor-row a{text-decoration:underline;text-underline-offset:3px}
+.pd-anchor-row a:hover{color:var(--ink)}
+.pd-buy .acc__btn{padding:18px 0;font-size:15.5px}
+.pd-buy .acc__panel p{font-size:14px;margin-bottom:18px}
+
+/* Section 2 — Visualized dimensions & weight */
+.pd-dim-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.pd-dim-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pd-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:var(--paper);height:36px}
+.pd-seg button{padding:0 14px;font-size:12.5px;font-weight:500;color:var(--mute);white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.pd-seg button+button{border-left:1px solid var(--line)}
+.pd-seg button.is-on{background:var(--ink);color:var(--paper)}
+.pd-seg[hidden]{display:none}
+
+.pd-dim-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(28px,4vw,64px);align-items:start}
+.pd-blueprint{padding:clamp(20px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:grid;gap:24px}
+.pd-svg-wrap{width:100%;overflow:hidden}
+.pd-svg{width:100%;height:auto;color:var(--ink)}
+.pd-svg-caption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:0}
+
+.pd-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;margin:0}
+.pd-metric{padding-top:14px;border-top:1px solid var(--line-2)}
+.pd-metric dt{font-size:12px;color:var(--mute);margin-bottom:6px}
+.pd-metric dd{margin:0;font:500 clamp(20px,1.8vw,26px)/1.1 var(--f-display);letter-spacing:-.025em;color:var(--ink)}
+
+.pd-weight{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.pd-weight__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px}
+.pd-weight__head span{color:var(--mute)}
+.pd-weight__head strong{font-weight:500;color:var(--ink)}
+.pd-weight__track{position:relative;height:2px;background:var(--line-2)}
+.pd-weight__fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .8s var(--e-out)}
+.pd-weight__dot{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);transition:left .8s var(--e-out)}
+.pd-weight__scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+
+.pd-scale-photo{display:grid;gap:12px}
+.pd-scale-photo p{margin:0;font-size:13px;color:var(--steel);max-width:44ch}
+
+/* Section 3 — Technical specs table */
+.pd-specs-grid{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);gap:clamp(32px,5vw,96px);align-items:start}
+.pd-specs-side{position:sticky;top:calc(var(--hdr) + 32px);display:grid;gap:16px}
+.pd-specs-side p{margin:0;color:var(--steel);font-size:14.5px;max-width:34ch}
+.pd-specs-side code,.pd-spec-note code{font-family:inherit;font-size:.95em;font-weight:500;color:var(--ink)}
+.pd-spec-groups{display:grid;gap:clamp(32px,4vw,52px)}
+.pd-spec-grp h3{font:500 13px/1.2 var(--f-text);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+.pd-spec-list{margin:0;border-top:1px solid var(--line-2)}
+.pd-spec-row{display:grid;grid-template-columns:minmax(0,.44fr) minmax(0,.56fr);gap:16px 24px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pd-spec-row dt{font-size:14px;color:var(--steel)}
+.pd-spec-row dd{margin:0;font-size:14.5px;font-weight:500;color:var(--ink);text-align:right}
+.pd-spec-note{margin:20px 0 0;font-size:12.5px;color:var(--mute);max-width:60ch}
+
+/* Section 4 — Product design details (asymmetric editorial rows) */
+.pd-details-list{display:grid;gap:clamp(64px,8vw,120px)}
+.pd-drow{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,84px);align-items:center}
+.pd-drow--rev{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+.pd-drow--rev .pd-drow__media{order:2}
+.pd-drow--rev .pd-drow__copy{order:1}
+.pd-drow__copy{display:grid;gap:16px;max-width:46ch}
+.pd-drow__num{font:500 12px/1 var(--f-text);color:var(--mute);letter-spacing:.12em}
+.pd-drow__copy p{margin:0;color:var(--steel);font-size:15.5px;line-height:1.6}
+.pd-drow__spec{padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* Section 5 — Related + planned companions */
+.pd-companions{margin-top:clamp(56px,7vw,96px);padding-top:clamp(36px,4.5vw,56px);border-top:1px solid var(--line)}
+.pd-comp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:28px}
+.pd-comp{display:grid;gap:14px;align-content:start}
+.pd-comp__body{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.pd-comp__tag{font-size:11.5px;color:var(--mute)}
+.pd-comp h4{font:500 16px/1.25 var(--f-display);margin:0}
+.pd-comp p{margin:0;font-size:13.5px;color:var(--steel)}
+.pd-comp__btn{justify-self:start;margin-top:4px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Sticky bottom purchase bar */
+.pd-sticky{position:fixed;left:0;right:0;bottom:0;z-index:115;background:rgba(250,250,248,.94);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);border-top:1px solid var(--line-2);
+  padding:12px var(--gut) max(12px,env(safe-area-inset-bottom));
+  transform:translateY(105%);opacity:0;visibility:hidden;transition:transform .45s var(--e-out),opacity .3s ease,visibility 0s linear .45s}
+.pd-sticky.is-on{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--e-out),opacity .3s ease,visibility 0s}
+.pd-sticky__in{max-width:var(--wrap);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pd-sticky__info{display:grid;gap:2px;min-width:0}
+.pd-sticky__title{font:500 15px/1.2 var(--f-display);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-sticky__sub{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-sticky__act{display:flex;align-items:center;gap:18px;flex:none}
+.pd-sticky__price{font:500 16px/1 var(--f-display);white-space:nowrap}
+
+/* Lightbox */
+.pd-lb{position:fixed;inset:0;z-index:180;background:rgba(20,19,16,.94);color:var(--on-dark);display:grid;grid-template-rows:auto 1fr auto;padding:20px clamp(16px,3vw,40px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.pd-lb.is-open{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.pd-lb__head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pd-lb__stage{display:grid;grid-template-columns:auto minmax(0,720px) auto;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);min-height:0;padding-block:16px}
+.pd-lb__frame{aspect-ratio:4/5;max-height:74vh;width:100%;margin-inline:auto}
+.pd-lb__frame .ph{height:100%;background:var(--ph-dark)}
+.pd-lb__frame .ph__tag{color:var(--on-dark-2)}
+.pd-lb__frame .ph__tag b{color:var(--on-dark)}
+.pd-lb__nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;color:var(--on-dark);transition:border-color .2s ease,background-color .2s ease}
+.pd-lb__nav:hover{border-color:var(--on-dark);background:rgba(244,242,238,.08)}
+.pd-lb__foot{text-align:center;font-size:13px;color:var(--on-dark-2)}
+
+/* Keep designer tag pill clear when sticky bar is open */
+body.pd-sticky-open .tagtoggle{bottom:86px}
+
+/* Responsive */
+@media (max-width:1100px){
+  .pd-split{grid-template-columns:1fr;gap:40px}
+  .pd-buy{position:static}
+  .pd-dim-grid{grid-template-columns:1fr}
+  .pd-specs-grid{grid-template-columns:1fr;gap:36px}
+  .pd-specs-side{position:static}
+  .pd-drow,.pd-drow--rev{grid-template-columns:1fr;gap:28px}
+  .pd-drow--rev .pd-drow__media,.pd-drow--rev .pd-drow__copy{order:initial}
+  .pd-drow__copy{max-width:60ch}
+}
+@media (max-width:860px){
+  .pd-comp-grid{grid-template-columns:1fr}
+  .pd-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pd-lb__stage{grid-template-columns:1fr;position:relative}
+  .pd-lb__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;background:rgba(20,19,16,.7)}
+  .pd-lb__nav--prev{left:4px}
+  .pd-lb__nav--next{right:4px}
+}
+@media (max-width:720px){
+  .pd-gallery{grid-template-columns:1fr;gap:10px}
+  .pd-thumbs{display:none}
+  .pd-stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:auto}
+  .pd-stage::-webkit-scrollbar{display:none}
+  .pd-slide{position:relative;flex:0 0 100%;aspect-ratio:4/5;opacity:1;transform:none;pointer-events:auto;scroll-snap-align:start}
+  .pd-dots{display:flex}
+  .pd-switch{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px;gap:4px}
+  .pd-switch::-webkit-scrollbar{display:none}
+  .pd-swbtn{flex:none;padding:0 8px}
+  .pd-sticky__price{display:none}
+  .pd-sticky .btn{padding:0 20px;height:44px;font-size:13.5px}
+  .pd-spec-row{grid-template-columns:1fr;gap:4px}
+  .pd-spec-row dd{text-align:left}
+  .pd-actions{grid-template-columns:auto minmax(0,1fr)}
+}
+</style>
+</head>
+<body data-page="product">
+<div id="rk-header"></div>
+
+<main>
+  <!-- ============ BREADCRUMB + REVIEWER SWITCHER ============ -->
+  <div class="pd-top">
+    <div class="wrap pd-top__in">
+      <nav class="pd-crumb" aria-label="Breadcrumb" id="pdCrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="shop.html">Shop</a><span aria-hidden="true">/</span>
+        <span aria-current="page" id="pdCrumbCur">P108</span>
+      </nav>
+      <div class="pd-switch" role="group" aria-label="Demo model switcher" id="pdSwitcher">
+        <span class="pd-switch__lbl">Demo models:</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1. MAIN PRODUCT SPLIT ============ -->
+  <section class="pd-hero" data-prestige="Main product (gallery, variant picker, buy buttons, collapsible tabs)">
+    <div class="wrap pd-split">
+      <!-- Gallery -->
+      <div class="pd-gallery" id="pdGallery">
+        <div class="pd-thumbs" id="pdThumbs" role="tablist" aria-label="Product media"></div>
+        <div class="pd-stage-wrap">
+          <div class="pd-stage" id="pdStage"></div>
+          <div class="pd-dots" id="pdDots" aria-hidden="true"></div>
+          <div class="pd-stage-meta">
+            <span id="pdCaption">Angle 1 of 6 · Profile view</span>
+            <button type="button" class="link-arrow" id="pdOpenLb" style="font-size:12.5px">Enlarge media <span class="arr">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky buy box -->
+      <div class="pd-buy">
+        <div class="pd-meta-top">
+          <span id="pdFamSeries">Folding knife · P Series</span>
+          <span class="pd-sku num" id="pdSku">SKU: P108-SF</span>
+        </div>
+
+        <div class="pd-head">
+          <h1 class="t-h1" id="pdTitle" data-r="mask"><span class="ln"><span>RUIKE P108</span></span></h1>
+          <p class="pd-price num" id="pdPrice">$49.95</p>
+        </div>
+
+        <p class="pd-summary" id="pdSummary" data-r style="--d:.06s"></p>
+
+        <div class="pd-opt" id="pdVariantBlock">
+          <div class="pd-opt__head">
+            <span class="pd-opt__lbl">Colour &amp; finish</span>
+            <span class="pd-opt__val" id="pdVarLabel">Silver · Brushed</span>
+          </div>
+          <div class="pd-variants" id="pdVariants" role="radiogroup" aria-label="Edition selector"></div>
+        </div>
+
+        <dl class="pd-facts" id="pdFacts"></dl>
+
+        <div class="pd-actions">
+          <div class="qty pd-qty">
+            <button type="button" id="pdQtyDec" aria-label="Decrease quantity">−</button>
+            <span id="pdQtyVal" class="num">1</span>
+            <button type="button" id="pdQtyInc" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn--solid btn--block" type="button" id="pdAddBtn">Add to bag — $49.95</button>
+        </div>
+
+        <p class="pd-legal">Buyer must be 18+. Free tracked shipping over $79 · 30-day unused returns · <a href="policies.html#legal">Knife law &amp; age</a></p>
+
+        <div class="pd-anchor-row">
+          <a href="#dimensions">Dimensions &amp; weight</a>
+          <a href="#specs">Full specifications</a>
+          <a href="#details">Design details</a>
+        </div>
+
+        <div class="acc" id="pdAccordions">
+          <div class="acc__item is-open">
+            <button class="acc__btn" type="button" aria-expanded="true">Shipping &amp; returns<span class="acc__ico" aria-hidden="true"></span></button>
+            <div class="acc__panel"><div><p>Free tracked courier shipping applies to orders over $79. Unused knives in original packaging may be returned within 30 days of delivery. Adult signature may be required depending on region.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" type="button" aria-expanded="false">Warranty &amp; care<span class="acc__ico" aria-hidden="true"></span></button>
+            <div class="acc__panel"><div><p>Covered against defects in materials and factory workmanship. Wipe dry after outdoor use, apply a light drop of pivot oil periodically, and maintain the edge with ceramic or diamond stones. See <a href="support.html#care" style="text-decoration:underline">Support &amp; care</a>.</p></div></div>
+          </div>
+          <div class="acc__item">
+            <button class="acc__btn" type="button" aria-expanded="false">Legal notice (18+)<span class="acc__ico" aria-hidden="true"></span></button>
+            <div class="acc__panel"><div><p>By ordering, you confirm you are 18 or older and responsible for complying with local carry and ownership regulations. Review our <a href="policies.html#legal" style="text-decoration:underline">knife law guide</a> before purchase.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. VISUAL DIMENSIONS & WEIGHT ============ -->
+  <section class="sec sec--tight bg-stone" id="dimensions" data-prestige="Custom section: rk-product-dimensions">
+    <div class="wrap">
+      <div class="pd-dim-head">
+        <div>
+          <p class="t-label">Scale &amp; mass</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Measured in proportion.</span></span></h2>
+        </div>
+        <div class="pd-dim-controls">
+          <div class="pd-seg" id="pdFoldToggle" role="group" aria-label="Blade position">
+            <button type="button" class="is-on" data-fold="open">Open</button>
+            <button type="button" data-fold="closed">Closed</button>
+          </div>
+          <div class="pd-seg" id="pdUnitToggle" role="group" aria-label="Measurement units">
+            <button type="button" class="is-on" data-unit="metric">mm / g</button>
+            <button type="button" data-unit="imperial">in / oz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-dim-grid">
+        <div class="pd-blueprint" data-r>
+          <div class="pd-svg-wrap" id="pdBlueprint"></div>
+          <p class="pd-svg-caption">
+            <span id="pdBpNote">Proportional 1:1 schematic derived from verified Shopify metafields.</span>
+            <span>Missing metafields display as —</span>
+          </p>
+          <dl class="pd-metrics" id="pdMetrics"></dl>
+          <div class="pd-weight" id="pdWeightBlock"></div>
+        </div>
+
+        <div class="pd-scale-photo" data-r style="--d:.08s">
+          <div class="ph r-16x9" data-r="img"><span class="ph__tag" id="pdTag7"><b>PD-7</b>比例对照实拍 · 16:9 · 刀身平放对比标尺或手掌比例</span></div>
+          <p>Pair studio line drawings with one calm overhead scale frame showing true grip length, spine thickness and pocket footprint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. TECHNICAL SPECIFICATIONS ============ -->
+  <section class="sec" id="specs" data-prestige="Custom section: rk-product-specs">
+    <div class="wrap pd-specs-grid">
+      <div class="pd-specs-side">
+        <p class="t-label">Specifications</p>
+        <h2 class="t-h2" data-r="mask"><span class="ln"><span>Built to spec.</span></span></h2>
+        <p>Values bind directly to Shopify <code>custom.*</code> product metafields. Units switch live with the dimensions panel above.</p>
+        <button class="btn btn--line btn--sm" type="button" id="pdUnitMirror" style="justify-self:start">Switch to in / oz</button>
+      </div>
+      <div>
+        <div class="pd-spec-groups" id="pdSpecGroups" data-r></div>
+        <p class="pd-spec-note">Read-only snapshot from the RUIKE Shopify catalog (2026-12-25). Unpopulated metafields are shown as “—” rather than estimated.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. PRODUCT DESIGN DETAILS ============ -->
+  <section class="sec bg-stone" id="details" data-prestige="Custom section: rk-product-editorial">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Engineering</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>Three quiet details.</span></span></h2>
+        </div>
+      </div>
+      <div class="pd-details-list" id="pdDetailsList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. RELATED PRODUCTS & COMPANIONS ============ -->
+  <section class="sec" id="related" data-prestige="Product recommendations">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-label">Related</p>
+          <h2 class="t-h2" data-r="mask"><span class="ln"><span>From the same line.</span></span></h2>
+        </div>
+        <a class="link-arrow" href="shop.html" id="pdRelatedAll">View all <span class="arr">→</span></a>
+      </div>
+      <div class="pgrid pgrid--4" id="pdRelatedGrid"></div>
+
+      <div class="pd-companions" data-r>
+        <div class="sec-head" style="margin-bottom:0">
+          <div>
+            <p class="t-label">Companions</p>
+            <h3 class="t-h3">Planned carry &amp; care accessories.</h3>
+          </div>
+          <span class="t-small">Planned companion SKUs — pricing &amp; inventory pending</span>
+        </div>
+        <div class="pd-comp-grid">
+          <article class="pd-comp" data-r>
+            <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PD-11</b>刀鞘/收纳袋 · 4:3 · 浅灰背景配套尼龙或皮质刀鞘静物</span></div>
+            <div class="pd-comp__body">
+              <span class="pd-comp__tag">Planned companion SKU</span>
+              <h4>Carry sheath / pouch</h4>
+              <p>Fitted belt sheath or soft zip pouch sized to the blade family.</p>
+              <button type="button" class="pd-comp__btn" onclick="RK.toast('Registered interest — companion SKU coming soon')">Notify me</button>
+            </div>
+          </article>
+          <article class="pd-comp" data-r style="--d:.08s">
+            <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PD-12</b>主轴保养油 · 4:3 · 滴管瓶与布面保养静物</span></div>
+            <div class="pd-comp__body">
+              <span class="pd-comp__tag">Planned companion SKU</span>
+              <h4>Light pivot oil</h4>
+              <p>Low-viscosity mineral lubricant for smooth bearing action and rust protection.</p>
+              <button type="button" class="pd-comp__btn" onclick="RK.toast('Registered interest — companion SKU coming soon')">Notify me</button>
+            </div>
+          </article>
+          <article class="pd-comp" data-r style="--d:.16s">
+            <div class="ph r-4x3" data-r="img"><span class="ph__tag"><b>PD-13</b>便携磨刀石 · 4:3 · 陶瓷细目便携磨刀棒/油石静物</span></div>
+            <div class="pd-comp__body">
+              <span class="pd-comp__tag">Planned companion SKU</span>
+              <h4>Ceramic field sharpener</h4>
+              <p>Compact touch-up rod suited for routine maintenance of stainless and tool steels.</p>
+              <button type="button" class="pd-comp__btn" onclick="RK.toast('Registered interest — companion SKU coming soon')">Notify me</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ STICKY PURCHASE BAR ============ -->
+<div class="pd-sticky" id="pdSticky" aria-hidden="true">
+  <div class="pd-sticky__in">
+    <div class="pd-sticky__info">
+      <span class="pd-sticky__title" id="pdStickyTitle">RUIKE P108</span>
+      <span class="pd-sticky__sub num" id="pdStickySub">P108-SF · Silver · Brushed</span>
+    </div>
+    <div class="pd-sticky__act">
+      <span class="pd-sticky__price num" id="pdStickyPrice">$49.95</span>
+      <button type="button" class="btn btn--solid btn--sm" id="pdStickyAdd">Add to bag</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="pd-lb" id="pdLb" role="dialog" aria-modal="true" aria-label="Media preview" aria-hidden="true">
+  <div class="pd-lb__head">
+    <span class="t-small" id="pdLbCount" style="color:var(--on-dark-2)">1 / 6</span>
+    <button type="button" class="x-btn" id="pdLbClose" aria-label="Close preview" style="color:var(--on-dark)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="pd-lb__stage">
+    <button type="button" class="pd-lb__nav pd-lb__nav--prev" id="pdLbPrev" aria-label="Previous image">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+    <div class="pd-lb__frame">
+      <div class="ph ph--dark"><span class="ph__tag" id="pdLbTag"></span></div>
+    </div>
+    <button type="button" class="pd-lb__nav pd-lb__nav--next" id="pdLbNext" aria-label="Next image">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <p class="pd-lb__foot" id="pdLbCaption">Use ← / → keys to navigate, Esc to close.</p>
+</div>
+
+<div id="rk-footer"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/rk.js"></script>
+<script>
+document.addEventListener("rk:ready", () => {
+  const { $, $$, catalog, details, byId, money, card, addToCart, initReveal } = RK;
+  const SWITCH_IDS = ["ruike-p108", "ruike-p801", "ruike-m121", "ruike-jager-f118", "ruike-ld43", "ruike-f186"];
+  const DEFAULT_ID = "ruike-p108";
+
+  const st = {
+    id: DEFAULT_ID,
+    varIdx: 0,
+    qty: 1,
+    slide: 0,
+    unit: "metric",
+    fold: "open",
+    playing: false,
+    lbOpen: false
+  };
+
+  /* Formatters */
+  const fmtMm = (v) => v == null ? "—" : (st.unit === "metric" ? `${Number(v).toFixed(v % 1 ? 1 : 0)} mm` : `${(v / 25.4).toFixed(2)} in`);
+  const fmtThick = (v) => v == null ? "—" : (st.unit === "metric" ? `${Number(v).toFixed(1)} mm` : `${(v / 25.4).toFixed(2)} in`);
+  const fmtG = (v) => v == null ? "—" : (st.unit === "metric" ? `${Number(v).toFixed(v % 1 ? 1 : 0)} g` : `${(v / 28.3495).toFixed(2)} oz`);
+  const joinOrDash = (arr) => (arr && arr.length) ? arr.join(", ") : "—";
+
+  /* Merge catalog record + optional RK_DETAILS record without fabricating missing specs */
+  function getRecord(id) {
+    const base = byId(id) || byId(DEFAULT_ID);
+    const d = details[base.id] || {};
+    const variants = (d.variants && d.variants.length)
+      ? d.variants
+      : [{ sku: base.model, label: "Standard", color: "Standard", swatch: "#BFC2C4", finish: "", price: base.price }];
+    return {
+      base,
+      productType: d.productType || base.famName,
+      modelPrefix: d.modelPrefix || base.series,
+      productSeries: d.productSeries || `${base.series} Series`,
+      overallLength: d.overallLength ?? null,
+      bladeLength: d.bladeLength ?? null,
+      closedLength: d.closedLength ?? null,
+      handleLength: d.handleLength ?? null,
+      bladeThickness: d.bladeThickness ?? null,
+      netWeight: d.netWeight ?? null,
+      bladeSteel: d.bladeSteel || base.steel || null,
+      bladeHardness: d.bladeHardness ?? null,
+      bladeShape: d.bladeShape ?? null,
+      bladeFinish: d.bladeFinish || [],
+      lockingMechanism: d.lockingMechanism || (base.lock ? [base.lock] : []),
+      openingMechanism: d.openingMechanism || [],
+      secondarySafety: d.secondarySafety || [],
+      pivotAssembly: d.pivotAssembly ?? null,
+      handleMaterial: d.handleMaterial || [],
+      handleColor: d.handleColor || [],
+      summary: d.summary || `${base.famName} in ${base.steel || "stainless"} steel engineered for balanced everyday and field utility.`,
+      variants
+    };
+  }
+
+  function mediaSlots(rec, activeVar) {
+    const m = rec.base.model;
+    const isFixed = rec.base.fam === "fixed";
+    const lockTxt = isFixed ? "全龙骨与刀背过渡细节" : "锁定与主轴结构特写";
+    return [
+      { id: "PD-1", short: "Main", label: `Angle 1 of 6 · Profile (${activeVar.label})`, tag: `${m} 主图 · 4:5 · ${activeVar.color}版本浅底正面/45°`, isVideo: false },
+      { id: "PD-2", short: "Action", label: "Angle 2 of 6 · Action video slot (8–12s loop)", tag: `${m} 视频位 · 4:5 · 8–12s 开合/握持/反光实拍循环`, isVideo: true },
+      { id: "PD-3", short: "Lock", label: "Angle 3 of 6 · Mechanism close-up", tag: `${m} 细节 · 4:5 · ${lockTxt}`, isVideo: false },
+      { id: "PD-4", short: "Finish", label: "Angle 4 of 6 · Blade finish & grind", tag: `${m} 刃面 · 4:5 · 刀尖几何与表面拉丝/石洗微距`, isVideo: false },
+      { id: "PD-5", short: "Spine", label: "Angle 5 of 6 · Spine & handle thickness", tag: `${m} 刀背 · 4:5 · 侧面厚度与柄材纹理/背夹`, isVideo: false },
+      { id: "PD-6", short: "In hand", label: "Angle 6 of 6 · Scale in hand", tag: `${m} 手持 · 4:5 · 自然光真实握持与口袋比例`, isVideo: false }
+    ];
+  }
+
+  /* Switcher bar */
+  function renderSwitcher() {
+    const el = $("#pdSwitcher");
+    const btns = SWITCH_IDS.map((id) => {
+      const p = byId(id);
+      if (!p) return "";
+      return `<button type="button" class="pd-swbtn${st.id === id ? " is-on" : ""}" data-sw="${id}" aria-pressed="${st.id === id}">${p.model}</button>`;
+    }).join("");
+    el.innerHTML = `<span class="pd-switch__lbl">Demo models:</span>${btns}`;
+  }
+
+  /* Gallery */
+  function renderGallery(rec, activeVar) {
+    const slots = mediaSlots(rec, activeVar);
+    const stage = $("#pdStage");
+    const thumbs = $("#pdThumbs");
+    const dots = $("#pdDots");
+
+    thumbs.innerHTML = slots.map((s, i) => `
+      <button type="button" class="pd-thumb${i === st.slide ? " is-on" : ""}" data-slide="${i}" role="tab" aria-selected="${i === st.slide}" aria-label="${s.label}">
+        <div class="ph"><span class="ph__tag"><b>${s.id}</b>${s.short}</span></div>
+        ${s.isVideo ? `<span class="pd-thumb__play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 2.2 10 6l-7 3.8V2.2Z"/></svg></span>` : ""}
+      </button>`).join("");
+
+    stage.innerHTML = slots.map((s, i) => {
+      const tone = i % 2 === 1 ? "background:#DDD9D2" : (i === 4 ? "background:#E2DFD8" : "");
+      const vidClass = s.isVideo ? ` pd-vid-slide${st.playing ? " is-playing" : ""}` : "";
+      const vidOverlay = s.isVideo ? `
+        <div class="pd-vid-ui">
+          <div class="pd-vid-top">
+            <span class="pd-vid-pill"><i></i>Video slot</span>
+          </div>
+          <div class="pd-vid-center">
+            <button type="button" class="pd-vid-btn" id="pdVidToggle" aria-label="${st.playing ? "Pause preview" : "Play preview"}">
+              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7V5Zm6.5 0H17v14h-3.5V5Z"/></svg>
+            </button>
+          </div>
+          <div class="pd-vid-foot">
+            <div class="pd-vid-meta"><span>Action reel preview (placeholder)</span><span class="num">0:10 loop</span></div>
+            <div class="pd-vid-track"><div class="pd-vid-fill"></div></div>
+            <span class="pd-vid-note">Upload MP4/WebM in Shopify Product media to activate.</span>
+          </div>
+        </div>` : "";
+      const zoomBtn = !s.isVideo ? `<button type="button" class="pd-slide-zoom" data-open-lb="${i}" aria-label="Enlarge ${s.short}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-4.6-4.6M10.5 8v5M8 10.5h5"/></svg>Zoom</button>` : "";
+      return `<div class="pd-slide${vidClass}${i === st.slide ? " is-on" : ""}" data-slide-panel="${i}">
+        <div class="ph${s.isVideo ? " ph--dark" : ""}" style="${s.isVideo ? "" : tone}">
+          <span class="ph__tag"><b>${s.id}</b>${s.tag}</span>
+        </div>
+        ${zoomBtn}
+        ${vidOverlay}
+      </div>`;
+    }).join("");
+
+    dots.innerHTML = slots.map((s, i) =>
+      `<button type="button" class="pd-dot${i === st.slide ? " is-on" : ""}" data-slide="${i}" aria-label="View slide ${i + 1}"></button>`
+    ).join("");
+
+    $("#pdCaption").textContent = slots[st.slide].label;
+  }
+
+  function setSlide(idx) {
+    const rec = getRecord(st.id);
+    const activeVar = rec.variants[st.varIdx] || rec.variants[0];
+    const slots = mediaSlots(rec, activeVar);
+    st.slide = (idx + slots.length) % slots.length;
+    if (!slots[st.slide].isVideo) st.playing = false;
+
+    $$("[data-slide-panel]", $("#pdStage")).forEach((el, i) => {
+      el.classList.toggle("is-on", i === st.slide);
+      if (el.classList.contains("pd-vid-slide")) el.classList.toggle("is-playing", st.playing);
+    });
+    $$(".pd-thumb", $("#pdThumbs")).forEach((b, i) => {
+      b.classList.toggle("is-on", i === st.slide);
+      b.setAttribute("aria-selected", String(i === st.slide));
+    });
+    $$(".pd-dot", $("#pdDots")).forEach((d, i) => d.classList.toggle("is-on", i === st.slide));
+    $("#pdCaption").textContent = slots[st.slide].label;
+
+    // On mobile scroll-snap, smoothly scroll the slide into view
+    if (matchMedia("(max-width:720px)").matches) {
+      const stage = $("#pdStage");
+      stage.scrollTo({ left: stage.clientWidth * st.slide, behavior: RK.reduce ? "auto" : "smooth" });
+    }
+  }
+
+  /* Update variant-bound UI without resetting gallery DOM */
+  function updateVariantUI(rec) {
+    const v = rec.variants[st.varIdx] || rec.variants[0];
+    $("#pdSku").textContent = `SKU: ${v.sku}`;
+    $("#pdPrice").textContent = money(v.price);
+    $("#pdVarLabel").textContent = v.label;
+    $("#pdAddBtn").textContent = `Add to bag — ${money(v.price * st.qty)}`;
+    $("#pdStickyTitle").textContent = rec.base.name;
+    $("#pdStickySub").textContent = `${v.sku} · ${v.label}`;
+    $("#pdStickyPrice").textContent = money(v.price);
+    $("#pdStickyAdd").textContent = `Add — ${money(v.price * st.qty)}`;
+
+    // Sync PD-1 tag text
+    const firstTag = $("#pdStage [data-slide-panel='0'] .ph__tag");
+    if (firstTag) firstTag.innerHTML = `<b>PD-1</b>${rec.base.model} 主图 · 4:5 · ${v.color}版本浅底正面/45°`;
+
+    // Sync Active SKU in specs table if already rendered
+    const skuCell = $("#pdSpecSku");
+    if (skuCell) skuCell.textContent = v.sku;
+
+    $$(".pd-var", $("#pdVariants")).forEach((b, i) => {
+      const on = i === st.varIdx;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-checked", String(on));
+    });
+  }
+
+  /* Dimensions SVG blueprint */
+  function renderDimensions(rec) {
+    const isFixed = rec.base.fam === "fixed";
+    const foldWrap = $("#pdFoldToggle");
+    foldWrap.hidden = isFixed;
+    if (isFixed) st.fold = "open";
+
+    $$("button", foldWrap).forEach((b) => b.classList.toggle("is-on", b.dataset.fold === st.fold));
+    $$("button", $("#pdUnitToggle")).forEach((b) => b.classList.toggle("is-on", b.dataset.unit === st.unit));
+    $("#pdUnitMirror").textContent = st.unit === "metric" ? "Switch to in / oz" : "Switch to mm / g";
+
+    const overall = rec.overallLength;
+    const blade = rec.bladeLength;
+    const handleReal = rec.handleLength ?? rec.closedLength;
+    const hasDims = overall && blade;
+
+    // SVG proportions in viewBox 680 x 190
+    let svg = "";
+    if (!hasDims) {
+      svg = `<svg class="pd-svg" viewBox="0 0 680 160" role="img" aria-label="Dimensions schematic pending">
+        <line x1="60" y1="80" x2="620" y2="80" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+        <text x="340" y="70" text-anchor="middle" fill="currentColor" fill-opacity=".6" font-size="13" font-family="Inter, sans-serif">Dimensions metafields not populated for this model yet</text>
+      </svg>`;
+    } else {
+      const maxLen = Math.max(overall, 235);
+      const pxPerMm = 540 / maxLen;
+      const oW = overall * pxPerMm;
+      const bW = blade * pxPerMm;
+      const hW = Math.max(60, (handleReal ? handleReal : (overall - blade)) * pxPerMm);
+      const startX = (680 - oW) / 2;
+
+      if (st.fold === "closed" && !isFixed) {
+        const cLen = rec.closedLength ?? rec.handleLength ?? (overall - blade);
+        const cW = cLen * pxPerMm;
+        const cx = (680 - cW) / 2;
+        const cy = 66;
+        svg = `<svg class="pd-svg" viewBox="0 0 680 176" role="img" aria-label="Closed knife length diagram">
+          <!-- Closed profile -->
+          <rect x="${cx}" y="${cy}" width="${cW}" height="32" rx="10" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M ${cx + 12} ${cy + 6} L ${cx + cW - 18} ${cy + 6}" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>
+          <circle cx="${cx + 22}" cy="${cy + 16}" r="4.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="${cx + cW - 16}" cy="${cy + 16}" r="2.5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/>
+          <!-- Dimension line -->
+          <line x1="${cx}" y1="126" x2="${cx + cW}" y2="126" stroke="currentColor" stroke-width="1" stroke-opacity=".7"/>
+          <line x1="${cx}" y1="118" x2="${cx}" y2="134" stroke="currentColor" stroke-width="1"/>
+          <line x1="${cx + cW}" y1="118" x2="${cx + cW}" y2="134" stroke="currentColor" stroke-width="1"/>
+          <text x="${cx + cW / 2}" y="148" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="500" font-family="Inter, sans-serif">${rec.closedLength ? "Closed length" : (rec.handleLength ? "Handle length" : "Schematic closed")} · ${fmtMm(rec.closedLength ?? rec.handleLength ?? cLen)}</text>
+          <text x="340" y="34" text-anchor="middle" fill="currentColor" fill-opacity=".48" font-size="11" letter-spacing="1.4" font-family="Inter, sans-serif">FOLDED PROFILE</text>
+        </svg>`;
+      } else {
+        const handleX = startX;
+        const bladeX = handleX + (oW - bW);
+        const midY = 82;
+        const bladeShape = (rec.bladeShape || "").toLowerCase();
+        const tipPath = bladeShape.includes("tanto")
+          ? `M ${bladeX} ${midY - 14} L ${bladeX + bW - 22} ${midY - 14} L ${bladeX + bW} ${midY + 2} L ${bladeX + bW - 12} ${midY + 13} L ${bladeX} ${midY + 13} Z`
+          : `M ${bladeX} ${midY - 14} Q ${bladeX + bW * 0.65} ${midY - 15} ${bladeX + bW} ${midY - 1} Q ${bladeX + bW * 0.72} ${midY + 14} ${bladeX} ${midY + 13} Z`;
+        svg = `<svg class="pd-svg" viewBox="0 0 680 190" role="img" aria-label="Open knife dimensions diagram">
+          <!-- Overall top dimension -->
+          <line x1="${startX}" y1="30" x2="${startX + oW}" y2="30" stroke="currentColor" stroke-width="1" stroke-opacity=".75"/>
+          <line x1="${startX}" y1="23" x2="${startX}" y2="37" stroke="currentColor" stroke-width="1"/>
+          <line x1="${startX + oW}" y1="23" x2="${startX + oW}" y2="37" stroke="currentColor" stroke-width="1"/>
+          <text x="${startX + oW / 2}" y="20" text-anchor="middle" fill="currentColor" font-size="12" font-weight="500" font-family="Inter, sans-serif">Overall · ${fmtMm(overall)}</text>
+          <!-- Handle outline -->
+          <rect x="${handleX}" y="${midY - 15}" width="${Math.max(40, oW - bW)}" height="30" rx="${isFixed ? 6 : 8}" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          ${isFixed ? `<line x1="${bladeX - 6}" y1="${midY - 19}" x2="${bladeX - 6}" y2="${midY + 19}" stroke="currentColor" stroke-width="1.25"/>` : `<circle cx="${bladeX - 14}" cy="${midY}" r="4.5" fill="none" stroke="currentColor" stroke-width="1.1"/>`}
+          <!-- Blade outline -->
+          <path d="${tipPath}" fill="rgba(20,19,16,.04)" stroke="currentColor" stroke-width="1.25"/>
+          <!-- Lower split dimensions -->
+          <line x1="${handleX}" y1="136" x2="${bladeX - 2}" y2="136" stroke="currentColor" stroke-width="1" stroke-opacity=".5"/>
+          <line x1="${handleX}" y1="129" x2="${handleX}" y2="143" stroke="currentColor" stroke-width="1" stroke-opacity=".5"/>
+          <line x1="${bladeX - 2}" y1="129" x2="${bladeX - 2}" y2="143" stroke="currentColor" stroke-width="1" stroke-opacity=".5"/>
+          <text x="${(handleX + bladeX) / 2}" y="158" text-anchor="middle" fill="currentColor" fill-opacity=".68" font-size="11.5" font-family="Inter, sans-serif">${rec.handleLength ? `Handle · ${fmtMm(rec.handleLength)}` : (rec.closedLength ? `Closed · ${fmtMm(rec.closedLength)}` : "Handle · —")}</text>
+
+          <line x1="${bladeX}" y1="136" x2="${bladeX + bW}" y2="136" stroke="currentColor" stroke-width="1" stroke-opacity=".75"/>
+          <line x1="${bladeX}" y1="129" x2="${bladeX}" y2="143" stroke="currentColor" stroke-width="1"/>
+          <line x1="${bladeX + bW}" y1="129" x2="${bladeX + bW}" y2="143" stroke="currentColor" stroke-width="1"/>
+          <text x="${bladeX + bW / 2}" y="158" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="500" font-family="Inter, sans-serif">Blade · ${fmtMm(blade)}</text>
+        </svg>`;
+      }
+    }
+    $("#pdBlueprint").innerHTML = svg;
+
+    // 4 metrics
+    $("#pdMetrics").innerHTML = `
+      <div class="pd-metric"><dt>Overall length</dt><dd class="num">${fmtMm(rec.overallLength)}</dd></div>
+      <div class="pd-metric"><dt>Blade length</dt><dd class="num">${fmtMm(rec.bladeLength)}</dd></div>
+      <div class="pd-metric"><dt>Blade thickness</dt><dd class="num">${fmtThick(rec.bladeThickness)}</dd></div>
+      <div class="pd-metric"><dt>Net weight</dt><dd class="num">${fmtG(rec.netWeight)}</dd></div>`;
+
+    // Proportional weight bar (0–250 g)
+    const wb = $("#pdWeightBlock");
+    if (rec.netWeight != null) {
+      const maxG = 250;
+      const pct = Math.min(100, Math.max(4, (rec.netWeight / maxG) * 100));
+      const lblMax = st.unit === "metric" ? "250 g" : "8.82 oz";
+      const lblMid = st.unit === "metric" ? "125 g" : "4.41 oz";
+      const lblMin = st.unit === "metric" ? "0 g" : "0 oz";
+      wb.innerHTML = `
+        <div class="pd-weight__head"><span>Weight scale (vs. RUIKE range)</span><strong class="num">${fmtG(rec.netWeight)}</strong></div>
+        <div class="pd-weight__track"><div class="pd-weight__fill" style="transform:scaleX(${pct / 100})"></div><span class="pd-weight__dot" style="left:${pct}%"></span></div>
+        <div class="pd-weight__scale num"><span>${lblMin}</span><span>${lblMid}</span><span>${lblMax}</span></div>`;
+    } else {
+      wb.innerHTML = `<div class="pd-weight__head"><span>Weight scale</span><strong>— (not yet populated in Shopify metafields)</strong></div>
+        <div class="pd-weight__track"></div>`;
+    }
+
+    $("#pdTag7").innerHTML = `<b>PD-7</b>${rec.base.model} 比例对照实拍 · 16:9 · 刀身平放对比标尺或手掌比例`;
+  }
+
+  /* Specs table (mapped 1:1 to real Shopify custom.* metafields) */
+  function renderSpecs(rec, activeVar) {
+    const row = (k, v, idAttr = "") => `<div class="pd-spec-row"><dt>${k}</dt><dd class="num"${idAttr ? ` id="${idAttr}"` : ""}>${v ?? "—"}</dd></div>`;
+    $("#pdSpecGroups").innerHTML = `
+      <div class="pd-spec-grp">
+        <h3>Blade &amp; metallurgy</h3>
+        <dl class="pd-spec-list">
+          ${row("Blade steel", rec.bladeSteel || "—")}
+          ${row("Blade hardness", rec.bladeHardness || "—")}
+          ${row("Blade shape", rec.bladeShape || "—")}
+          ${row("Blade finish", joinOrDash(rec.bladeFinish))}
+        </dl>
+      </div>
+      <div class="pd-spec-grp">
+        <h3>Mechanics &amp; lock</h3>
+        <dl class="pd-spec-list">
+          ${row("Locking mechanism", joinOrDash(rec.lockingMechanism))}
+          ${row("Opening mechanism", joinOrDash(rec.openingMechanism))}
+          ${row("Secondary safety", joinOrDash(rec.secondarySafety))}
+          ${row("Pivot assembly", rec.pivotAssembly || "—")}
+        </dl>
+      </div>
+      <div class="pd-spec-grp">
+        <h3>Handle &amp; dimensions</h3>
+        <dl class="pd-spec-list">
+          ${row("Handle material", joinOrDash(rec.handleMaterial))}
+          ${row("Handle colours", joinOrDash(rec.handleColor))}
+          ${row("Overall length", fmtMm(rec.overallLength))}
+          ${row("Blade length", fmtMm(rec.bladeLength))}
+          ${row("Closed length", fmtMm(rec.closedLength))}
+          ${row("Handle length", fmtMm(rec.handleLength))}
+          ${row("Blade thickness", fmtThick(rec.bladeThickness))}
+          ${row("Net weight", fmtG(rec.netWeight))}
+        </dl>
+      </div>
+      <div class="pd-spec-grp">
+        <h3>Model &amp; compliance</h3>
+        <dl class="pd-spec-list">
+          ${row("Product type", rec.productType)}
+          ${row("Series", rec.productSeries)}
+          ${row("Model prefix", rec.modelPrefix)}
+          ${row("Active SKU", activeVar.sku, "pdSpecSku")}
+          ${row("Age requirement", "18+")}
+        </dl>
+      </div>`;
+  }
+
+  /* Product design details (adapted to folding / multi / fixed) */
+  function renderDetails(rec) {
+    const m = rec.base.model;
+    const steel = rec.bladeSteel || "stainless steel";
+    const shape = rec.bladeShape || "balanced profile";
+    const finish = joinOrDash(rec.bladeFinish);
+    const handle = joinOrDash(rec.handleMaterial);
+    const lock = joinOrDash(rec.lockingMechanism);
+    const opening = joinOrDash(rec.openingMechanism);
+    const safety = rec.secondarySafety.length ? ` with ${rec.secondarySafety.join(" + ")} secondary safety` : "";
+
+    let items;
+    if (rec.base.fam === "fixed") {
+      items = [
+        { n: "01", id: "PD-8", ratio: "r-16x10", tag: `${m} 刃型几何 · 16:10 · ${steel} 刃口与刀背研磨微距`, title: `${steel} blade geometry.`, body: `Machined for outdoor durability with a clean ${finish !== "—" ? finish.toLowerCase() + " finish" : "surface finish"} and predictable edge geometry.`, spec: `Blade length: ${fmtMm(rec.bladeLength)} · Thickness: ${fmtThick(rec.bladeThickness)}` },
+        { n: "02", id: "PD-9", ratio: "r-4x5", tag: `${m} 刀脊/护手 · 4:5 · 一体结构与拇指支点细节特写`, title: "Full-profile balance.", body: `No moving pivot means continuous strength from tip to heel, keeping feedback direct during camp and field tasks.`, spec: `Product type: ${rec.productType} · Hardness: ${rec.bladeHardness || "—"}`, rev: true },
+        { n: "03", id: "PD-10", ratio: "r-4x3", tag: `${m} 柄材握持 · 4:3 · ${handle !== "—" ? handle : "手柄"}纹理与尾孔实拍`, title: "Shaped for gloved grip.", body: `Contoured ${handle !== "—" ? handle : "handle"} scales maintain traction in wet conditions without adding unnecessary bulk on the belt.`, spec: `Handle material: ${handle} · Colours: ${joinOrDash(rec.handleColor)}` }
+      ];
+    } else if (rec.base.fam === "multi") {
+      items = [
+        { n: "01", id: "PD-8", ratio: "r-16x10", tag: `${m} 主刃细节 · 16:10 · ${steel} 镜面/拉丝主刀展开`, title: `Primary ${steel} blade.`, body: `A full-length main edge paired with a practical ${finish !== "—" ? finish.toLowerCase() : "refined"} finish handles daily cutting without feeling compromised.`, spec: `Blade length: ${fmtMm(rec.bladeLength)} · Thickness: ${fmtThick(rec.bladeThickness)}` },
+        { n: "02", id: "PD-9", ratio: "r-4x5", tag: `${m} 锁定与展开 · 4:5 · 工具分层排布微距`, title: "Layered tool architecture.", body: `Each implement folds flush along the chassis with clear detents and ${lock !== "—" ? lock.toLowerCase() + " retention" : "dependable tension"}.`, spec: `Locking: ${lock} · Opening: ${opening}`, rev: true },
+        { n: "03", id: "PD-10", ratio: "r-4x3", tag: `${m} 便携收纳 · 4:3 · 闭合尺寸与口袋握持感`, title: "Pocket-ready utility.", body: `Built around durable ${handle !== "—" ? handle : "composite"} scales that balance tool density with comfortable everyday carry.`, spec: `Closed length: ${fmtMm(rec.closedLength)} · Weight: ${fmtG(rec.netWeight)}` }
+      ];
+    } else {
+      items = [
+        { n: "01", id: "PD-8", ratio: "r-16x10", tag: `${m} 刃型微距 · 16:10 · ${shape} 刀尖与开刃线条`, title: `${shape} in ${steel}.`, body: `Clean grind lines and ${finish !== "—" ? finish.toLowerCase() + " surfacing" : "disciplined finishing"} emphasize utility over ornament.`, spec: `Steel: ${steel} · Hardness: ${rec.bladeHardness || "—"}` },
+        { n: "02", id: "PD-9", ratio: "r-4x5", tag: `${m} 主轴锁定 · 4:5 · ${lock !== "—" ? lock : "锁定"}接触面微距`, title: "Controlled deployment & lockup.", body: `${opening !== "—" ? opening + " opening" : "Smooth deployment"} on ${rec.pivotAssembly ? rec.pivotAssembly.toLowerCase() : "precision washers"} pairs with ${lock !== "—" ? lock.toLowerCase() + " engagement" : "solid lockup"}${safety}.`, spec: `Opening: ${opening} · Lock: ${lock}${rec.secondarySafety.length ? " + " + rec.secondarySafety.join(", ") : ""}`, rev: true },
+        { n: "03", id: "PD-10", ratio: "r-4x3", tag: `${m} 柄材与背夹 · 4:3 · 侧面曲线及口袋携行特写`, title: "Low-profile carry.", body: `Refined ${handle !== "—" ? handle : "chassis"} proportions sit flat in the pocket while keeping indexing natural when opened.`, spec: `Handle material: ${handle} · Weight: ${fmtG(rec.netWeight)}` }
+      ];
+    }
+
+    $("#pdDetailsList").innerHTML = items.map((it) => `
+      <article class="pd-drow${it.rev ? " pd-drow--rev" : ""}" data-r>
+        <div class="pd-drow__media">
+          <div class="ph ${it.ratio}" data-r="img"><span class="ph__tag"><b>${it.id}</b>${it.tag}</span></div>
+        </div>
+        <div class="pd-drow__copy">
+          <span class="pd-drow__num">${it.n}</span>
+          <h3 class="t-h2">${it.title}</h3>
+          <p>${it.body}</p>
+          <span class="pd-drow__spec num">${it.spec}</span>
+        </div>
+      </article>`).join("");
+    initReveal($("#pdDetailsList"));
+  }
+
+  /* Related knives (same family prioritized, excluding current) */
+  function renderRelated(rec) {
+    const sameFam = catalog.filter((p) => p.fam === rec.base.fam && p.id !== rec.base.id);
+    const others = catalog.filter((p) => p.fam !== rec.base.fam && p.id !== rec.base.id);
+    const picks = sameFam.concat(others).slice(0, 4);
+    $("#pdRelatedAll").href = `shop.html?c=${rec.base.fam}`;
+    $("#pdRelatedGrid").innerHTML = picks.map((p, i) =>
+      card(p).replace('<article class="pcard"', `<article class="pcard" data-r style="--d:${i * 0.05}s"`)
+    ).join("");
+    initReveal($("#pdRelatedGrid"));
+  }
+
+  /* Render complete product state */
+  function loadProduct(id, pushUrl = true) {
+    const rec = getRecord(id);
+    st.id = rec.base.id;
+    st.varIdx = 0;
+    st.qty = 1;
+    st.slide = 0;
+    st.playing = false;
+    if (rec.base.fam === "fixed") st.fold = "open";
+
+    document.title = `${rec.base.name} — RUIKE`;
+    $("#pdCrumb").innerHTML = `
+      <a href="index.html">Home</a><span aria-hidden="true">/</span>
+      <a href="shop.html">Shop</a><span aria-hidden="true">/</span>
+      <a href="shop.html?c=${rec.base.fam}">${rec.base.famName}</a><span aria-hidden="true">/</span>
+      <span aria-current="page">${rec.base.model}</span>`;
+
+    $("#pdFamSeries").textContent = `${rec.base.famName} · ${rec.productSeries}`;
+    const titleEl = $("#pdTitle");
+    titleEl.classList.remove("in");
+    titleEl.innerHTML = `<span class="ln"><span>${rec.base.name}</span></span>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => titleEl.classList.add("in")));
+
+    $("#pdSummary").textContent = rec.summary;
+    $("#pdQtyVal").textContent = "1";
+
+    // Variant swatches
+    const activeVar = rec.variants[0];
+    $("#pdVariants").innerHTML = rec.variants.map((v, i) => `
+      <button type="button" class="pd-var${i === 0 ? " is-on" : ""}" role="radio" aria-checked="${i === 0}" data-var="${i}">
+        <span class="pd-var__sw" style="background:${v.swatch}" aria-hidden="true"></span>
+        <span>${v.color} · ${v.sku}</span>
+      </button>`).join("");
+
+    // 3-fact strip
+    const lockShort = rec.base.fam === "fixed" ? "Fixed blade" : (rec.lockingMechanism[0] || "—");
+    $("#pdFacts").innerHTML = `
+      <div class="pd-fact"><dt>Blade steel</dt><dd>${rec.bladeSteel || "—"}</dd></div>
+      <div class="pd-fact"><dt>${rec.base.fam === "fixed" ? "Construction" : "Lock type"}</dt><dd>${lockShort}</dd></div>
+      <div class="pd-fact"><dt>Net weight</dt><dd class="num" id="pdFactWeight">${fmtG(rec.netWeight)}</dd></div>`;
+
+    renderSwitcher();
+    renderGallery(rec, activeVar);
+    renderDimensions(rec);
+    renderSpecs(rec, activeVar);
+    renderDetails(rec);
+    renderRelated(rec);
+    updateVariantUI(rec);
+
+    if (pushUrl) {
+      const q = new URLSearchParams(location.search);
+      q.set("id", st.id);
+      history.replaceState(null, "", `${location.pathname}?${q.toString()}`);
+    }
+  }
+
+  /* Lightbox */
+  function openLb(idx) {
+    const rec = getRecord(st.id);
+    const activeVar = rec.variants[st.varIdx] || rec.variants[0];
+    const slots = mediaSlots(rec, activeVar);
+    st.slide = (idx + slots.length) % slots.length;
+    const s = slots[st.slide];
+    $("#pdLbTag").innerHTML = `<b>${s.id}</b>${s.tag}`;
+    $("#pdLbCount").textContent = `${st.slide + 1} / ${slots.length}`;
+    $("#pdLbCaption").textContent = s.label;
+    $("#pdLb").classList.add("is-open");
+    $("#pdLb").setAttribute("aria-hidden", "false");
+    st.lbOpen = true;
+    document.documentElement.style.overflow = "hidden";
+    updateStickyVisibility();
+    setTimeout(() => $("#pdLbClose").focus(), 40);
+  }
+  function closeLb() {
+    if (!st.lbOpen) return;
+    $("#pdLb").classList.remove("is-open");
+    $("#pdLb").setAttribute("aria-hidden", "true");
+    st.lbOpen = false;
+    document.documentElement.style.overflow = "";
+    updateStickyVisibility();
+  }
+  function stepLb(dir) {
+    setSlide(st.slide + dir);
+    openLb(st.slide);
+  }
+
+  /* Sticky purchase bar visibility */
+  let addOutOfView = false;
+  let footerInView = false;
+  function updateStickyVisibility() {
+    const overlayOpen = st.lbOpen || !!$(".drawer.is-open,.search.is-open");
+    const show = addOutOfView && !footerInView && !overlayOpen;
+    $("#pdSticky").classList.toggle("is-on", show);
+    $("#pdSticky").setAttribute("aria-hidden", String(!show));
+    document.body.classList.toggle("pd-sticky-open", show);
+  }
+
+  function initObservers() {
+    if (!("IntersectionObserver" in window)) return;
+    const addBtn = $("#pdAddBtn");
+    const ioAdd = new IntersectionObserver((ents) => {
+      addOutOfView = !ents[0].isIntersecting && ents[0].boundingClientRect.top < 0;
+      updateStickyVisibility();
+    }, { threshold: 0 });
+    ioAdd.observe(addBtn);
+
+    const ftr = $(".ftr");
+    if (ftr) {
+      const ioFtr = new IntersectionObserver((ents) => {
+        footerInView = ents[0].isIntersecting;
+        updateStickyVisibility();
+      }, { threshold: 0.05 });
+      ioFtr.observe(ftr);
+    }
+  }
+
+  /* Events */
+  $("#pdSwitcher").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sw]");
+    if (!b) return;
+    loadProduct(b.dataset.sw, true);
+    window.scrollTo({ top: 0, behavior: RK.reduce ? "auto" : "smooth" });
+  });
+
+  $("#pdThumbs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-slide]");
+    if (b) setSlide(+b.dataset.slide);
+  });
+  $("#pdDots").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-slide]");
+    if (b) setSlide(+b.dataset.slide);
+  });
+  $("#pdStage").addEventListener("click", (e) => {
+    if (e.target.closest("#pdVidToggle")) {
+      st.playing = !st.playing;
+      const slide = $(".pd-vid-slide", $("#pdStage"));
+      const btn = $("#pdVidToggle");
+      slide?.classList.toggle("is-playing", st.playing);
+      btn?.setAttribute("aria-label", st.playing ? "Pause preview" : "Play preview");
+      return;
+    }
+    const z = e.target.closest("[data-open-lb]");
+    if (z) openLb(+z.dataset.openLb);
+  });
+  $("#pdStage").addEventListener("scroll", () => {
+    if (!matchMedia("(max-width:720px)").matches) return;
+    const stage = $("#pdStage");
+    if (!stage.clientWidth) return;
+    const idx = Math.round(stage.scrollLeft / stage.clientWidth);
+    if (idx !== st.slide) {
+      st.slide = idx;
+      $$(".pd-dot", $("#pdDots")).forEach((d, i) => d.classList.toggle("is-on", i === idx));
+      const rec = getRecord(st.id);
+      const slots = mediaSlots(rec, rec.variants[st.varIdx] || rec.variants[0]);
+      if (slots[idx]) $("#pdCaption").textContent = slots[idx].label;
+    }
+  }, { passive: true });
+
+  $("#pdOpenLb").addEventListener("click", () => openLb(st.slide));
+  $("#pdLbClose").addEventListener("click", closeLb);
+  $("#pdLbPrev").addEventListener("click", () => stepLb(-1));
+  $("#pdLbNext").addEventListener("click", () => stepLb(1));
+  $("#pdLb").addEventListener("click", (e) => { if (e.target.id === "pdLb") closeLb(); });
+
+  $("#pdVariants").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-var]");
+    if (!b) return;
+    st.varIdx = +b.dataset.var;
+    updateVariantUI(getRecord(st.id));
+  });
+
+  const syncQty = () => {
+    $("#pdQtyVal").textContent = String(st.qty);
+    updateVariantUI(getRecord(st.id));
+  };
+  $("#pdQtyDec").addEventListener("click", () => { st.qty = Math.max(1, st.qty - 1); syncQty(); });
+  $("#pdQtyInc").addEventListener("click", () => { st.qty = Math.min(20, st.qty + 1); syncQty(); });
+
+  const handleAdd = () => {
+    const rec = getRecord(st.id);
+    const v = rec.variants[st.varIdx] || rec.variants[0];
+    addToCart(rec.base.id, st.qty, `${v.sku} · ${v.color}`);
+    updateStickyVisibility();
+  };
+  $("#pdAddBtn").addEventListener("click", handleAdd);
+  $("#pdStickyAdd").addEventListener("click", handleAdd);
+
+  $("#pdFoldToggle").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fold]");
+    if (!b) return;
+    st.fold = b.dataset.fold;
+    renderDimensions(getRecord(st.id));
+  });
+
+  const toggleUnit = (u) => {
+    st.unit = u;
+    const rec = getRecord(st.id);
+    const v = rec.variants[st.varIdx] || rec.variants[0];
+    renderDimensions(rec);
+    renderSpecs(rec, v);
+    const fw = $("#pdFactWeight");
+    if (fw) fw.textContent = fmtG(rec.netWeight);
+  };
+  $("#pdUnitToggle").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-unit]");
+    if (b) toggleUnit(b.dataset.unit);
+  });
+  $("#pdUnitMirror").addEventListener("click", () => toggleUnit(st.unit === "metric" ? "imperial" : "metric"));
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open],[data-close],#scrim")) setTimeout(updateStickyVisibility, 40);
+  });
+  addEventListener("keydown", (e) => {
+    if (st.lbOpen) {
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") stepLb(-1);
+      else if (e.key === "ArrowRight") stepLb(1);
+    } else if (e.key === "Escape") {
+      setTimeout(updateStickyVisibility, 40);
+    }
+  });
+
+  /* Boot */
+  const qId = new URLSearchParams(location.search).get("id") || DEFAULT_ID;
+  loadProduct(byId(qId) ? qId : DEFAULT_ID, false);
+  initObservers();
+});
+</script>
+</body>
+</html>
